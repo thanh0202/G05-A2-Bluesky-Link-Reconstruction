@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+run_output*/
+report_assets/
+packages/
+*.zip

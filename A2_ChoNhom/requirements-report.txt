@@ -1,0 +1,2 @@
+# Chỉ cần khi chạy tools/export_report_assets.py; không đổi môi trường huấn luyện.
+reportlab==4.4.9

@@ -1,0 +1,40 @@
+{
+  "description": "Seven required inputs, byte-identical to verified run assets",
+  "files": [
+    {
+      "path": "data/BlueSky_dataset.csv",
+      "bytes": 304403384,
+      "sha256": "67aaac609f6da69b38568e56007b29701fbc7e5f06ab3b67353ca24fd3076a13"
+    },
+    {
+      "path": "data/users_text_4506.csv",
+      "bytes": 18809624,
+      "sha256": "67e0a969deda92431fccd1c988b1e1f7cd28307f9377b36828b4d524e2977896"
+    },
+    {
+      "path": "text_assets/results/seed42/models/embedding_metadata.json",
+      "bytes": 1158,
+      "sha256": "9b66b7e1bc2906884dea739fc0e58716e03c8f7ccdfb455b8e8f4182bff71a7d"
+    },
+    {
+      "path": "text_assets/results/seed42/models/text_embeddings.npy",
+      "bytes": 6921344,
+      "sha256": "03d82e2214143fe602f94e82cb2202b530d39b462dc964218660831f95a57bf2"
+    },
+    {
+      "path": "text_assets/results/seed42/prepared/nodes.csv",
+      "bytes": 124215,
+      "sha256": "35264434366eee451345178c4ae363b1f8f4a661b9641f12647b4f8a235c027b"
+    },
+    {
+      "path": "text_assets/results/seed42/prepared/users_text.csv",
+      "bytes": 18810662,
+      "sha256": "76e4989b3d3b35a4f84eafa2059288982938a1676066e05d32c495230214585d"
+    },
+    {
+      "path": "text_assets/results/seed42/split_manifest.json",
+      "bytes": 13912,
+      "sha256": "e452c21249d271305b81cd8ac8be0e944c9da1636d254dd7240a2f57a009fe39"
+    }
+  ]
+}

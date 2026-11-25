@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "scope": "source and documentation only",
+  "zip_files_in_git_history": 0,
+  "python_files_syntax_checked": 18,
+  "python_pairs_full_ast_equal": 9,
+  "training_rerun": false,
+  "test_suite_rerun": false,
+  "data_assets_included": false,
+  "versions": [
+    {
+      "folder": "A2_Nop",
+      "python_files": 9
+    },
+    {
+      "folder": "A2_ChoNhom",
+      "python_files": 9
+    }
+  ]
+}

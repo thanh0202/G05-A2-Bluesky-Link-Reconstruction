@@ -1,0 +1,3 @@
+*.zip -text
+*.py -text
+*.md text eol=lf
