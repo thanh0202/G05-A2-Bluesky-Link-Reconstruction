@@ -59,6 +59,14 @@ def _has_outgoing_edge(codes: np.ndarray, sources: np.ndarray,
 # Làm: từ mỗi node, chọn liên tiếp một cạnh đi RA thật sự đang nhìn thấy.
 # Vì sao: các node thường xuất hiện gần nhau trên đường đi tạo tín hiệu cấu trúc.
 # Ra: bảng walk (n * walks_per_node, walk_length) và bậc ra của từng node.
+# [GIỮA KỲ - CODE CŨ] Tính xác suất bước đi từ danh sách hàng xóm vô hướng.
+# Nguồn: Midterm1 (1), code/embedding_models.py dòng 37–40.
+#     weights = np.array([1 / p if node == previous else
+#                         1.0 if node in neighbors[previous] else 1 / q
+#                         for node in candidates], dtype=np.float64)
+#     return weights / weights.sum()
+# [SAU GÓP Ý] _draw_walks chỉ lấy ứng viên từ cạnh ra của context.
+# Trường hợp kề với node trước được xác định bằng cạnh có hướng từ node trước tới ứng viên.
 def _draw_walks(edges: np.ndarray, n: int, rng: np.random.Generator,
                 walks_per_node: int, walk_length: int, p: float,
                 q: float) -> tuple[np.ndarray, np.ndarray]:
@@ -134,6 +142,17 @@ def _draw_walks(edges: np.ndarray, n: int, rng: np.random.Generator,
 # Ví dụ walk A→B→C có thể tạo cặp A,B và A,C trong cửa sổ cho phép.
 # Giữ thứ tự để không tự thêm cặp ngược B,A; bỏ mọi vị trí -1.
 # Ra: hai mảng ID cùng chiều dài: centers[i] đi cùng targets[i].
+# [GIỮA KỲ - CODE CŨ] Sinh cặp từ cửa sổ trên walk.
+# Nguồn: Midterm1 (1), code/embedding_models.py dòng 88–95.
+#     centers, contexts = [], []
+#     for offset in range(1, config['window_size'] + 1):
+#         a, b = walks[:, :-offset].ravel(), walks[:, offset:].ravel()
+#         mask = (a >= 0) & (b >= 0)
+#         a, b = a[mask], b[mask]
+#         centers.extend([a, b])
+#         contexts.extend([b, a])
+#     u, v = np.concatenate(centers), np.concatenate(contexts)
+# [SAU GÓP Ý] _forward_pairs chỉ ghép vị trí hiện tại với vị trí ở sau trên walk. Cặp đảo không được thêm tự động.
 def _forward_pairs(walks: np.ndarray, window: int) -> tuple[np.ndarray, np.ndarray]:
     center_parts: list[np.ndarray] = []
     target_parts: list[np.ndarray] = []
@@ -219,6 +238,22 @@ def train_directed_walk(
     pair_count = int(len(centers))
 
     # Mỗi bảng có n hàng: cùng một tài khoản có vector nguồn và vector đích riêng.
+    # [GIỮA KỲ - CODE CŨ] Skip-Gram dùng một bảng embedding cho cả hai vai trò.
+    # Nguồn: Midterm1 (1), code/embedding_models.py dòng 43–55.
+    # class SkipGram(torch.nn.Module):
+    #     """Một bảng embedding dùng chung cho nút trung tâm và ngữ cảnh."""
+    #     def __init__(self, n, dimensions):
+    #         super().__init__()
+    #         self.emb = torch.nn.Embedding(n, dimensions)
+    #         torch.nn.init.uniform_(self.emb.weight, -0.5 / dimensions, 0.5 / dimensions)
+    #
+    #     def forward(self, center, positive, negative):
+    #         z = self.emb(center)
+    #         pos = (z * self.emb(positive)).sum(dim=-1)
+    #         neg = (z * self.emb(negative)).sum(dim=-1)
+    #         return (-torch.nn.functional.logsigmoid(pos) -
+    #                 torch.nn.functional.logsigmoid(-neg)).mean()
+    # [SAU GÓP Ý] DirectedWalk dùng hai bảng source/target. Vai trò nguồn và đích của cùng một node có vector riêng.
     source = nn.Embedding(n, dimensions, device="cpu")
     target = nn.Embedding(n, dimensions, device="cpu")
     with torch.no_grad():
@@ -245,6 +280,13 @@ def train_directed_walk(
 
                 # Lấy một target nhiễu cho mỗi cặp walk; có thể trùng target thật.
                 # Không kiểm tra nhãn follow ở đây vì đây là mục tiêu SGNS, không phải sampler đánh giá.
+                # [GIỮA KỲ - CODE CŨ] Lấy toàn bộ mẫu nhiễu SGNS trước vòng epoch.
+                # Nguồn: Midterm1 (1), code/embedding_models.py dòng 98–101.
+                #     negatives = rng.integers(0, n, size=len(u), dtype=np.int32)
+                #     center_tensor = torch.from_numpy(u).long()
+                #     context_tensor = torch.from_numpy(v).long()
+                #     negative_tensor = torch.from_numpy(negatives).long()
+                # [SAU GÓP Ý] DirectedWalk rút lại một target nhiễu cho mỗi cặp trong từng batch của từng epoch.
                 negative_ids = torch.randint(n, (len(indices),), generator=torch_generator)
                 source_batch = source(center_ids)
                 positive_scores = (source_batch * target(target_ids)).sum(dim=1)
@@ -263,6 +305,15 @@ def train_directed_walk(
         source.weight[torch.from_numpy(center_counts == 0)] = initial_source[center_counts == 0]
         target.weight[torch.from_numpy(target_counts == 0)] = initial_target[target_counts == 0]
 
+    # [GIỮA KỲ - CODE CŨ] Chuẩn hóa và trả một bảng vector chung.
+    # Nguồn: Midterm1 (1), code/embedding_models.py dòng 126–131.
+    #     embedding = normalize(model.emb.weight.detach().numpy()).astype(np.float32)
+    #     metadata = {**config, 'dimensions': dimensions, 'context_pairs': len(u),
+    #                 'epoch_losses': losses, 'training_seconds': time.perf_counter() - start,
+    #                 'seed': seed, 'implementation': 'second-order walks and tied-embedding SGNS in PyTorch',
+    #                 'negative_sampling_distribution': 'uniform over fixed node cohort', 'device': 'cpu'}
+    #     return embedding, metadata, model.state_dict()
+    # [SAU GÓP Ý] Chuẩn hóa hai bảng riêng và trả source_vectors, target_vectors cùng metadata và checkpoint.
     source_vectors = _normalize_rows(source.weight.detach().numpy())
     target_vectors = _normalize_rows(target.weight.detach().numpy())
     in_degrees = np.bincount(edges[:, 1], minlength=n)
@@ -389,6 +440,8 @@ def build_operators(
 # Làm: cộng ba phần có trọng số riêng: chính mình + trung bình vào + trung bình ra.
 # Vì sao: người follow mình và người mình follow có vai trò khác nhau.
 # Ra: một vector mới cho mỗi node, kích thước (n,output_dim).
+# [BỔ SUNG SAU GÓP Ý] Baseline Directed GraphSAGE trên cùng đồ thị context.
+# Tầng này gộp riêng thông tin của node, hàng xóm theo cạnh vào và theo cạnh ra.
 class DirectedSAGELayer(nn.Module):
     """Ba phép biến đổi độc lập: đỉnh hiện tại, cạnh đi vào, cạnh đi ra."""
 

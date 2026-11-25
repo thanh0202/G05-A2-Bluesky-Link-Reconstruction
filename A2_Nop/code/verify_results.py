@@ -330,6 +330,19 @@ def replay(pairs, pred_rows, models, feature_builder, gnn, cap=None):
         count += len(ids)
     return count
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/verify_results.py:29-38.
+# for name in ('train', 'validation', 'test'):
+#     table = pd.read_csv(prepared / f'{name}_pairs.csv')
+#     pos = {tuple(pair) for pair in table.loc[table.label.eq(1), ['u', 'v']].to_numpy().tolist()}
+#     neg = {tuple(pair) for pair in table.loc[table.label.eq(0), ['u', 'v']].to_numpy().tolist()}
+#     assert len(pos) == len(neg) == len(table) // 2
+#     assert not (pos & positives or neg & negatives or pos & message or neg & edges)
+#     positives |= pos
+#     negatives |= neg
+#     pairs_by_split[name] = table
+# assert positives | message == edges
+# [SAU GÓP Ý] Bản cũ yêu cầu đúng 1:1 và chặn trùng theo cặp. Hàm dưới chặn trùng cả dyad
+# qua các block và yêu cầu có cặp âm ngược chiều khi chỉ thấy một chiều dương.
 def check_labels(context, observed, positives, datasets):
     allocated, ordered = dyads(context), pairs_set(context)
     for split in ('train', 'validation', 'test'):

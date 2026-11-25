@@ -123,6 +123,11 @@ def _draw_walks(edges: np.ndarray, n: int, rng: np.random.Generator,
                 )
     return walks, degrees
 
+# [GIỮA KỲ - CODE CŨ] Sinh cặp từ cửa sổ trên walk.
+# Nguồn: Midterm1 (1), code/embedding_models.py dòng 93–94.
+#         centers.extend([a, b])
+#         contexts.extend([b, a])
+# [SAU GÓP Ý] _forward_pairs chỉ ghép vị trí hiện tại với vị trí ở sau trên walk. Cặp đảo không được thêm tự động.
 def _forward_pairs(walks: np.ndarray, window: int) -> tuple[np.ndarray, np.ndarray]:
     center_parts: list[np.ndarray] = []
     target_parts: list[np.ndarray] = []
@@ -202,6 +207,11 @@ def train_directed_walk(
     target_counts = np.bincount(targets, minlength=n)
     pair_count = int(len(centers))
 
+    # [GIỮA KỲ - CODE CŨ] Skip-Gram dùng một bảng embedding cho cả hai vai trò.
+    # Nguồn: Midterm1 (1), code/embedding_models.py dòng 47–48.
+    #         self.emb = torch.nn.Embedding(n, dimensions)
+    #         torch.nn.init.uniform_(self.emb.weight, -0.5 / dimensions, 0.5 / dimensions)
+    # [SAU GÓP Ý] DirectedWalk dùng hai bảng source/target. Vai trò nguồn và đích của cùng một node có vector riêng.
     source = nn.Embedding(n, dimensions, device="cpu")
     target = nn.Embedding(n, dimensions, device="cpu")
     with torch.no_grad():
@@ -358,6 +368,7 @@ def build_operators(
         ).coalesce()
     return operators
 
+# [BỔ SUNG SAU GÓP Ý] Baseline Directed GraphSAGE trên cạnh context có hướng.
 class DirectedSAGELayer(nn.Module):
     """Ba phép biến đổi độc lập: đỉnh hiện tại, cạnh đi vào, cạnh đi ra."""
 

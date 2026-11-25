@@ -748,6 +748,14 @@ def report_read(path):
 def build_report(out):
     """Chỉ dùng số thật từ các bảng đã kiểm tra, không chèn số dự kiến."""
     stats=json.loads((out/'results/graph_stats.json').read_text(encoding='utf-8'))
+    # [GIỮA KỲ - CODE CŨ] Midterm1/code/summarize_results.py:63-67.
+    # metrics = read_csv(folder / 'metrics.csv')
+    # test = metrics.loc[metrics.split.eq('test')].copy()
+    # ranking = read_csv(folder / 'ranking_metrics.csv')
+    # # Ghép chỉ số phân loại và ranking bằng tên mô hình, tránh ghép nhầm hàng.
+    # merged = test.merge(ranking, on='model', validate='one_to_one')
+    # [SAU GÓP Ý] Kết quả giữa kỳ ghép classification và ranking theo model. Hiện run_pipeline.py
+    # lưu hai bảng riêng. Báo cáo đọc từng bảng và tra theo cả profile lẫn model.
     summary = report_read(out / 'results/metrics_summary.csv')
     rank = report_read(out / 'results/ranking_summary.csv')
     thresholds=report_read(out/'threshold_audit_results/metrics_summary.csv')

@@ -84,6 +84,12 @@ def compute_positive_features(context, pairs, text):
 # Xử lý: học Q25/Q75 từ TRAIN dương, rồi áp các ngưỡng cố định lên test.
 # Vì sao: nếu chọn nhóm từ điểm/lỗi test, ta có thể vô tình chọn nhóm có lợi cho mô hình.
 # Đầu ra: mask True/False cho từng nhóm và metadata mô tả ngưỡng/định nghĩa nhóm.
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:612-614.
+# subgroups = {'CN_zero': features['test']['structure'][:, 0] == 0,
+#              'CN_at_least_3': features['test']['structure'][:, 0] >= 3,
+#              'both_have_text': features['test']['text'][:, 1] == 1}
+# [SAU GÓP Ý] Giữa kỳ đánh dấu nhóm bằng CN và cờ có text. Hàm dưới dùng đường đi hai bước có hướng,
+# bậc theo vai trò đầu mút và mốc cosine học từ cạnh dương train.
 def define_difficulty(train_features, test_features):
     """Ngưỡng chỉ fit bằng cosine TRAIN dương, không nhận điểm mô hình.
 
@@ -195,6 +201,19 @@ def metrics(y, scores, threshold):
             'threshold_from_validation':threshold,'true_positive':tp,'false_positive':fp,
             'true_negative':tn,'false_negative':fn}
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/summarize_results.py:33-42.
+# rows = []
+# for name, values in table.groupby(group, sort=False):
+#     row = {group: name, 'n_seeds': int(values.seed.nunique())}
+#     for metric in METRICS:
+#         row[metric + '_mean'] = float(values[metric].mean())
+#         # ddof=1 là độ lệch chuẩn mẫu, thể hiện biến động giữa các lần chia dữ liệu.
+#         # Một seed chưa đo được biến động; giá trị 0 ở đây chỉ là quy ước xuất bảng.
+#         row[metric + '_std'] = float(values[metric].std(ddof=1)) if len(values) > 1 else 0.0
+#     rows.append(row)
+# return pd.DataFrame(rows)
+# [SAU GÓP Ý] Bản cũ nhóm bằng một cột pandas. Hàm dưới nhận nhiều khóa, chẳng hạn nhóm độ khó,
+# cách ghép âm và model, rồi dùng mean/std mẫu để giữ riêng mỗi phép so sánh.
 def aggregate(records, group_keys, metric_keys):
     groups = defaultdict(list)
     for row in records:
@@ -399,6 +418,8 @@ def threshold_arrays(y,s):
 # Xử lý: giữ F1 gốc; tìm BA lớn nhất và recall lớn nhất dưới điều kiện FPR<=10%.
 # Vì sao: cần cân đối tìm cạnh thật với báo nhầm; FPR10 KHÔNG phải đặt threshold=0,10.
 # Đầu ra: ba ngưỡng; ràng buộc trên validation không bảo đảm mọi test cũng đạt FPR<=10%.
+# [BỔ SUNG SAU GÓP Ý] Giữ ngưỡng F1 đã chọn trên validation, thêm ngưỡng balanced accuracy cao nhất
+# và ngưỡng đạt recall cao nhất trong giới hạn FPR 10% trên validation.
 def select_thresholds(y_val,s_val,original_threshold):
     """Chỉ nhận validation: không nhận model/cặp/nhãn test.
 
@@ -600,6 +621,18 @@ def proposal_source_inventory(results, positive):
     require_files(paths.values())
     return seeds, paths
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:589-597.
+# error_rows = []
+# if 'Fusion_RF' in test_predictions:
+#     score = test_predictions['Fusion_RF']
+#     predicted = score >= thresholds['Fusion_RF']
+#     for error_type, mask in [('false_positive', (test_y == 0) & predicted),
+#                              ('false_negative', (test_y == 1) & ~predicted)]:
+#         indices = np.flatnonzero(mask)
+#         indices = indices[np.argsort(-score[indices] if error_type == 'false_positive' else score[indices])][
+#             :20]
+# [SAU GÓP Ý] Chuyển việc chọn ví dụ lỗi sang bước đọc dự đoán joint_matched đã lưu.
+# Vẫn tách FP/FN theo ngưỡng validation và lấy tối đa 20 cặp mỗi loại; thêm số đếm confusion.
 def proposal_derive_errors(predictions, threshold, seed):
     """[PROPOSAL: RQ3, TN4] Đọc nguyên điểm và ngưỡng validation để gắn FP/FN.
 
@@ -644,6 +677,15 @@ def proposal_derive_errors(predictions, threshold, seed):
 # Xử lý: tính chênh Fusion-baseline, gộp importance và lấy ví dụ FP/FN; không fit/predict.
 # Vì sao: báo cáo phải truy lại được số nguồn; importance là mô tả RF, không phải nhân quả.
 # Đầu ra: byte CSV/JSON trong bộ nhớ và ngưỡng đã lưu; chưa ghi đè file nào.
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:636-641.
+# importance = []
+# for name, fitted in learned.items():
+#     if hasattr(fitted['model'], 'feature_importances_'):
+#         importance += [{'model': name, 'feature': feature, 'impurity_importance': float(value)}
+#                        for feature, value in
+#                        zip(group_names[fitted['group']], fitted['model'].feature_importances_)]
+# [SAU GÓP Ý] Giữa kỳ ghi impurity importance cho các RF theo từng seed lúc chạy pipeline.
+# Bước dưới đọc Fusion RF đã lưu, kiểm 74 đặc trưng và tổng hợp importance theo nhóm.
 def proposal_derive(results, positive, seeds):
     """Tính toàn bộ bảng trong bộ nhớ trước khi ghi; không gọi fit/predict.
 
@@ -787,9 +829,18 @@ def report_read(path):
 # Đầu vào: thư mục output chứa core, phân nhóm, ngưỡng và bằng chứng đã xuất.
 # Xử lý: đọc đúng dòng/profile, chèn số thực vào nội dung tóm tắt; không học mô hình.
 # Đầu ra: BAO_CAO_PHAN_HOI_GOP_Y.md; đây là Markdown, không phải bản Word/PDF nộp bài.
+# [BỔ SUNG SAU GÓP Ý] Đọc bảng kết quả đã kiểm tra để tạo bản tóm tắt Markdown theo protocol có hướng.
 def build_report(out):
     """Chỉ dùng số thật từ các bảng đã kiểm tra, không chèn số dự kiến."""
     stats=json.loads((out/'results/graph_stats.json').read_text(encoding='utf-8'))
+    # [GIỮA KỲ - CODE CŨ] Midterm1/code/summarize_results.py:63-67.
+    # metrics = read_csv(folder / 'metrics.csv')
+    # test = metrics.loc[metrics.split.eq('test')].copy()
+    # ranking = read_csv(folder / 'ranking_metrics.csv')
+    # # Ghép chỉ số phân loại và ranking bằng tên mô hình, tránh ghép nhầm hàng.
+    # merged = test.merge(ranking, on='model', validate='one_to_one')
+    # [SAU GÓP Ý] Kết quả giữa kỳ ghép classification và ranking theo model. Hiện run_pipeline.py
+    # lưu hai bảng riêng. Báo cáo đọc từng bảng và tra theo cả profile lẫn model.
     summary = report_read(out / 'results/metrics_summary.csv')
     rank = report_read(out / 'results/ranking_summary.csv')
     thresholds=report_read(out/'threshold_audit_results/metrics_summary.csv')

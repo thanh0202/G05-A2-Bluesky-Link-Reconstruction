@@ -16,5 +16,37 @@
       "folder": "A2_ChoNhom",
       "python_files": 9
     }
-  ]
+  ],
+  "inline_history": {
+    "source": "Midterm1 (1)/code",
+    "compared_with_previous_commit": "0bddc5db2b34d9b40e9fd482722ff7b187b6f7b4",
+    "python_files_same_ast_as_previous": 18,
+    "source_line_references_verified": true,
+    "versions": {
+      "A2_Nop": {
+        "python_files_with_history": 6,
+        "midterm1_excerpts": 13,
+        "excerpts_per_file": {
+          "code/embedding_models.py": 2,
+          "code/run_midterm.py": 1,
+          "code/run_pipeline.py": 7,
+          "code/summarize_results.py": 1,
+          "code/test_pipeline.py": 1,
+          "code/verify_results.py": 1
+        }
+      },
+      "A2_ChoNhom": {
+        "python_files_with_history": 6,
+        "midterm1_excerpts": 43,
+        "excerpts_per_file": {
+          "code/embedding_models.py": 5,
+          "code/run_midterm.py": 3,
+          "code/run_pipeline.py": 24,
+          "code/summarize_results.py": 5,
+          "code/test_pipeline.py": 2,
+          "code/verify_results.py": 4
+        }
+      }
+    }
+  }
 }

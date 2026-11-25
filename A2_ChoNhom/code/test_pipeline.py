@@ -232,6 +232,15 @@ class ProposalExportsChecks(unittest.TestCase):
 
 class RankingChecks(unittest.TestCase):
 
+    # [GIỮA KỲ - CODE CŨ] Midterm1 code/test_pipeline.py:111-116
+    #         pairs = np.array([[0, i] for i in range(1, 12)], dtype=np.int32)
+    #         groups = [(0, [(canonical(0, i), int(i == 1)) for i in range(1, 12)])]
+    #         scores = {'perfect': np.array([1.0] + [0.0] * 10)}
+    #         result, _ = evaluate_ranking(groups, pairs, scores)
+    #         self.assertAlmostEqual(result[0]['precision_at_10'], 0.1)
+    #         self.assertAlmostEqual(result[0]['recall_at_10'], 1.0)
+    # [SAU GÓP Ý] API nhận nhãn, điểm và ID nguồn. Kiểm hai nguồn để đối chiếu
+    # cách lấy trung bình theo nguồn, đồng thời kiểm thêm MRR và nDCG.
     def test_metrics_manual_two_queries(self):
         labels = np.array([1, 0, 1, 0, 0, 1])
         scores = np.array([.9, .8, .7, .1, .8, .5])
@@ -394,6 +403,13 @@ class RobustSamplingTests(unittest.TestCase):
                 for a, b in zip(first[profile][split], second[profile][split]):
                     np.testing.assert_array_equal(a, b)
 
+    # [GIỮA KỲ - CODE CŨ] Midterm1 code/test_pipeline.py:72-75
+    #         pairs, labels = datasets['test']
+    #         leaked = np.concatenate([message, pairs[labels == 1][:1]])
+    #         with self.assertRaises(AssertionError):
+    #             assert_protocol(leaked, datasets, edges)
+    # [SAU GÓP Ý] Kiểm trực tiếp cạnh có hướng bị lọt vào context. Hai kiểm thử
+    # kế bên bắt trường hợp thiếu mẫu âm đảo chiều và hướng ngược lọt vào context.
     def test_target_in_context_raises(self):
         n, edges, context, positive, text = sampling_test_fixture()
         profiles, _ = build_profiles(n, edges, context, positive, text, 42)

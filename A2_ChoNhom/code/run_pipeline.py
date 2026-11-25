@@ -122,6 +122,17 @@ def load_graph(edges_path, users_path):
             truncated += len(value) > 10000
             empty_text += not bool(value.strip())
             users[handle] = value[:10000]
+    # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:251–254
+    # def prepare_text(handles, users_path, folder, max_chars=MAX_USER_CHARS):
+    #     """Căn combined_text đã sạch theo node; giữ nguyên chữ và xuống dòng của nhóm."""
+    #     selected = set(handles)
+    #     docs = {h: '' for h in handles}
+    # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:266–269
+    #                 seen.add(handle)
+    #                 docs[handle] = row['combined_text'][:max_chars]
+    #     texts = [docs[h] for h in handles]
+    #     present = np.array([bool(text.strip()) for text in texts], dtype=bool)
+    # [SAU GÓP Ý] Danh sách tài khoản và văn bản đọc cùng lúc trong load_graph; mỗi văn bản giới hạn 10.000 ký tự.
     if not users:
         raise ValueError("User scope is empty.")
 
@@ -139,6 +150,13 @@ def load_graph(edges_path, users_path):
         for row in reader:
             counts["input_edge_rows"] += 1
 
+            # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:59–61
+            # def canonical(a, b):
+            #     """Đưa cạnh vô hướng về thứ tự nhỏ-trước để (A,B) và (B,A) chỉ tính một lần."""
+            #     return (a, b) if a < b else (b, a)
+            # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:146
+            #                 edges.add(canonical(ids[a], ids[b]))
+            # [SAU GÓP Ý] Lưu follower → tài khoản được follow; chỉ loại những dòng trùng cùng hướng.
             source = (row.get("handleSeguidor") or "").strip().lower()
             target = (row.get("handle") or "").strip().lower()
             if not source or not target:
@@ -200,6 +218,20 @@ def split_grouped(edges, n, seed):
     if np.any(edges[:, 0] == edges[:, 1]) or len(_edge_set(edges)) != len(edges):
         raise ValueError("Split input must contain unique, loop-free ordered edges.")
 
+    # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:200–211
+    #     rng = np.random.default_rng(seed)
+    #     ordered = np.array(sorted(edges), dtype=np.int32)
+    #     ordered = ordered[rng.permutation(len(ordered))]
+    #     train_stop = int(len(ordered) * 0.70)
+    #     valid_stop = train_stop + int(len(ordered) * 0.15)
+    #     message_stop = int(train_stop * message_fraction)
+    #     positives = {
+    #         'message': ordered[:message_stop],
+    #         'train': ordered[message_stop:train_stop],
+    #         'validation': ordered[train_stop:valid_stop],
+    #         'test': ordered[valid_stop:],
+    #     }
+    # [SAU GÓP Ý] Giữ tỷ lệ 70/15/15, chia theo dyad để u→v và v→u ở cùng phần. Khóa dyad chỉ dùng để chia.
     canonical, inverse = np.unique(np.sort(edges, axis=1), axis=0, return_inverse=True)
     if len(canonical) < 8:
         raise ValueError("At least eight unordered dyads are required for four blocks.")
@@ -231,6 +263,20 @@ def split_grouped(edges, n, seed):
                               for s, p in positive_splits.items()}, edges)
     return context, positive_splits
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:229–240
+#     message_set = {tuple(map(int, pair)) for pair in message}
+#     positive_seen, negative_seen = set(), set()
+#     for name, (pairs, labels) in datasets.items():
+#         local = {tuple(map(int, pair)) for pair in pairs}
+#         if len(local) != len(pairs):
+#             raise AssertionError(f'Duplicate examples in {name}')
+#         pos = {tuple(map(int, pair)) for pair in pairs[labels == 1]}
+#         neg = local - pos
+#         if message_set & pos or positive_seen & pos or negative_seen & neg:
+#             raise AssertionError('Split overlap detected')
+#         if not pos <= edges or neg & edges:
+#             raise AssertionError('Invalid positive/negative labels')
+# [SAU GÓP Ý] Kiểm tra cặp có hướng và dyad, chặn cả cạnh mục tiêu lẫn chiều ngược khỏi context.
 def assert_protocol(context, splits_pairs_labels: Mapping, all_edges):
     """Raise AssertionError on ordered overlap, dyad leakage, or invalid labels."""
     observed = _edge_set(all_edges)
@@ -289,6 +335,7 @@ def _summary(values):
             "zero_count": int(np.sum(a == 0)), "zero_fraction": float(np.mean(a == 0)),
             "positive_count": int(np.sum(a > 0)), "positive_fraction": float(np.mean(a > 0))}
 
+# [BỔ SUNG SAU GÓP Ý] Ghi riêng kiểm tra rò rỉ theo cặp và thống kê đường hai bước từ context.
 def audit_context(context, positive_splits, n, all_edges):
     """JSON-ready reciprocity and directed two-hop/CN availability audit."""
     context = _pairs(context)
@@ -407,6 +454,11 @@ def sampler_summary(values):
 # Mỗi dương có một âm absent-dyad; thêm chiều ngược làm âm nếu chiều đó chưa quan sát.
 # joint_matched tìm âm cùng nguồn và gần về cấu trúc/text; random là bộ đối chứng.
 # Đầu ra profiles[profile][split]=(pairs,labels) và metadata để truy lại từng lần ghép.
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:212–214
+#     negative_count = sum(len(positives[key]) for key in ('train', 'validation', 'test'))
+#     negatives = sample_negatives(n, negative_count, edges, rng)
+#     negatives = np.array(negatives, dtype=np.int32)[rng.permutation(negative_count)]
+# [SAU GÓP Ý] Lấy âm gần mẫu dương theo nguồn, đường hai bước, bậc vào và cosine. Thêm âm đảo chiều hợp lệ; giữ random làm đối chứng.
 def build_profiles(n, edges, context, positives, text, seed):
     """Trả ``(profiles, metadata)``; mọi nonedge được chọn chỉ một dyad.
 
@@ -467,6 +519,25 @@ def build_profiles(n, edges, context, positives, text, seed):
             rng = np.random.default_rng(np.random.SeedSequence([int(seed), split_id, profile_id, 3107]))
             selected = []
 
+            # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:179–195
+            # def sample_negatives(n, count, forbidden, rng):
+            #     """Lấy các cặp node khác nhau chưa thấy liên kết, không trùng cạnh dương đã biết."""
+            #     if count > n * (n - 1) // 2 - len(forbidden):
+            #         raise ValueError('Not enough distinct nonedges for requested negative samples')
+            #     negatives = set()
+            #     while len(negatives) < count:
+            #         draws = rng.integers(0, n, size=(max(64, (count - len(negatives)) * 2), 2))
+            #         for a, b in draws:
+            #             a, b = int(a), int(b)
+            #             if a == b:
+            #                 continue
+            #             pair = canonical(a, b)
+            #             if pair not in forbidden:
+            #                 negatives.add(pair)
+            #                 if len(negatives) == count:
+            #                     break
+            #     return sorted(negatives)
+            # [SAU GÓP Ý] Đối chứng random lấy cặp có hướng trên dyad chưa có liên kết quan sát; nhánh dưới dựng bộ âm ghép.
             if profile == "random":
 
                 while len(selected) < len(positive):
@@ -605,6 +676,10 @@ def fingerprint(path):
 # Kiểm hash, nội dung và thứ tự hàng trước khi nạp vector (n_tài_khoản,384).
 # Vì sao: vector đúng kích thước nhưng gán nhầm tài khoản vẫn làm đặc trưng sai.
 # Đầu ra là vector dùng chung ba seed; kiểm tra này chưa xác minh cutoff thời gian văn bản.
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:310–311
+#         cache_dir = os.environ.get('BLUESKY_CACHE_DIR', str(HERE.parent / 'models_cache'))
+#         self.sbert_embedding, self.text_metadata = build_sbert_embeddings(texts, cache_dir, log)
+# [SAU GÓP Ý] Tái dùng vector SBERT đã lưu sau khi đối chiếu nguồn, thứ tự tài khoản và nội dung.
 def load_frozen_text(midterm, handles, texts, users_hash):
     """Chỉ tái dùng SBERT độc lập nhãn; tuyệt đối không dùng graph embedding cũ.
 
@@ -654,6 +729,13 @@ class Features:
     # Các tập và bậc chỉ lấy từ context; các cạnh mục tiêu không được đưa lại vào đây.
     def __init__(self, n, context, source_vectors, target_vectors, text_vectors):
 
+        # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:289–293
+        #         self.neighbors = [set() for _ in range(n)]
+        #         for a, b in message_edges:
+        #             self.neighbors[int(a)].add(int(b))
+        #             self.neighbors[int(b)].add(int(a))
+        #         self.degree = np.array([len(items) for items in self.neighbors], dtype=np.float32)
+        # [SAU GÓP Ý] Tách hàng xóm theo chiều đi và chiều đến, thay danh sách láng giềng đối xứng.
         self.out = [set() for _ in range(n)]
         self.inc = [set() for _ in range(n)]
         for u, v in context:
@@ -676,6 +758,15 @@ class Features:
         s = np.zeros((len(pairs), 7), np.float32)
         for i, (u, v) in enumerate(pairs):
             u, v = int(u), int(v)
+            # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:318–324
+            #             common = self.neighbors[a] & self.neighbors[b]
+            #             cn = len(common)
+            #             da, db = float(self.degree[a]), float(self.degree[b])
+            #             denominator = da + db - cn
+            #             structure[i] = [cn, cn / denominator if denominator else 0,
+            #                             sum(self.inverse_log[c] for c in common), da * db,
+            #                             sum(self.inverse_degree[c] for c in common), min(da, db), max(da, db)]
+            # [SAU GÓP Ý] Đếm đường u→w→v; hai cột bậc cuối là bậc ra của u và bậc vào của v.
             common = self.out[u] & self.inc[v]
             count = len(common)
             union = len(self.out[u] | self.inc[v])
@@ -687,8 +778,22 @@ class Features:
         u, v = pairs[:, 0], pairs[:, 1]
 
         # Hai phép toán mỗi phép cho32cột: nhân từng chiều và chênh lệch tuyệt đối; nối thành64cột.
+        # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:326–330
+        #         a, b = pairs[:, 0], pairs[:, 1]
+        #         # Node2Vec latent: Tích Hadamard + Trị tuyệt đối hiệu (64 chiều)
+        #         product = self.embedding[a] * self.embedding[b]
+        #         difference = np.abs(self.embedding[a] - self.embedding[b])
+        #         latent = np.concatenate([product, difference], axis=1)
+        # [SAU GÓP Ý] Vẫn ghép tích từng chiều và độ lệch tuyệt đối; hai đầu lấy vector theo vai trò nguồn và đích.
         e = np.hstack([self.source[u] * self.target[v], np.abs(self.source[u] - self.target[v])])
 
+        # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:332–336
+        #         # Sentence-BERT Cosine Similarity
+        #         cosine = (self.sbert_embedding[a] * self.sbert_embedding[b]).sum(axis=1).astype(np.float32)
+        #         both = self.present[a] & self.present[b]
+        #         one = self.present[a] ^ self.present[b]
+        #         text = np.column_stack([cosine, both, one]).astype(np.float32)
+        # [SAU GÓP Ý] Mỗi tài khoản trong cohort có vector text đã xác thực, nên hai cột cờ được ghi cố định 1 và 0.
         t = np.column_stack([(self.text[u] * self.text[v]).sum(1), np.ones(len(pairs)), np.zeros(len(pairs))]).astype(np.float32)
 
         return {'structure': s, 'embedding': e, 'text': t,
@@ -710,6 +815,15 @@ def best_threshold(y, scores):
 # Đầu vào y là đáp án, scores là điểm; dùng score>=threshold để tạo dự đoán0/1.
 # Đếm TP/FP/TN/FN rồi tính precision/recall/F1; AP/AUC được tính từ điểm liên tục.
 # Đây là bước CHẤM, không gọi fit hoặc chỉnh trọng số. AP không phải accuracy.
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:355–357
+#     precision, recall, _ = precision_recall_curve(labels, scores)
+#     prediction = scores >= threshold
+#     tn, fp, fn, tp = confusion_matrix(labels, prediction, labels=[0, 1]).ravel()
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:360–362
+#             'roc_auc': float(roc_auc_score(labels, scores)),
+#             'average_precision': float(average_precision_score(labels, scores)),
+#             'pr_auc_trapezoid': float(auc(recall, precision)),
+# [SAU GÓP Ý] Tính TP/FP/TN/FN trực tiếp từ nhãn và điểm tại ngưỡng, lưu AP và ROC-AUC. PR-AUC hình thang là cột của bản giữa kỳ.
 def metric(y, scores, threshold):
     pred = scores >= threshold
     tp = int(((y == 1) & pred).sum())
@@ -729,6 +843,17 @@ def metric(y, scores, threshold):
 # Thử từng cấu hình: fit train → chấm validation → tính AP → giữ AP cao nhất.
 # Vì sao cần validation: chọn cấu hình mà chưa nhìn kết quả test.
 # Đầu ra: model đã chọn và tuning; không fit lại theo từng profile test.
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:378–382
+#     specs = [('Structural_LR', 'structure', 'lr'), ('Structural_RF', 'structure', 'rf'),
+#              ('Node2Vec_LR', 'embedding', 'lr'), ('Structure_Node2Vec_RF', 'structure_embedding', 'rf')]
+#     if has_text:
+#         specs += [('Structure_Text_RF', 'structure_text', 'rf'),
+#                   ('Node2Vec_Text_RF', 'embedding_text', 'rf'), ('Fusion_RF', 'fusion', 'rf')]
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:396–398
+#             model.fit(train_x[group], train_y)
+#             score = model.predict_proba(valid_x[group])[:, 1]
+#             ap = float(average_precision_score(valid_y, score))
+# [SAU GÓP Ý] Đổi embedding đầu vào của các mô hình LR/RF từ Node2Vec sang DirectedWalk. AP validation vẫn chọn cấu hình.
 def train_classifiers(features, labels, seed, jobs):
     specs = [('Structural_LR','structure','lr'), ('Structural_RF','structure','rf'),
              ('DirectedWalk_LR','embedding','lr'), ('Structure_DirectedWalk_RF','structure_embedding','rf'),
@@ -758,6 +883,15 @@ def train_classifiers(features, labels, seed, jobs):
         fitted[name]={'model':best[1], 'group':group, 'setting':best[2], 'validation_ap':best[0]}
     return fitted,tuning
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:416–422
+#     for i, name in enumerate(
+#             ['Common_Neighbors', 'Jaccard', 'Adamic_Adar', 'Preferential_Attachment', 'Resource_Allocation']):
+#         predictions[name] = features['structure'][:, i]
+#     if has_text:
+#         predictions['Text_SBERT'] = features['text'][:, 0]
+#     for name, fitted in learned.items():
+#         predictions[name] = fitted['model'].predict_proba(features[fitted['group']])[:, 1]
+# [SAU GÓP Ý] Dùng các biến cấu trúc có hướng và thêm đối chứng cạnh ngược. Điểm Random vẫn băm cặp và seed.
 def predict(features, pairs, learned, seed, context_set):
 
     u,v = pairs[:,0].astype(np.uint64),pairs[:,1].astype(np.uint64)
@@ -792,6 +926,16 @@ def ranking_pairs(value, n: int, name: str) -> np.ndarray:
         raise ValueError(f"{name} contains a self loop")
     return result
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:429–436
+#     targets = defaultdict(set)
+#     for a, b in test_pairs[test_labels == 1]:
+#         targets[int(a)].add(int(b))
+#         targets[int(b)].add(int(a))
+#     rng = np.random.default_rng(seed + 400)
+#     users = sorted(targets)
+#     if len(users) > max_users:
+#         users = sorted(map(int, rng.choice(users, size=max_users, replace=False)))
+# [SAU GÓP Ý] Mỗi truy vấn cố định tài khoản nguồn. Hai bộ ứng viên dùng tỷ lệ âm:dương 10:1 và 100:1 làm mục tiêu.
 def build_ranking_candidates(n, edges, context, positives, seed, ratios=(10, 100),
                              forbidden_pairs=None):
     """Tạo ứng viên cho từng SOURCE có ít nhất một cạnh test dương.
@@ -950,6 +1094,25 @@ def build_ranking_candidates(n, edges, context, positives, seed, ratios=(10, 100
 # Nhóm theo nguồn, xếp điểm giảm dần, tính MRR/P@K/R@K/nDCG@K từng nguồn rồi lấy mean.
 # Mỗi nguồn có trọng số như nhau; ranking không cần ngưỡng phân loại.
 # Đầu ra gồm bảng từng query và metric tổng hợp; đây là ứng viên lấy mẫu.
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:457–473
+# def evaluate_ranking(groups, pairs, predictions):
+#     """Tính Precision/Recall@10/20/50 từng user rồi lấy trung bình theo user."""
+#     ids = {tuple(map(int, pair)): i for i, pair in enumerate(pairs)}
+#     rows, per_user = [], []
+#     for name, scores in predictions.items():
+#         accum = defaultdict(list)
+#         for user, candidates in groups:
+#             indices = [ids[pair] for pair, _ in candidates]
+#             labels = np.array([label for _, label in candidates])
+#             order = np.argsort(-scores[indices], kind='stable')
+#             for k in (10, 20, 50):
+#                 count = min(k, len(order))
+#                 hits = int(labels[order[:count]].sum())
+#                 precision = hits / count
+#                 recall = hits / int(labels.sum())
+#                 accum[f'precision_at_{k}'].append(precision)
+#                 accum[f'recall_at_{k}'].append(recall)
+# [SAU GÓP Ý] Mỗi nguồn là một truy vấn, mặc định K=10/20. Thêm MRR và nDCG, tiếp tục lấy trung bình theo truy vấn.
 def evaluate_ranking(labels, scores, query_ids, ks: Iterable[int] = (10, 20)):
     """Trả (bảng từng query, metric macro) cho cùng thứ tự ứng viên.
 
@@ -1065,6 +1228,7 @@ def difficulty(extractor,pairs,y,observed):
             'mean_target_in_degree':float(f['structure'][mask,6].mean())})
     return rows
 
+# [BỔ SUNG SAU GÓP Ý] Đối chiếu điểm u→v với v→u khi chỉ một trong hai hướng thật sự quan sát được. Điểm bằng nhau tính nửa.
 def orientation(pairs,y,scores,observed):
     index={tuple(map(int,p)):i for i,p in enumerate(pairs)}
     candidates=[(i,index[(int(v),int(u))]) for i,(u,v) in enumerate(pairs)
@@ -1086,6 +1250,7 @@ def orientation(pairs,y,scores,observed):
             **{m+'_reverse':float(s[j]) for m,s in scores.items()}})
     return rows,metrics
 
+# [BỔ SUNG SAU GÓP Ý] Đối chứng xáo nhãn train, chạy lại RF cấu hình cố định rồi chấm trên cùng bộ test.
 def run_shuffle(folder,features,labels,test_pairs,test_y,test_scores,seed,jobs,repeats):
     """Sanity control: chỉ xáo NHÃN TRAIN, không xáo graph/val/test.
 
@@ -1185,6 +1350,7 @@ def run_seed(args,handles,edges,text,seed):
     log(f'Seed {seed}: select directed GNN on validation only')
 
 
+    # [BỔ SUNG SAU GÓP Ý] Directed GraphSAGE học và chọn checkpoint trên cùng dữ liệu train/validation của các baseline.
     # BƯỚC 7. Học baseline GNN và chọn checkpoint trên validation.
     # Dấu * tách (pairs,labels) thành hai tham số. Test chỉ truyền selected['test'][0], tức cặp, không truyền nhãn test.
     gnn=fit_predict_gnn(x,context,*selected['train'],*selected['validation'],selected['test'][0],
@@ -1197,6 +1363,12 @@ def run_seed(args,handles,edges,text,seed):
 
     # BƯỚC 8. Chốt ngưỡng dự đoán từ validation.
     # Sau khi chọn model, chọn một ngưỡng riêng cho mỗi model bằng validation; chưa chấm test ở dòng này.
+    # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:559–562
+    #         valid_predictions = predict_all(features['validation'], datasets['validation'][0], learned, has_text, args.seed)
+    #         thresholds = {name: best_threshold(labels['validation'], score) for name, score in valid_predictions.items()}
+    #         validation = [{'model': name, 'split': 'validation', **evaluate(labels['validation'], score, thresholds[name])}
+    #                       for name, score in valid_predictions.items()]
+    # [SAU GÓP Ý] Quy tắc tối đa F1 trên validation có từ giữa kỳ. Bản này dùng chung model và ngưỡng cho cả hai bộ test.
     thresholds={m:best_threshold(labels['validation'],s) for m,s in val_scores.items()}
     joblib.dump({'learned':learned,'thresholds':thresholds},folder/'classifiers.joblib')
     save_predictions(folder/'validation_predictions.csv',*selected['validation'],val_scores)
@@ -1221,6 +1393,13 @@ def run_seed(args,handles,edges,text,seed):
 
     # BƯỚC 9. Chấm test bằng model/ngưỡng đã cố định.
     # Giữ nguyên model/ngưỡng; đổi bộ âm test để xem kết quả nhạy với độ khó thế nào.
+    # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:566–570
+    #         log(f'  3.2 Đánh giá test; mô hình chọn bằng validation: {selected}')
+    #         test_predictions = predict_all(features['test'], datasets['test'][0], learned, has_text, args.seed)
+    #         metrics = validation + [{'model': name, 'split': 'test', **evaluate(labels['test'], score, thresholds[name])}
+    #                                 for name, score in test_predictions.items()]
+    #         pairs, test_y = datasets['test']
+    # [SAU GÓP Ý] Một lần học trên joint_matched, sau đó chấm riêng bộ test random và joint_matched với cùng model/ngưỡng.
     for profile in ('random','joint_matched'):
         log(f'Seed {seed}: frozen evaluation / {profile}')
         pf = folder / profile
@@ -1247,6 +1426,11 @@ def run_seed(args,handles,edges,text,seed):
         orientation_rows.extend(om)
         cn=extractor.transform(pairs)['structure'][:,0]
 
+        # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:612–614
+        #         subgroups = {'CN_zero': features['test']['structure'][:, 0] == 0,
+        #                      'CN_at_least_3': features['test']['structure'][:, 0] >= 3,
+        #                      'both_have_text': features['test']['text'][:, 1] == 1}
+        # [SAU GÓP Ý] Nhóm dựa trên số đường hai bước có hướng từ nguồn đến đích. Phân tích độ khó chi tiết nằm ở summarize_results.py.
         for name,mask in [('TwoHop_zero',cn==0),('TwoHop_positive',cn>0)]:
             if len(np.unique(y[mask])) != 2:
                 continue
@@ -1325,6 +1509,17 @@ def summarize_rows(records,keys,metrics):
 # Mỗi seed tự chia/lấy mẫu/học, nên có thể có kết quả khác nhau.
 # Gộp metric từng seed thành mean và SD; không gộp nhãn của ba seed để fit một model.
 # Đầu ra: results/ với bảng tổng hợp, các thư mục seed và trạng thái core.
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:482–490
+# def main(argv=None):
+#     """Điều phối một seed từ đầu vào đến các file kết quả."""
+#     parser = argparse.ArgumentParser(description=__doc__)
+#     parser.add_argument('--edges', required=True, type=Path, help='Original CSV: FechaHora,handle,handleSeguidor')
+#     parser.add_argument('--users-text', required=True, type=Path,
+#                         help='CSV with handle,combined_text; exactly 4506 accounts')
+#     parser.add_argument('--out-dir', type=Path, default=HERE / 'results')
+#     parser.add_argument('--seed', type=int, default=42)
+#     parser.add_argument('--jobs', type=int, default=4)
+# [SAU GÓP Ý] Entrypoint nhận danh sách seed và gom các bảng sau run_seed; bộ điều phối gọi tiếp các bước kiểm tra.
 def train_main(argv=None):
     global LOG_PATH
     p=argparse.ArgumentParser(description=__doc__)

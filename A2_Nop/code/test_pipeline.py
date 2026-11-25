@@ -394,6 +394,12 @@ class RobustSamplingTests(unittest.TestCase):
                 for a, b in zip(first[profile][split], second[profile][split]):
                     np.testing.assert_array_equal(a, b)
 
+    # [GIỮA KỲ - CODE CŨ] Midterm1 code/test_pipeline.py:72-75
+    #         pairs, labels = datasets['test']
+    #         leaked = np.concatenate([message, pairs[labels == 1][:1]])
+    #         with self.assertRaises(AssertionError):
+    #             assert_protocol(leaked, datasets, edges)
+    # [SAU GÓP Ý] Kiểm thử giao nhau kiểm cả cạnh có hướng và hướng ngược ở bên dưới.
     def test_target_in_context_raises(self):
         n, edges, context, positive, text = sampling_test_fixture()
         profiles, _ = build_profiles(n, edges, context, positive, text, 42)

@@ -8,6 +8,8 @@ Các câu lệnh thực thi, dữ liệu và cấu hình giống bản nộp. B�
 
 Trong code, tìm `[LOGIC]` và `BƯỚC` để xem đầu vào → xử lý → lý do → đầu ra. File embedding cũng có diễn giải trực tiếp tại các đoạn lấy mẫu, loss, incoming/outgoing và checkpoint.
 
+Tìm `[GIỮA KỲ - CODE CŨ]` để đọc các dòng trích từ Midterm 1. Đọc tiếp `[SAU GÓP Ý]` và đoạn đang chạy ngay bên cạnh để so sánh. Nhãn `[BỔ SUNG SAU GÓP Ý]` chỉ những phần được viết thêm.
+
 ## Chạy sau khi bổ sung đầu vào
 
 Sau khi bổ sung đầu vào, mở PowerShell tại thư mục chứa README này:

@@ -4,6 +4,8 @@
 
 Đây là bản code ngắn về phần giải thích. Các lệnh tính toán, cấu hình và đầu vào giống bản gửi nhóm; chú thích tập trung vào các bước chính. Kho chứa mã nguồn; cần bổ sung dữ liệu và vector theo INPUT_MANIFEST.json trước khi chạy. Báo cáo PDF và logs của thí nghiệm đã thực hiện cần đính kèm riêng theo yêu cầu môn học.
 
+Tìm `[GIỮA KỲ - CODE CŨ]` để xem các đoạn code cũ chủ chốt được lưu bằng `#` ngay cạnh phần đã sửa.
+
 ## Bài toán và phương pháp
 
 Khôi phục quan hệ follow bị ẩn trong một snapshot Bluesky **có hướng**: người theo dõi → người được theo dõi. Chỉ xét cohort 4.506 tài khoản; dữ liệu sau lọc có 28.509 cạnh có hướng, tương ứng 17.833 dyad. Đây chưa phải đánh giá dự đoán quan hệ tương lai.

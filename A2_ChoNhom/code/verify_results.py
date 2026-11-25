@@ -228,6 +228,16 @@ def check_binary_file(metric_path, prediction_rows, thresholds):
         checked += 1
     return checked
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/verify_results.py:76-82.
+#     val = metrics.loc[metrics.model.eq(row.model) & metrics.split.eq('validation')].iloc[0]
+#     assert math.isclose(val.threshold_from_validation, row.threshold_from_validation)
+# checks['saved_test_metrics_recompute_from_predictions'] = True
+# # Mô hình được chọn phải thắng trên validation AP, không dựa vào test AP.
+# valid = metrics.loc[metrics.split.eq('validation')]
+# selected = valid.loc[valid.average_precision.idxmax(), 'model']
+# assert selected == manifest['selected_model_by_validation_ap']
+# [SAU GÓP Ý] Bản cũ so lựa chọn mô hình chung với validation AP. Hàm dưới tính lại F1 cho
+# mọi ngưỡng trên validation, kiểm grid theo từng mô hình và kiểm AP chọn cấu hình GNN.
 def check_validation_choices(folder, prediction_rows, models):
     """Ngưỡng đạt F1 tốt nhất trên validation; grid thắng dùng AP validation."""
     labels = np.array([int(r['label']) for r in prediction_rows])
@@ -254,6 +264,18 @@ def check_validation_choices(folder, prediction_rows, models):
     assert gnn['message_edge_count'] == len(pair_rows(folder / 'prepared' / 'context_edges.csv')[0])
     close(gnn['best_validation_ap'], max(t['best_validation_ap'] for t in gnn['trials']), 'GNN grid maximum')
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/verify_results.py:53-61.
+# neighbors = [set() for _ in range(len(nodes))]
+# for a, b in message:
+#     neighbors[a].add(b)
+#     neighbors[b].add(a)
+# for row in predictions.sample(n=min(100, len(predictions)), random_state=23).itertuples():
+#     common = neighbors[row.u] & neighbors[row.v]
+#     assert row.Common_Neighbors == len(common)
+#     expected = sum(1 / math.log(len(neighbors[c])) for c in common)
+#     assert math.isclose(row.Adamic_Adar, expected, rel_tol=2e-6, abs_tol=2e-6)
+# [SAU GÓP Ý] Bản cũ dựng láng giềng hai chiều để thử CN/AA. Bản dưới dựng các tập vào/ra riêng
+# để tính lại đặc trưng trên đồ thị có hướng và đối chiếu xác suất mô hình đã lưu.
 class IndependentFeatures:
 
     def __init__(self, n, context, source, target, text):
@@ -330,6 +352,19 @@ def replay(pairs, pred_rows, models, feature_builder, gnn, cap=None):
         count += len(ids)
     return count
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/verify_results.py:29-38.
+# for name in ('train', 'validation', 'test'):
+#     table = pd.read_csv(prepared / f'{name}_pairs.csv')
+#     pos = {tuple(pair) for pair in table.loc[table.label.eq(1), ['u', 'v']].to_numpy().tolist()}
+#     neg = {tuple(pair) for pair in table.loc[table.label.eq(0), ['u', 'v']].to_numpy().tolist()}
+#     assert len(pos) == len(neg) == len(table) // 2
+#     assert not (pos & positives or neg & negatives or pos & message or neg & edges)
+#     positives |= pos
+#     negatives |= neg
+#     pairs_by_split[name] = table
+# assert positives | message == edges
+# [SAU GÓP Ý] Bản cũ yêu cầu đúng 1:1 và chặn trùng theo cặp. Hàm dưới chặn trùng cả dyad
+# qua các block và yêu cầu có cặp âm ngược chiều khi chỉ thấy một chiều dương.
 def check_labels(context, observed, positives, datasets):
     allocated, ordered = dyads(context), pairs_set(context)
     for split in ('train', 'validation', 'test'):
@@ -397,6 +432,16 @@ def check_sampling_metadata(folder, context, observed, positives, builder):
     assert len(match_lookup) == sum(map(len, positives.values()))
     return {'matched_pairs_verified': len(match_lookup), 'crossprofile_absent_dyads': len(absent_used)}
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/verify_results.py:99-105.
+# per_user = pd.read_csv(folder / 'ranking_per_user.csv')
+# ranking_metrics = pd.read_csv(folder / 'ranking_metrics.csv')
+# for row in ranking_metrics.itertuples():
+#     for k in (10, 20, 50):
+#         values = per_user.loc[per_user.model.eq(row.model) & per_user.k.eq(k)]
+#         assert math.isclose(values.precision_at_k.mean(), getattr(row, f'precision_at_{k}'), abs_tol=1e-10)
+#         assert math.isclose(values.recall_at_k.mean(), getattr(row, f'recall_at_{k}'), abs_tol=1e-10)
+# [SAU GÓP Ý] Bản cũ lấy trung bình Precision/Recall@10,20,50 từ bảng per-user đã xuất.
+# Bản dưới tính trực tiếp từ nhãn và thứ tự điểm từng query, thêm MRR và nDCG với K=10,20.
 def ranking_formula(labels, scores, query_ids, ks=(10, 20)):
     records = []
     grouped = np.argsort(query_ids, kind='stable')
@@ -706,6 +751,7 @@ def independent_positive_features(source, seed, text):
 # Xử lý: dựng lại feature, Q25/Q75 TRAIN, thành viên nhóm và đúng cặp âm matched.
 # Vì sao: nhóm/cặp bị chọn sai có thể làm metric đẹp hơn dù điểm mô hình không đổi.
 # Đầu ra: đối chiếu count/metric/summary/hash và ghi independent_verification.json.
+# [BỔ SUNG SAU GÓP Ý] Tự dựng lại đặc trưng, mặt nạ nhóm độ khó và mẫu âm ghép để so với bảng audit đã ghi.
 def verify_positive(source, audit):
     if not __debug__:
         raise RuntimeError('Verification requires assertions; do not use python -O')
@@ -900,6 +946,7 @@ def verify_positive(source, audit):
 # Xử lý: chọn lại ngưỡng bằng sklearn ROC rồi tính metric bằng công thức verifier riêng.
 # Vì sao: phát hiện chọn ngưỡng bằng test hoặc tổng hợp mean/SD sai; không tối ưu lại model.
 # Đầu ra: independent_verification.json của threshold audit khi mọi đối chiếu đạt.
+# [BỔ SUNG SAU GÓP Ý] Tính lại lựa chọn ngưỡng từ validation và các chỉ số phát sinh khi áp lên test.
 def verify_threshold(results,out):
     """Đối chiếu lựa chọn bằng sklearn ROC và metric bằng công thức verifier riêng."""
     if not __debug__:
@@ -993,6 +1040,7 @@ def verify_threshold(results,out):
 # Xử lý: DÙNG LẠI proposal_derive để tạo byte dự kiến, so file, ngưỡng và hash nguồn/code.
 # Vì sao: đây là kiểm tái lập cùng hàm dựng bảng, không phải thuật toán kiểm chứng độc lập hoàn toàn.
 # Đầu ra: independent_verification.json; sửa chú thích đổi hash nên không sửa provenance cũ để ép khớp.
+# [BỔ SUNG SAU GÓP Ý] Kiểm tra giá trị và nguồn của bảng bằng chứng đã xuất trước khi dùng trong báo cáo.
 def verify_proposal(results, positive, output):
     """Tính lại toàn bộ bảng và kiểm cả byte/hash, không tin cờ completed đơn lẻ."""
     results, positive, output = map(lambda p: Path(p).resolve(), (results, positive, output))

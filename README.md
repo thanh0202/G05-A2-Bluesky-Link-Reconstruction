@@ -9,6 +9,8 @@ Hai bản mã nguồn được đăng trực tiếp để xem và đọc trên G
 
 **[Đọc giải thích code, công thức và sơ đồ hoạt động](A2_ChoNhom/docs/HUONG_DAN_CODE_LOGIC.md).**
 
+Tìm `[GIỮA KỲ - CODE CŨ]` trong file Python để xem đoạn trích từ bản Midterm 1, đặt ngay cạnh phần đã sửa. Dòng `[SAU GÓP Ý]` giải thích thay đổi, còn `[BỔ SUNG SAU GÓP Ý]` đánh dấu phần viết thêm. Các đoạn trích dùng `#` để Python bỏ qua khi chạy.
+
 ## Bài toán và phương pháp
 
 Khôi phục cạnh follow bị che trong một snapshot Bluesky có hướng: người theo dõi → người được theo dõi. Chưa đánh giá quan hệ tương lai. Cohort 4.506 tài khoản; sau lọc có 28.509 cạnh có hướng và 17.833 dyad.

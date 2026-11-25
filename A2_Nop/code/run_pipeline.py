@@ -134,6 +134,13 @@ def load_graph(edges_path, users_path):
         for row in reader:
             counts["input_edge_rows"] += 1
 
+            # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:59–61
+            # def canonical(a, b):
+            #     """Đưa cạnh vô hướng về thứ tự nhỏ-trước để (A,B) và (B,A) chỉ tính một lần."""
+            #     return (a, b) if a < b else (b, a)
+            # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:146
+            #                 edges.add(canonical(ids[a], ids[b]))
+            # [SAU GÓP Ý] Lưu follower → tài khoản được follow; chỉ loại những dòng trùng cùng hướng.
             source = (row.get("handleSeguidor") or "").strip().lower()
             target = (row.get("handle") or "").strip().lower()
             if not source or not target:
@@ -190,6 +197,20 @@ def split_grouped(edges, n, seed):
     if np.any(edges[:, 0] == edges[:, 1]) or len(_edge_set(edges)) != len(edges):
         raise ValueError("Split input must contain unique, loop-free ordered edges.")
 
+    # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:200–211
+    #     rng = np.random.default_rng(seed)
+    #     ordered = np.array(sorted(edges), dtype=np.int32)
+    #     ordered = ordered[rng.permutation(len(ordered))]
+    #     train_stop = int(len(ordered) * 0.70)
+    #     valid_stop = train_stop + int(len(ordered) * 0.15)
+    #     message_stop = int(train_stop * message_fraction)
+    #     positives = {
+    #         'message': ordered[:message_stop],
+    #         'train': ordered[message_stop:train_stop],
+    #         'validation': ordered[train_stop:valid_stop],
+    #         'test': ordered[valid_stop:],
+    #     }
+    # [SAU GÓP Ý] Giữ tỷ lệ 70/15/15, chia theo dyad để u→v và v→u ở cùng phần. Khóa dyad chỉ dùng để chia.
     canonical, inverse = np.unique(np.sort(edges, axis=1), axis=0, return_inverse=True)
     if len(canonical) < 8:
         raise ValueError("At least eight unordered dyads are required for four blocks.")
@@ -279,6 +300,7 @@ def _summary(values):
             "zero_count": int(np.sum(a == 0)), "zero_fraction": float(np.mean(a == 0)),
             "positive_count": int(np.sum(a > 0)), "positive_fraction": float(np.mean(a > 0))}
 
+# [BỔ SUNG SAU GÓP Ý] Ghi riêng kiểm tra rò rỉ theo cặp và thống kê đường hai bước từ context.
 def audit_context(context, positive_splits, n, all_edges):
     """JSON-ready reciprocity and directed two-hop/CN availability audit."""
     context = _pairs(context)
@@ -392,6 +414,11 @@ def sampler_summary(values):
             "max": float(a.max()) if len(a) else None}
 
 # Tạo cặp dương/âm matched và random; thêm âm đảo chiều hợp lệ.
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:212–214
+#     negative_count = sum(len(positives[key]) for key in ('train', 'validation', 'test'))
+#     negatives = sample_negatives(n, negative_count, edges, rng)
+#     negatives = np.array(negatives, dtype=np.int32)[rng.permutation(negative_count)]
+# [SAU GÓP Ý] Lấy âm gần mẫu dương theo nguồn, đường hai bước, bậc vào và cosine. Thêm âm đảo chiều hợp lệ; giữ random làm đối chứng.
 def build_profiles(n, edges, context, positives, text, seed):
     """Trả ``(profiles, metadata)``; mọi nonedge được chọn chỉ một dyad.
 
@@ -585,6 +612,10 @@ def fingerprint(path):
             'modified_ns': s.st_mtime_ns}
 
 # Nạp vector văn bản sẵn có; kiểm tra đúng nguồn, thứ tự tài khoản và số chiều.
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:310–311
+#         cache_dir = os.environ.get('BLUESKY_CACHE_DIR', str(HERE.parent / 'models_cache'))
+#         self.sbert_embedding, self.text_metadata = build_sbert_embeddings(texts, cache_dir, log)
+# [SAU GÓP Ý] Tái dùng vector SBERT đã lưu sau khi đối chiếu nguồn, thứ tự tài khoản và nội dung.
 def load_frozen_text(midterm, handles, texts, users_hash):
     """Chỉ tái dùng SBERT độc lập nhãn; tuyệt đối không dùng graph embedding cũ.
 
@@ -644,6 +675,15 @@ class Features:
         s = np.zeros((len(pairs), 7), np.float32)
         for i, (u, v) in enumerate(pairs):
             u, v = int(u), int(v)
+            # [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:318–324
+            #             common = self.neighbors[a] & self.neighbors[b]
+            #             cn = len(common)
+            #             da, db = float(self.degree[a]), float(self.degree[b])
+            #             denominator = da + db - cn
+            #             structure[i] = [cn, cn / denominator if denominator else 0,
+            #                             sum(self.inverse_log[c] for c in common), da * db,
+            #                             sum(self.inverse_degree[c] for c in common), min(da, db), max(da, db)]
+            # [SAU GÓP Ý] Đếm đường u→w→v; hai cột bậc cuối là bậc ra của u và bậc vào của v.
             common = self.out[u] & self.inc[v]
             count = len(common)
             union = len(self.out[u] | self.inc[v])
@@ -744,6 +784,16 @@ def ranking_pairs(value, n: int, name: str) -> np.ndarray:
         raise ValueError(f"{name} contains a self loop")
     return result
 
+# [GIỮA KỲ - CODE CŨ] Midterm1/code/run_pipeline.py:429–436
+#     targets = defaultdict(set)
+#     for a, b in test_pairs[test_labels == 1]:
+#         targets[int(a)].add(int(b))
+#         targets[int(b)].add(int(a))
+#     rng = np.random.default_rng(seed + 400)
+#     users = sorted(targets)
+#     if len(users) > max_users:
+#         users = sorted(map(int, rng.choice(users, size=max_users, replace=False)))
+# [SAU GÓP Ý] Mỗi truy vấn cố định tài khoản nguồn. Hai bộ ứng viên dùng tỷ lệ âm:dương 10:1 và 100:1 làm mục tiêu.
 def build_ranking_candidates(n, edges, context, positives, seed, ratios=(10, 100),
                              forbidden_pairs=None):
     """Tạo ứng viên cho từng SOURCE có ít nhất một cạnh test dương.
@@ -1121,6 +1171,7 @@ def run_seed(args,handles,edges,text,seed):
     log(f'Seed {seed}: select directed GNN on validation only')
 
 
+    # [BỔ SUNG SAU GÓP Ý] Directed GraphSAGE học và chọn checkpoint trên cùng dữ liệu train/validation của các baseline.
     # BƯỚC 7. Học baseline GNN và chọn checkpoint trên validation.
     gnn=fit_predict_gnn(x,context,*selected['train'],*selected['validation'],selected['test'][0],
         seed=seed,jobs=args.jobs,max_epochs=args.gnn_epochs,patience=15,hidden_grid=(32,64))
