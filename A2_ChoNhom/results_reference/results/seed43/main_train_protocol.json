@@ -1,0 +1,15 @@
+{
+  "version": "directed-feedback-complete-v3",
+  "train_profile": "joint_matched + all absent reverses of one-way positives",
+  "model_selection_rounds_per_model_seed": 1,
+  "evaluation_profiles_share_identical_models_and_thresholds": true,
+  "test_used_for_model_selection": false,
+  "matching_weights_fitted_on_test": false,
+  "classifier_file_sha256": "a1dd368eff95962d6df5c515dd310a096fde4d0b9cac8461b58b2a32672d978c",
+  "context_sha256": "ba13ed35b6becdf33b2d3b193b3e3360ea96b88c3f95514e71917146642a4832",
+  "train_pairs_sha256": "cfb904d6ab93bd5b861751bf86038da552d962a0f6ee412b8640245785f23076",
+  "validation_pairs_sha256": "22aa724b931aaee22b4f2b7886b18bedaf36135b12e9b3ef91f2a0ab3a0a1d9e",
+  "sampling_uses_positive_features_for_candidate_design": true,
+  "meaning": "Label-conditioned matched case-control benchmark, not naturally sampled prevalence.",
+  "text_temporal_provenance_verified": false
+}
