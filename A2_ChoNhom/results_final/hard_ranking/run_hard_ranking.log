@@ -1,0 +1,43 @@
+Seed 42: fit classifiers
+42 random ratio10 Structural_LR P@10 0.18999
+42 random ratio10 Fusion_RF P@10 0.15113
+42 random ratio10 SVD_Fusion_RF P@10 0.17675
+42 random ratio100 Structural_LR P@10 0.12965
+42 random ratio100 Fusion_RF P@10 0.05772
+42 random ratio100 SVD_Fusion_RF P@10 0.09762
+Largest difference from CK4 0.0
+42 matched ratio10 Structural_LR P@10 0.14405
+42 matched ratio10 Fusion_RF P@10 0.13002
+42 matched ratio10 SVD_Fusion_RF P@10 0.13569
+42 matched ratio100 Structural_LR P@10 0.08261
+42 matched ratio100 Fusion_RF P@10 0.05357
+42 matched ratio100 SVD_Fusion_RF P@10 0.07084
+Seed 43: fit classifiers
+43 random ratio10 Structural_LR P@10 0.1939
+43 random ratio10 Fusion_RF P@10 0.14787
+43 random ratio10 SVD_Fusion_RF P@10 0.17394
+43 random ratio100 Structural_LR P@10 0.13064
+43 random ratio100 Fusion_RF P@10 0.06364
+43 random ratio100 SVD_Fusion_RF P@10 0.09377
+Largest difference from CK4 0.0
+43 matched ratio10 Structural_LR P@10 0.14374
+43 matched ratio10 Fusion_RF P@10 0.13249
+43 matched ratio10 SVD_Fusion_RF P@10 0.13846
+43 matched ratio100 Structural_LR P@10 0.08576
+43 matched ratio100 Fusion_RF P@10 0.06243
+43 matched ratio100 SVD_Fusion_RF P@10 0.06949
+Seed 44: fit classifiers
+44 random ratio10 Structural_LR P@10 0.18691
+44 random ratio10 Fusion_RF P@10 0.14982
+44 random ratio10 SVD_Fusion_RF P@10 0.17406
+44 random ratio100 Structural_LR P@10 0.12448
+44 random ratio100 Fusion_RF P@10 0.05822
+44 random ratio100 SVD_Fusion_RF P@10 0.09604
+Largest difference from CK4 0.0
+44 matched ratio10 Structural_LR P@10 0.1433
+44 matched ratio10 Fusion_RF P@10 0.13015
+44 matched ratio10 SVD_Fusion_RF P@10 0.13453
+44 matched ratio100 Structural_LR P@10 0.08222
+44 matched ratio100 Fusion_RF P@10 0.05737
+44 matched ratio100 SVD_Fusion_RF P@10 0.06967
+Completed paired ranking
