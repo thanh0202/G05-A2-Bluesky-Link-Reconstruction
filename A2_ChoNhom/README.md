@@ -1,6 +1,18 @@
+# G05 · A.2 | Tài liệu dành cho nhóm
+
+## Bản cuối kỳ
+
+**[Mở mã nguồn cuối kỳ](A2_Bluesky/)** · [Hướng dẫn chạy](A2_Bluesky/README.md) · [Báo cáo PDF](A2_Bluesky/BaoCao.pdf) · [Tra cứu mã nguồn và 24 phương án](A2_Tra_cuu_code_va_mo_hinh.html)
+
+Vào thư mục `A2_Bluesky` để dùng bản mới. Mở [models](A2_Bluesky/models/) để xem các mô hình, [ranking](A2_Bluesky/ranking/) để xem cách đánh giá Top-K và [results_final](A2_Bluesky/results_final/) để đối chiếu kết quả. Khi đọc trên máy, giữ tệp HTML cạnh thư mục `A2_Bluesky` để các liên kết hoạt động.
+
+## Bản giữa kỳ 2
+
+Phần hướng dẫn bên dưới dành cho mã nguồn cũ trong [code](code/). Các đường dẫn được tính từ thư mục `A2_ChoNhom`.
+
 > Mã nguồn được đăng trực tiếp, không có ZIP/dữ liệu/vector kèm theo. Bổ sung đầu vào theo [data/README.md](data/README.md), [text_assets/README.md](text_assets/README.md) và [INPUT_MANIFEST.json](INPUT_MANIFEST.json) trước khi chạy.
 
-# G05 – A.2 | Code và giải thích dành cho thành viên nhóm
+## Tài liệu giữa kỳ 2
 
 Các câu lệnh thực thi, dữ liệu và cấu hình giống bản nộp. Bản này thêm chú thích logic ngay trong code và một hướng dẫn đọc dành cho người chưa quen đồ án.
 

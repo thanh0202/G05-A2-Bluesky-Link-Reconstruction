@@ -1,0 +1,246 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G05 A.2 • Tra cứu code và kết quả Bluesky</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7fa;color:#132942;font:16px/1.55 'Segoe UI',Arial,sans-serif;margin:0}main{margin:auto;max-width:1180px;padding:22px}h1{line-height:1.15;letter-spacing:-1px;font-size:clamp(28px,4vw,42px);margin:.3em 0}h2{font-size:24px;line-height:1.25}header{background:#102d48;color:white;border-radius:14px;padding:25px 30px}small{font-weight:700;letter-spacing:1.1px;color:#93ead8}nav{display:flex;flex-wrap:wrap;gap:20px;margin:18px 0}a{color:#006e68;text-underline-offset:3px}section{background:white;padding:18px 24px;margin:18px 0;border:1px solid #d7e2eb;border-radius:12px}section>h2:first-child{margin-top:2px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dce6ed}tr:nth-child(even){background:#f3f8fb}th{background:#133752;color:white;white-space:nowrap}code{font:13px Consolas,monospace;white-space:nowrap}b{color:#006d5a}summary{cursor:pointer;color:#075b75;font-weight:600}pre{color:#16445b;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf6fa;max-height:360px;overflow:auto;padding:14px;font:13px/1.55 Consolas,monospace}details{margin:10px 0}aside{margin:14px 0;background:#e0f5ef;border-left:4px solid #007669;padding:14px}input{font:inherit;border:1px solid #7897a9;border-radius:6px;padding:8px 12px;max-width:100%;width:380px;margin:4px 0 14px} @media print{body{font-size:10pt;background:white}main,section{padding:0}header{color:black;background:white;padding:0}nav,input,details{display:none}section{border:none}table,code{font-size:8pt}th{color:black;background:#eee}td,th{padding:3px}tr{break-inside:avoid}.scroll{overflow:visible}a{text-decoration:none;color:black}}
+</style><main><header><small>IS353 &nbsp; / &nbsp; G05 A.2 &nbsp; / &nbsp; BLUESKY</small>
+<h1>Từ mã nguồn đến kết quả thí nghiệm</h1>
+Khôi phục cạnh follow có hướng trong một lần quan sát mạng. Đối chiếu A2_Nop ở commit 83e716c với 21 tệp Python trong A2_Bluesky.</header>
+<nav><a href="#old">9 tệp gốc</a><a href="#new">12 tệp bổ sung</a><a href="#methods">24 phương án</a><a href="#rank">Xếp hạng</a><a href="#read">Xem code</a><a href="#check">Kiểm chứng</a></nav>
+<aside><b>Điểm dễ nhầm khi thuyết trình.</b> Bản GitHub dùng tên “Fusion RF (DirectedWalk)” cho <code>Fusion_RF</code> ở trang 7, 9 và 11. Bản nội bộ viết tắt là “DirectedWalk RF”. Mô hình này có 74 cột, gồm cả văn bản. <code>Structure_DirectedWalk_RF</code> chỉ có 71 cột. Ở trang 12, “SVD RF” viết tắt cho <code>SVD_Fusion_RF</code>.</aside>
+<section id="old"><h2>1. Từ bản giữa kỳ 2 đến thư mục hiện tại</h2>
+<p>Đã so sánh định nghĩa hàm và lớp đang hoạt động, bỏ qua chú thích và chuỗi mô tả. Cả 163 định nghĩa cấp mô-đun của 9 tệp gốc đều còn trong tệp tương ứng. Số dòng tính cả chú thích và dòng trống. Mở liên kết để xem file trên máy khi trang này nằm cạnh thư mục A2_Bluesky.</p><div class="scroll"><table><thead><tr><th>A2_Nop</th><th>A2_Bluesky</th><th>Điểm cần biết</th></tr></thead><tbody><tr><td><code>code/data_preparation/collect_bluesky_posts.py</code></td><td><a href="A2_Bluesky/data_collection/collect_bluesky_posts.py">data_collection/collect_bluesky_posts.py</a><br>358 dòng</td><td>Tách riêng phần gọi API và lưu tiến độ. Hàm fetch_posts ở dòng 155.</td></tr><tr><td><code>code/data_preparation/preprocess_bluesky_posts.py</code></td><td><a href="A2_Bluesky/data_preparation/preprocess_bluesky_posts.py">data_preparation/preprocess_bluesky_posts.py</a><br>143 dòng</td><td>Giữ clean_text ở dòng 27. Đầu vào là posts_raw.jsonl.</td></tr><tr><td><code>code/embedding_models.py</code></td><td><a href="A2_Bluesky/models/embedding_models.py">models/embedding_models.py</a><br>1182 dòng</td><td>DirectedWalk ở dòng 284 và GraphSAGE ở dòng 598. 17 hàm và lớp cấp mô-đun giữ nguyên logic.</td></tr><tr><td><code>code/run_midterm.py</code></td><td><a href="A2_Bluesky/pipeline/run_training.py">pipeline/run_training.py</a><br>245 dòng</td><td>Đổi tên, cập nhật đường dẫn và đối số. main ở dòng 93 vẫn chạy tám bước. main.py ở thư mục gốc là tệp khác.</td></tr><tr><td><code>code/run_pipeline.py</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">models/run_pipeline.py</a><br>2880 dòng</td><td>Giữ logic học và chấm điểm. Thêm --text-assets và vẫn nhận --midterm-dir.</td></tr><tr><td><code>code/summarize_results.py</code></td><td><a href="A2_Bluesky/evaluation/summarize_results.py">evaluation/summarize_results.py</a><br>1341 dòng</td><td>Tra đặc trưng từ models/run_pipeline.py. Phân nhóm ở dòng 171 và chọn ngưỡng ở dòng 552.</td></tr><tr><td><code>code/test_pipeline.py</code></td><td><a href="A2_Bluesky/evaluation/test_pipeline.py">evaluation/test_pipeline.py</a><br>982 dòng</td><td>Chuyển thư mục chạy kiểm thử. Thêm IntegratedProjectTests ở dòng 725, nâng tổng số từ 56 lên 58.</td></tr><tr><td><code>code/verify_results.py</code></td><td><a href="A2_Bluesky/evaluation/verify_results.py">evaluation/verify_results.py</a><br>1521 dòng</td><td>Đổi cách tìm mô-đun. Giữ kiểm tra nhãn, tập chia, điểm và ngưỡng.</td></tr><tr><td><code>tools/export_report_assets.py</code></td><td><a href="A2_Bluesky/tools/export_report_assets.py">tools/export_report_assets.py</a><br>316 dòng</td><td>Đổi đường dẫn vào/ra. Xuất bảng và biểu đồ từ kết quả tham chiếu.</td></tr></tbody></table></div></section><section id="new"><h2>2. Các tệp bổ sung và cách sử dụng</h2><div class="scroll"><table><thead><tr><th>Tệp</th><th>Vai trò và dòng cần xem</th></tr></thead><tbody><tr><td><a href="A2_Bluesky/data_preparation/audit_temporal_scope.py">data_preparation/audit_temporal_scope.py</a><br>191 dòng</td><td>audit (86) kiểm tra mốc FechaHora theo tài khoản đích.</td></tr><tr><td><a href="A2_Bluesky/evaluation/check_results.py">evaluation/check_results.py</a><br>183 dòng</td><td>splits (61) kiểm tra dyad và nhãn. hard_ranking (87) đối chiếu điểm theo từng nguồn.</td></tr><tr><td><a href="A2_Bluesky/main.py">main.py</a><br>59 dòng</td><td>Chọn lệnh ở dòng 37. Chạy mặc định kiểm tra dữ liệu rồi mở demo từ điểm có sẵn.</td></tr><tr><td><a href="A2_Bluesky/models/run_directed_svd.py">models/run_directed_svd.py</a><br>333 dòng</td><td>PairEncoder (101) và tune (158) tạo biểu diễn SVD và huấn luyện LR/RF.</td></tr><tr><td><a href="A2_Bluesky/models/run_xgb_gae.py">models/run_xgb_gae.py</a><br>400 dòng</td><td>DirectedGAE (29), train_gae (99), feature_sets (139), fit_classifiers (153).</td></tr><tr><td><a href="A2_Bluesky/pipeline/run_benchmarks.py">pipeline/run_benchmarks.py</a><br>81 dòng</td><td>main (27) điều phối kiểm tra thời gian, SVD và danh sách ngắn. GAE và âm khó có lệnh riêng.</td></tr><tr><td><a href="A2_Bluesky/ranking/paired_candidate_ranking.py">ranking/paired_candidate_ranking.py</a><br>259 dòng</td><td>analyze_seed (95) cân số ứng viên từ hai bộ test phân loại. Đây là phép thử danh sách ngắn.</td></tr><tr><td><a href="A2_Bluesky/ranking/prepare_hard_ranking.py">ranking/prepare_hard_ranking.py</a><br>96 dòng</td><td>read_inputs (25) kiểm tra tập chia. rebuild (55) tạo lại biểu diễn và checkpoint để chấm âm khó.</td></tr><tr><td><a href="A2_Bluesky/ranking/ranking_xgb_gae.py">ranking/ranking_xgb_gae.py</a><br>87 dòng</td><td>prepare_ranking (12) và rank_seed (31) chấm sáu phương án mới, kế thừa năm đối chứng.</td></tr><tr><td><a href="A2_Bluesky/ranking/run_hard_ranking.py">ranking/run_hard_ranking.py</a><br>340 dòng</td><td>matched_lists (25), lr_models (117), fit_models (142), evaluate (187), aggregate (272).</td></tr><tr><td><a href="A2_Bluesky/tools/build_report.py">tools/build_report.py</a><br>578 dòng</td><td>Đọc ba bảng phân loại ở khối dòng 302–313 và chọn mô hình hiển thị trong ranking ở dòng 345.</td></tr><tr><td><a href="A2_Bluesky/tools/demo_offline.py">tools/demo_offline.py</a><br>203 dòng</td><td>read_all_scores (110) ghép điểm của 24 phương án theo cặp có hướng và kiểm tra nhãn.</td></tr></tbody></table></div></section><section id="methods"><h2>3. Tra 24 phương án phân loại</h2><p>Mỗi điểm là trung bình ba seed 42, 43 và 44. Cả hai bộ test đều có âm đảo chiều. Ba cột cuối dùng âm ghép. Giá trị cao nhất mỗi cột được in đậm. Các số trong tên hàm bên dưới là số dòng của mã nguồn hiện tại.</p><input type="search" id="find" aria-label="Tìm mô hình" placeholder="Tìm tên mô hình, ví dụ SVD, LR, GAE"><div class="scroll"><table id="mm"><thead><tr><th>#</th><th>Tên cột trong CSV</th><th>Tệp và vị trí</th><th>Tín hiệu</th><th>AP ngẫu nhiên</th><th>AP ghép</th><th>AUC</th><th>F1</th></tr></thead><tbody><tr><td>1</td><td><code>Random</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>predict 1316–1321</td><td>Điểm giả ngẫu nhiên theo cặp và seed</td><td>0,4477</td><td>0,4476</td><td>0,5030</td><td>0,6153</td></tr><tr><td>2</td><td><code>Directed_TwoHop</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>transform 1108–1119</td><td>Đếm đường đi u → w → v</td><td>0,7149</td><td>0,5491</td><td>0,5573</td><td>0,6154</td></tr><tr><td>3</td><td><code>Directed_Jaccard</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>transform 1108–1119</td><td>Chuẩn hóa số trung gian theo hợp</td><td>0,6977</td><td>0,5099</td><td>0,5510</td><td>0,6154</td></tr><tr><td>4</td><td><code>Directed_AdamicAdar</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>transform 1120</td><td>Ưu tiên nút trung gian ít liên kết</td><td>0,7201</td><td>0,5653</td><td>0,5637</td><td>0,6154</td></tr><tr><td>5</td><td><code>PA_OutIn</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>transform 1121</td><td>Bậc ra nguồn × bậc vào đích</td><td>0,7730</td><td>0,5391</td><td>0,5537</td><td>0,6154</td></tr><tr><td>6</td><td><code>Directed_RA</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>transform 1121</td><td>Tổng nghịch đảo bậc trung gian</td><td>0,7176</td><td>0,5660</td><td>0,5712</td><td>0,6154</td></tr><tr><td>7</td><td><code>Text_SBERT</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>load_frozen_text 974, cosine 1136</td><td>Cosine hai vector SBERT 384 chiều đã lưu</td><td>0,7391</td><td>0,4666</td><td>0,5238</td><td>0,6153</td></tr><tr><td>8</td><td><code>Reverse_Edge_Control</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>predict 1327</td><td>Kiểm tra cạnh đảo trong context</td><td>0,4445</td><td>0,4445</td><td>0,5000</td><td>0,6154</td></tr><tr><td>9</td><td><code>Structural_LR</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>train_classifiers 1262</td><td>7 cấu trúc</td><td><b>0,8150</b></td><td>0,5878</td><td>0,5899</td><td>0,6154</td></tr><tr><td>10</td><td><code>Structural_RF</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>train_classifiers 1262</td><td>7 cấu trúc</td><td>0,6958</td><td>0,5861</td><td>0,6031</td><td>0,6142</td></tr><tr><td>11</td><td><code>DirectedWalk_LR</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>train_classifiers 1263</td><td>64 DirectedWalk</td><td>0,6510</td><td>0,5140</td><td>0,5904</td><td>0,6198</td></tr><tr><td>12</td><td><code>Structure_DirectedWalk_RF</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>train_classifiers 1263</td><td>7 + 64 DirectedWalk</td><td>0,7058</td><td>0,6152</td><td>0,6400</td><td>0,6234</td></tr><tr><td>13</td><td><code>Structure_Text_RF</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>train_classifiers 1264</td><td>7 + 3 văn bản</td><td>0,7437</td><td>0,5930</td><td>0,6088</td><td>0,6151</td></tr><tr><td>14</td><td><code>DirectedWalk_Text_RF</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>train_classifiers 1264</td><td>64 DirectedWalk + 3 văn bản</td><td>0,7005</td><td>0,5663</td><td>0,6189</td><td>0,6223</td></tr><tr><td>15</td><td><code>Fusion_RF</code></td><td><a href="A2_Bluesky/models/run_pipeline.py">run_pipeline.py</a><br>train_classifiers 1265</td><td>7 + 64 DirectedWalk + 3 văn bản</td><td>0,7114</td><td>0,6155</td><td>0,6401</td><td>0,6255</td></tr><tr><td>16</td><td><code>Directed_GraphSAGE</code></td><td><a href="A2_Bluesky/models/embedding_models.py">embedding_models.py</a><br>DirectedSAGE 598, fit_predict_gnn 740</td><td>386 chiều mỗi nút, hai lớp tổng hợp</td><td>0,6065</td><td>0,5696</td><td>0,6344</td><td><b>0,6331</b></td></tr><tr><td>17</td><td><code>DirectedSVD_Dot</code></td><td><a href="A2_Bluesky/models/run_directed_svd.py">run_directed_svd.py</a><br>transform 138–155, tune 158</td><td>Tích vô hướng nguồn và đích</td><td>0,7415</td><td>0,5477</td><td>0,5732</td><td>0,6154</td></tr><tr><td>18</td><td><code>DirectedSVD_LR</code></td><td><a href="A2_Bluesky/models/run_directed_svd.py">run_directed_svd.py</a><br>transform 138–155, tune 158</td><td>64 SVD</td><td>0,7239</td><td>0,5953</td><td>0,6204</td><td>0,6175</td></tr><tr><td>19</td><td><code>Structure_DirectedSVD_RF</code></td><td><a href="A2_Bluesky/models/run_directed_svd.py">run_directed_svd.py</a><br>transform 138–155, tune 158</td><td>7 + 64 SVD</td><td>0,7215</td><td>0,6307</td><td><b>0,6660</b></td><td>0,6305</td></tr><tr><td>20</td><td><code>SVD_Fusion_RF</code></td><td><a href="A2_Bluesky/models/run_directed_svd.py">run_directed_svd.py</a><br>transform 138–155, tune 158</td><td>7 + 64 SVD + 3 văn bản</td><td>0,7391</td><td><b>0,6309</b></td><td>0,6656</td><td>0,6298</td></tr><tr><td>21</td><td><code>DirectedGAE_Dot</code></td><td><a href="A2_Bluesky/models/run_xgb_gae.py">run_xgb_gae.py</a><br>logits 94, train_gae 99</td><td>6 × tích vô hướng hai vai trò</td><td>0,7736</td><td>0,5145</td><td>0,5810</td><td>0,6157</td></tr><tr><td>22</td><td><code>GAE_Fusion_RF</code></td><td><a href="A2_Bluesky/models/run_xgb_gae.py">run_xgb_gae.py</a><br>feature_sets 139, fit_classifiers 153</td><td>7 + 64 GAE + 3 văn bản</td><td>0,6864</td><td>0,6026</td><td>0,6271</td><td>0,6237</td></tr><tr><td>23</td><td><code>SVD_Fusion_XGB</code></td><td><a href="A2_Bluesky/models/run_xgb_gae.py">run_xgb_gae.py</a><br>feature_sets 139, fit_classifiers 153</td><td>7 + 64 SVD + 3 văn bản</td><td>0,7396</td><td>0,6272</td><td>0,6581</td><td>0,6282</td></tr><tr><td>24</td><td><code>GAE_Fusion_XGB</code></td><td><a href="A2_Bluesky/models/run_xgb_gae.py">run_xgb_gae.py</a><br>feature_sets 139, fit_classifiers 153</td><td>7 + 64 GAE + 3 văn bản</td><td>0,6564</td><td>0,5951</td><td>0,6263</td><td>0,6239</td></tr></tbody></table></div><p>Đọc kết quả từ <a href="A2_Bluesky/results_reference/results/metrics_summary.csv">results/metrics_summary.csv</a>, <a href="A2_Bluesky/results_final/svd/classification_summary.csv">svd/classification_summary.csv</a>, <a href="A2_Bluesky/results_final/top_k/classification_summary.csv">top_k/classification_summary.csv</a>. Các bảng sau có lặp đối chứng. Đếm theo khóa duy nhất cho ra 16 + 4 + 4 = 24.</p></section><section id="rank"><h2>4. Xếp hạng từng tài khoản</h2>
+<p>Chọn một tài khoản nguồn, sắp xếp các tài khoản đích theo điểm giảm dần. P@10 đo tỷ lệ cạnh thật trong mười gợi ý đầu. MRR dùng thứ hạng của kết quả đúng đầu tiên. Recall@20 đo phần cạnh thật tìm lại trong 20 vị trí đầu. Tỷ lệ 1:10 và 1:100 là mục tiêu số âm cho mỗi dương. Khi thiếu ứng viên đủ điều kiện, quy tắc ghép có thể được nới lỏng.</p>
+<p>Bảng xếp hạng tham chiếu có 16 phương án. Bảng Top-K mở rộng có 11, trong đó 10 được chọn để trình bày ở trang 7. Phép thử âm khó dùng 10 phương án này và bổ sung 3 biến thể LR để kiểm tra từng nhóm đặc trưng. Mỗi tỷ lệ có 13 dòng.</p><div class="scroll"><table><thead><tr><th>Mô hình</th><th>P@10 gốc 1:10</th><th>P@10 ghép 1:10</th><th>P@10 gốc 1:100</th><th>P@10 ghép 1:100</th><th>MRR ghép 1:10</th><th>R@20 ghép 1:100</th></tr></thead><tbody><tr><td><code>Structural_LR</code></td><td>0,1903</td><td>0,1437</td><td><b>0,1283</b></td><td><b>0,0835</b></td><td>0,4582</td><td>0,4161</td></tr><tr><td><code>LR_AA_in</code></td><td><b>0,1913</b></td><td><b>0,1453</b></td><td>0,1258</td><td>0,0826</td><td>0,4583</td><td>0,4152</td></tr><tr><td><code>LR_path</code></td><td>0,1767</td><td>0,1377</td><td>0,1075</td><td>0,0755</td><td>0,4016</td><td>0,3309</td></tr><tr><td><code>SVD_Fusion_RF</code></td><td>0,1749</td><td>0,1362</td><td>0,0958</td><td>0,0700</td><td><b>0,4982</b></td><td><b>0,4266</b></td></tr><tr><td><code>DirectedSVD_Dot</code></td><td>0,1805</td><td>0,1296</td><td>0,1010</td><td>0,0640</td><td>0,4053</td><td>0,3348</td></tr><tr><td><code>SVD_Fusion_XGB</code></td><td>0,1643</td><td>0,1318</td><td>0,0855</td><td>0,0634</td><td>0,4874</td><td>0,4105</td></tr><tr><td><code>Fusion_RF</code></td><td>0,1496</td><td>0,1309</td><td>0,0599</td><td>0,0578</td><td>0,4735</td><td>0,3867</td></tr><tr><td><code>GAE_Fusion_RF</code></td><td>0,1373</td><td>0,1223</td><td>0,0520</td><td>0,0451</td><td>0,4117</td><td>0,2804</td></tr><tr><td><code>LR_degree</code></td><td>0,1788</td><td>0,1324</td><td>0,0873</td><td>0,0451</td><td>0,4082</td><td>0,3212</td></tr><tr><td><code>GAE_Fusion_XGB</code></td><td>0,1331</td><td>0,1191</td><td>0,0473</td><td>0,0410</td><td>0,4105</td><td>0,2727</td></tr><tr><td><code>Text_SBERT</code></td><td>0,1814</td><td>0,1096</td><td>0,0943</td><td>0,0335</td><td>0,3081</td><td>0,2847</td></tr><tr><td><code>DirectedGAE_Dot</code></td><td>0,1653</td><td>0,1100</td><td>0,0647</td><td>0,0330</td><td>0,3249</td><td>0,2593</td></tr><tr><td><code>Directed_GraphSAGE</code></td><td>0,1141</td><td>0,1179</td><td>0,0254</td><td>0,0284</td><td>0,4408</td><td>0,3525</td></tr></tbody></table></div><p><code>LR_degree</code> dùng bậc ra, bậc vào và tích hai bậc. <code>LR_path</code> dùng số đường hai bước, Jaccard, Adamic–Adar và Resource Allocation. <code>LR_AA_in</code> chỉ dùng Adamic–Adar và bậc vào của đích.</p>
+<aside>Với âm ghép 1:10, LR_AA_in có P@10 cao nhất (0,1453). Với 1:100, Structural_LR dẫn đầu (0,0835). SVD_Fusion_RF đứng đầu AP trên bộ phân loại ghép. AP gộp các cặp của nhiều nguồn, còn P@10 chỉ xét đầu danh sách của từng nguồn. Hai phép thử còn dùng các tập ứng viên khác nhau.</aside><p>Mở dữ liệu <a href="A2_Bluesky/results_reference/results/ranking_summary.csv">Xếp hạng tham chiếu</a> · <a href="A2_Bluesky/results_final/top_k/ranking_summary.csv">Top-K mở rộng</a> · <a href="A2_Bluesky/results_final/hard_ranking/comparison.csv">So sánh âm khó</a> · <a href="A2_Bluesky/results_final/hard_ranking/matching_groups.csv">Phân nhóm ghép âm</a></p></section><section id="read"><h2>5. Mở từng đoạn code</h2><p>Chọn một dòng bên dưới để xem mã nguồn thực tế. Số ở lề trái là số dòng trong tệp Python. Các dòng trống và một số chú thích được lược đi để dễ đọc.</p>
+<p><b>Đọc theo thứ tự</b> &nbsp;Tách tập theo cặp tài khoản → tạo đặc trưng trên đồ thị được phép quan sát → huấn luyện trên train → chọn cấu hình và ngưỡng trên validation → chấm test → xếp hạng riêng cho từng nguồn → tổng hợp bảng.</p><details><summary>Mỗi lệnh chuyển đến tệp nào? &nbsp; · &nbsp; main.py &nbsp; 10–21</summary><pre>  10  ROOT = Path(__file__).resolve().parent
+  11  COMMANDS = {
+  12      &quot;check&quot;: (&quot;evaluation/check_results.py&quot;,),
+  13      &quot;demo&quot;: (&quot;tools/demo_offline.py&quot;,),
+  14      &quot;test&quot;: (&quot;-m&quot;, &quot;unittest&quot;, &quot;discover&quot;, &quot;-s&quot;, &quot;evaluation&quot;, &quot;-p&quot;, &quot;test_pipeline.py&quot;, &quot;-v&quot;),
+  15      &quot;train&quot;: (&quot;pipeline/run_training.py&quot;,),
+  16      &quot;benchmark&quot;: (&quot;pipeline/run_benchmarks.py&quot;,),
+  17      &quot;top-k&quot;: (&quot;models/run_xgb_gae.py&quot;, &quot;--ranking&quot;),
+  18      &quot;prepare&quot;: (&quot;ranking/prepare_hard_ranking.py&quot;,),
+  19      &quot;hard-ranking&quot;: (&quot;ranking/run_hard_ranking.py&quot;,),
+  20      &quot;report&quot;: (&quot;tools/build_report.py&quot;,),
+  21  }</pre><a href="A2_Bluesky/main.py">Mở tệp gốc</a></details><details><summary>Tạo 7 đặc trưng cấu trúc, 64 đặc trưng đồ thị và 3 đặc trưng văn bản &nbsp; · &nbsp; run_pipeline.py &nbsp; 1104–1142</summary><pre>1104      def transform(self, pairs):
+1105          s = np.zeros((len(pairs), 7), np.float32)
+1106          for i, (u, v) in enumerate(pairs):
+1107              u, v = int(u), int(v)
+1108              common = self.out[u] &amp; self.inc[v]
+1109              count = len(common); union = len(self.out[u] | self.inc[v])
+1119              s[i] = [count, count / union if union else 0.,
+1120                      sum(1 / math.log(float(self.total[w])) for w in common),
+1121                      self.dout[u] * self.din[v], sum(1 / float(self.total[w]) for w in common),
+1122                      self.dout[u], self.din[v]]
+1123          u, v = pairs[:, 0], pairs[:, 1]
+1129          e = np.hstack([self.source[u] * self.target[v], np.abs(self.source[u] - self.target[v])])
+1136          t = np.column_stack([(self.text[u] * self.text[v]).sum(1), np.ones(len(pairs)), np.zeros(len(pairs))]).astype(np.float32)
+1140          return {&#x27;structure&#x27;: s, &#x27;embedding&#x27;: e, &#x27;text&#x27;: t,
+1141                  &#x27;structure_embedding&#x27;: np.hstack([s,e]), &#x27;structure_text&#x27;: np.hstack([s,t]),
+1142                  &#x27;embedding_text&#x27;: np.hstack([e,t]), &#x27;fusion&#x27;: np.hstack([s,e,t])}</pre><a href="A2_Bluesky/models/run_pipeline.py">Mở tệp gốc</a></details><details><summary>Bảy cấu hình LR và RF dùng nhóm đặc trưng nào? &nbsp; · &nbsp; run_pipeline.py &nbsp; 1261–1287</summary><pre>1261  def train_classifiers(features, labels, seed, jobs):
+1262      specs = [(&#x27;Structural_LR&#x27;,&#x27;structure&#x27;,&#x27;lr&#x27;), (&#x27;Structural_RF&#x27;,&#x27;structure&#x27;,&#x27;rf&#x27;),
+1263               (&#x27;DirectedWalk_LR&#x27;,&#x27;embedding&#x27;,&#x27;lr&#x27;), (&#x27;Structure_DirectedWalk_RF&#x27;,&#x27;structure_embedding&#x27;,&#x27;rf&#x27;),
+1264               (&#x27;Structure_Text_RF&#x27;,&#x27;structure_text&#x27;,&#x27;rf&#x27;), (&#x27;DirectedWalk_Text_RF&#x27;,&#x27;embedding_text&#x27;,&#x27;rf&#x27;),
+1265               (&#x27;Fusion_RF&#x27;,&#x27;fusion&#x27;,&#x27;rf&#x27;)]
+1266      fitted = {}; tuning = []
+1267      for name, group, kind in specs:
+1268          best = None
+1272          for value in ([.1,1.,10.] if kind == &#x27;lr&#x27; else [2,8]):
+1273              if kind == &#x27;lr&#x27;:
+1275                  clf = make_pipeline(StandardScaler(), LogisticRegression(C=value, max_iter=1500, random_state=seed))
+1276              else:
+1277                  clf = RandomForestClassifier(n_estimators=160,max_depth=16,max_features=&#x27;sqrt&#x27;,
+1278                           min_samples_leaf=value,random_state=seed,n_jobs=jobs)
+1279              clf.fit(features[&#x27;train&#x27;][group], labels[&#x27;train&#x27;])
+1280              score = clf.predict_proba(features[&#x27;validation&#x27;][group])[:,1]
+1281              ap = float(average_precision_score(labels[&#x27;validation&#x27;], score))
+1282              tuning.append({&#x27;model&#x27;:name,&#x27;parameter&#x27;:value,&#x27;validation_ap&#x27;:ap})
+1285              if best is None or ap &gt; best[0]: best=(ap,clf,value)
+1286          fitted[name]={&#x27;model&#x27;:best[1], &#x27;group&#x27;:group, &#x27;setting&#x27;:best[2], &#x27;validation_ap&#x27;:best[0]}
+1287      return fitted,tuning</pre><a href="A2_Bluesky/models/run_pipeline.py">Mở tệp gốc</a></details><details><summary>Từ đặc trưng sang điểm dự đoán và điểm đối chứng &nbsp; · &nbsp; run_pipeline.py &nbsp; 1316–1329</summary><pre>1316  def predict(features, pairs, learned, seed, context_set):
+1318      u,v = pairs[:,0].astype(np.uint64),pairs[:,1].astype(np.uint64)
+1319      h = (u*np.uint64(0x9E3779B185EBCA87)) ^ (v*np.uint64(0xC2B2AE3D27D4EB4F)) ^ np.uint64(seed)
+1320      h ^= h &gt;&gt; np.uint64(33); h *= np.uint64(0xFF51AFD7ED558CCD); h ^= h &gt;&gt; np.uint64(33)
+1321      result={&#x27;Random&#x27;:(h&gt;&gt;np.uint64(11)).astype(float)/(2**53)}
+1322      for i,name in enumerate([&#x27;Directed_TwoHop&#x27;,&#x27;Directed_Jaccard&#x27;,&#x27;Directed_AdamicAdar&#x27;,&#x27;PA_OutIn&#x27;,&#x27;Directed_RA&#x27;]):
+1323          result[name]=features[&#x27;structure&#x27;][:,i]
+1324      result[&#x27;Text_SBERT&#x27;]=features[&#x27;text&#x27;][:,0]
+1327      result[&#x27;Reverse_Edge_Control&#x27;]=np.array([float((int(b),int(a)) in context_set) for a,b in pairs])
+1328      for name,item in learned.items(): result[name]=item[&#x27;model&#x27;].predict_proba(features[item[&#x27;group&#x27;]])[:,1]
+1329      return result</pre><a href="A2_Bluesky/models/run_pipeline.py">Mở tệp gốc</a></details><details><summary>Ghép các mô hình nền với GraphSAGE &nbsp; · &nbsp; run_pipeline.py &nbsp; 1919–1953</summary><pre>1919      log(f&#x27;Seed {seed}: learning directed walk from context only&#x27;)
+1923      source,target,walk_meta,walk_state=train_directed_walk(context,n,seed,jobs=args.jobs,
+1924          epochs=5,walks_per_node=10)
+1925      np.save(folder/&#x27;source_vectors.npy&#x27;,source);np.save(folder/&#x27;target_vectors.npy&#x27;,target)
+1926      torch.save(walk_state,folder/&#x27;directed_walk.pt&#x27;)
+1931      extractor=Features(n,context,source,target,text)
+1932      x=np.hstack([text,np.log1p(extractor.dout)[:,None],np.log1p(extractor.din)[:,None]]).astype(np.float32)
+1933      features={s:extractor.transform(selected[s][0]) for s in (&#x27;train&#x27;,&#x27;validation&#x27;)}
+1934      labels={s:selected[s][1] for s in (&#x27;train&#x27;,&#x27;validation&#x27;)}
+1935      log(f&#x27;Seed {seed}: fit classifiers ONCE on joint_matched + reverse&#x27;)
+1939      learned,tuning=train_classifiers(features,labels,seed,args.jobs)
+1940      write_csv(folder/&#x27;tuning.csv&#x27;,tuning)
+1941      log(f&#x27;Seed {seed}: select directed GNN on validation only&#x27;)
+1944      gnn=fit_predict_gnn(x,context,*selected[&#x27;train&#x27;],*selected[&#x27;validation&#x27;],selected[&#x27;test&#x27;][0],
+1945          seed=seed,jobs=args.jobs,max_epochs=args.gnn_epochs,patience=15,hidden_grid=(32,64))
+1946      torch.save(gnn[&#x27;checkpoint&#x27;],folder/&#x27;gnn_checkpoint.pt&#x27;)
+1947      write_json(folder/&#x27;gnn_metadata.json&#x27;,gnn[&#x27;metadata&#x27;])
+1948      val_scores=predict(features[&#x27;validation&#x27;],selected[&#x27;validation&#x27;][0],learned,seed,context_set)
+1949      val_scores[&#x27;Directed_GraphSAGE&#x27;]=gnn[&#x27;validation&#x27;]
+1953      thresholds={m:best_threshold(labels[&#x27;validation&#x27;],s) for m,s in val_scores.items()}</pre><a href="A2_Bluesky/models/run_pipeline.py">Mở tệp gốc</a></details><details><summary>DirectedWalk học riêng vai trò nguồn và đích trong train_directed_walk (dòng 284) &nbsp; · &nbsp; embedding_models.py &nbsp; 347–387</summary><pre> 348      source = nn.Embedding(n, dimensions, device=&quot;cpu&quot;)
+ 345      target = nn.Embedding(n, dimensions, device=&quot;cpu&quot;)
+ 346      with torch.no_grad():
+ 347          source.weight.uniform_(-0.5 / dimensions, 0.5 / dimensions, generator=torch_generator)
+ 348          target.weight.uniform_(-0.5 / dimensions, 0.5 / dimensions, generator=torch_generator)
+ 349      initial_source = source.weight.detach().clone()
+ 350      initial_target = target.weight.detach().clone()
+ 357      batch_size = 32768
+ 358      learning_rate = 0.025
+ 359      losses: list[float] = []
+ 360      if pair_count and epochs:
+ 361          optimizer = torch.optim.Adam([source.weight, target.weight], lr=learning_rate)
+ 362          center_tensor = torch.from_numpy(centers)
+ 363          target_tensor = torch.from_numpy(targets)
+ 365          for _ in range(epochs):
+ 366              permutation = torch.randperm(pair_count, generator=torch_generator)
+ 367              epoch_loss = 0.0
+ 368              for start in range(0, pair_count, batch_size):
+ 369                  indices = permutation[start:start + batch_size]
+ 370                  center_ids = center_tensor[indices]
+ 371                  target_ids = target_tensor[indices]
+ 375                  negative_ids = torch.randint(n, (len(indices),), generator=torch_generator)
+ 376                  source_batch = source(center_ids)
+ 377                  positive_scores = (source_batch * target(target_ids)).sum(dim=1)
+ 378                  negative_scores = (source_batch * target(negative_ids)).sum(dim=1)
+ 384                  loss = -(F.logsigmoid(positive_scores) + F.logsigmoid(-negative_scores)).mean()
+ 385                  optimizer.zero_grad(set_to_none=True)
+ 386                  loss.backward()
+ 387                  optimizer.step()</pre><a href="A2_Bluesky/models/embedding_models.py">Mở tệp gốc</a></details><details><summary>Cách GraphSAGE xử lý thông tin theo hướng &nbsp; · &nbsp; embedding_models.py &nbsp; 625–647</summary><pre> 625      def encode(
+ 626          self,
+ 627          x: torch.Tensor,
+ 628          incoming: torch.Tensor,
+ 629          outgoing: torch.Tensor,
+ 630      ) -&gt; torch.Tensor:
+ 631          hidden = F.relu(self.layer1(x, incoming, outgoing))
+ 632          hidden = F.dropout(hidden, p=self.dropout, training=self.training)
+ 633          hidden = F.relu(self.layer2(hidden, incoming, outgoing))
+ 634          return F.dropout(hidden, p=self.dropout, training=self.training)
+ 640      def decode(self, embeddings: torch.Tensor, pairs: torch.Tensor) -&gt; torch.Tensor:
+ 641          sources = self.source_projection(embeddings[pairs[:, 0]])
+ 642          targets = self.target_projection(embeddings[pairs[:, 1]])
+ 643          return (sources * targets).sum(dim=-1) / math.sqrt(self.hidden_dim) + self.decoder_bias
+ 645      def forward(
+ 646          self,
+ 647          x: torch.Tensor,</pre><a href="A2_Bluesky/models/embedding_models.py">Mở tệp gốc</a></details><details><summary>SVD tách vai trò tài khoản nguồn và đích &nbsp; · &nbsp; run_directed_svd.py &nbsp; 111–121</summary><pre> 111          self.total_degree = self.out_degree + self.in_degree
+ 114          adjacency = csr_matrix((np.ones(len(context)), (context[:, 0], context[:, 1])), shape=(n, n))
+ 115          model = TruncatedSVD(n_components=32, n_iter=12, random_state=seed)
+ 116          left_times_sigma = model.fit_transform(adjacency)
+ 117          sqrt_sigma = np.sqrt(model.singular_values_)
+ 118          if np.any(sqrt_sigma &lt;= 0):
+ 119              raise ValueError(&#x27;Expected nonzero singular values for the fixed rank-32 baseline&#x27;)
+ 120          self.source = left_times_sigma / sqrt_sigma
+ 121          self.destination = model.components_.T * sqrt_sigma</pre><a href="A2_Bluesky/models/run_directed_svd.py">Mở tệp gốc</a></details><details><summary>Tạo bốn phương án từ Directed SVD &nbsp; · &nbsp; run_directed_svd.py &nbsp; 123–155</summary><pre> 123      def structural(self, pairs):
+ 124          values = []
+ 125          for u, v in pairs:
+ 126              middle = self.out[u] &amp; self.inc[v]
+ 127              union_count = len(self.out[u] | self.inc[v])
+ 128              values.append([
+ 129                  len(middle),
+ 130                  len(middle) / union_count if union_count else 0.0,
+ 131                  sum(1 / math.log(self.total_degree[w]) for w in middle),
+ 132                  self.out_degree[u] * self.in_degree[v],
+ 133                  sum(1 / self.total_degree[w] for w in middle),
+ 134                  self.out_degree[u], self.in_degree[v],
+ 135              ])
+ 136          return np.asarray(values, dtype=np.float64)
+ 138      def transform(self, pairs):
+ 139          u, v = pairs.T
+ 140          left, right = self.source[u], self.destination[v]
+ 141          product = left * right
+ 142          embedding = np.column_stack((product, np.abs(left - right)))
+ 143          structural = self.structural(pairs)
+ 145          cosine = np.empty(len(u), dtype=self.text.dtype)
+ 146          for start in range(0, len(u), 1024):
+ 147              block = slice(start, start + 1024)
+ 148              cosine[block] = np.einsum(&quot;ij,ij-&gt;i&quot;, self.text[u[block]], self.text[v[block]])
+ 149          text = np.column_stack((cosine, np.ones(len(pairs)), np.zeros(len(pairs))))
+ 150          return {
+ 151              &quot;DirectedSVD_Dot&quot;: product.sum(axis=1),
+ 152              &quot;DirectedSVD_LR&quot;: embedding,
+ 153              &quot;Structure_DirectedSVD_RF&quot;: np.column_stack((structural, embedding)),
+ 154              &quot;SVD_Fusion_RF&quot;: np.column_stack((structural, embedding, text)),
+ 155          }</pre><a href="A2_Bluesky/models/run_directed_svd.py">Mở tệp gốc</a></details><details><summary>GAE chấm điểm liên kết và học biểu diễn &nbsp; · &nbsp; run_xgb_gae.py &nbsp; 94–117</summary><pre>  94  def logits(source, target, pairs):
+  95      u, v = pairs
+  96      return 6.0 * (source[u] * target[v]).sum(dim=1)
+  99  def train_gae(context, reserved_dyads, validation, n, seed, epochs):
+ 100      torch.manual_seed(seed)
+ 101      encoder = DirectedGAE(n)
+ 102      outgoing, incoming = normalized_adjacencies(n, context)
+ 103      positives, reverses, absent = reconstruction_pairs(n, context, reserved_dyads, seed)
+ 104      validation_pairs = torch.as_tensor(validation[:, :2].T, dtype=torch.long)
+ 105      optimizer = torch.optim.AdamW(encoder.parameters(), lr=0.01, weight_decay=0.001)
+ 106      best_ap = -1.0
+ 107      best_epoch = 0
+ 108      history = []
+ 110      for epoch in range(1, epochs + 1):
+ 111          encoder.train()
+ 112          optimizer.zero_grad(set_to_none=True)
+ 113          source, target = encoder(outgoing, incoming)
+ 114          pos_loss = F.softplus(-logits(source, target, positives)).mean()
+ 115          reverse_loss = F.softplus(logits(source, target, reverses)).mean()
+ 116          absent_loss = F.softplus(logits(source, target, absent)).mean()
+ 117          loss = 0.5 * pos_loss + 0.25 * (reverse_loss + absent_loss)</pre><a href="A2_Bluesky/models/run_xgb_gae.py">Mở tệp gốc</a></details><details><summary>Ghép đặc trưng GAE hoặc SVD với RF hoặc XGBoost &nbsp; · &nbsp; run_xgb_gae.py &nbsp; 139–169</summary><pre> 139  def feature_sets(svd, roles, data):
+ 140      pairs = data[:, :2]
+ 141      svd_features = svd.transform(pairs)[&quot;SVD_Fusion_RF&quot;]
+ 142      source, target = roles
+ 143      u, v = pairs.T
+ 144      left, right = source[u], target[v]
+ 145      products = left * right
+ 147      gae_features = np.column_stack(
+ 148          (svd_features[:, :7], products, np.abs(left - right), svd_features[:, -3:])
+ 149      )
+ 150      return {&quot;GAE&quot;: gae_features, &quot;SVD&quot;: svd_features, &quot;DirectedGAE_Dot&quot;: 6.0 * products.sum(axis=1)}
+ 153  def fit_classifiers(train_features, train_y, val_features, val_y, seed, jobs):
+ 154      selected, scores, trials = {}, {&quot;DirectedGAE_Dot&quot;: val_features[&quot;DirectedGAE_Dot&quot;]}, []
+ 156      for name in NEW[1:]:
+ 157          family = name.split(&quot;_&quot;, maxsplit=1)[0]
+ 158          best_ap = -1.0
+ 159          is_rf = name.endswith(&quot;_RF&quot;)
+ 160          for parameter in ((2, 8) if is_rf else (3, 6)):
+ 161              if is_rf:
+ 162                  model = RandomForestClassifier(n_estimators=160, max_depth=16, max_features=&quot;sqrt&quot;,
+ 163                                                 min_samples_leaf=parameter, random_state=seed, n_jobs=jobs)
+ 164              else:
+ 165                  model = xgb.XGBClassifier(n_estimators=180, learning_rate=0.05, max_depth=parameter,
+ 166                                            subsample=0.85, colsample_bytree=0.85, tree_method=&quot;hist&quot;,
+ 167                                            objective=&quot;binary:logistic&quot;, eval_metric=&quot;logloss&quot;,
+ 168                                            random_state=seed, n_jobs=jobs)
+ 169              model.fit(train_features[family], train_y)</pre><a href="A2_Bluesky/models/run_xgb_gae.py">Mở tệp gốc</a></details><details><summary>Chọn LR theo AP validation trong kiểm chứng xếp hạng &nbsp; · &nbsp; run_hard_ranking.py &nbsp; 117–134</summary><pre> 117  def lr_models(seed, extractor, train, val, folder):
+ 118      xt = extractor.transform(train[:, :2])[&quot;structure&quot;]
+ 119      xv = extractor.transform(val[:, :2])[&quot;structure&quot;]
+ 120      fitted = {}
+ 121      for name, columns in {&quot;Structural_LR&quot;: list(range(7)), **LIMITS}.items():
+ 122          best = -1
+ 123          for c in (.1, 1., 10.):
+ 124              lr = make_pipeline(StandardScaler(), LogisticRegression(C=c, max_iter=1500, random_state=seed))
+ 125              lr.fit(xt[:, columns], train[:, 2])
+ 126              p = lr.predict_proba(xv[:, columns])[:, 1]
+ 127              ap = average_precision_score(val[:, 2], p)
+ 128              if ap &gt; best:
+ 129                  fitted[name] = columns, lr
+ 130                  best = ap
+ 131      truth = [float(r[&quot;Structural_LR&quot;]) for r in ref.read_csv(folder/&quot;validation_predictions.csv&quot;)]
+ 132      np.testing.assert_allclose(fitted[&quot;Structural_LR&quot;][1].predict_proba(xv)[:, 1], truth, atol=1e-8)
+ 133      return fitted</pre><a href="A2_Bluesky/ranking/run_hard_ranking.py">Mở tệp gốc</a></details><details><summary>Đổi tên mô hình để hiển thị trong báo cáo &nbsp; · &nbsp; build_report.py &nbsp; 345–350</summary><pre> 345  choices = [(&quot;Structural_LR&quot;, &quot;Structural LR&quot;), (&quot;Text_SBERT&quot;, &quot;Cosine SBERT&quot;), (&quot;Fusion_RF&quot;, &quot;Fusion RF (DirectedWalk)&quot;),
+ 346             (&quot;Directed_GraphSAGE&quot;, &quot;GraphSAGE&quot;), (&quot;DirectedSVD_Dot&quot;, &quot;SVD trực tiếp&quot;),
+ 347             (&quot;SVD_Fusion_RF&quot;, &quot;SVD Fusion RF&quot;), (&quot;DirectedGAE_Dot&quot;, &quot;GAE trực tiếp&quot;),
+ 348             (&quot;GAE_Fusion_RF&quot;, &quot;GAE Fusion RF&quot;), (&quot;SVD_Fusion_XGB&quot;, &quot;SVD Fusion XGB&quot;),
+ 349             (&quot;GAE_Fusion_XGB&quot;, &quot;GAE Fusion XGB&quot;)]
+ 350  metrics = [&quot;mrr&quot;,&quot;precision_at_10&quot;,&quot;recall_at_10&quot;,&quot;ndcg_at_10&quot;,&quot;precision_at_20&quot;,&quot;recall_at_20&quot;,&quot;ndcg_at_20&quot;]</pre><a href="A2_Bluesky/tools/build_report.py">Mở tệp gốc</a></details><p>64 đặc trưng của cặp gồm 32 tích từng chiều và 32 chênh lệch tuyệt đối giữa vai trò nguồn của u và vai trò đích của v. Trong 3 cột văn bản, hai cột trạng thái có giá trị cố định 1 và 0 do mọi tài khoản đều có văn bản. Chỉ cosine SBERT thay đổi giữa các cặp.</p></section>
+<section id="check"><h2>6. Phạm vi đã kiểm tra</h2>
+<ul><li>4.506 tài khoản, 28.509 cạnh có hướng và 17.833 cặp tài khoản nếu gộp hai chiều. Một dyad gồm cặp tài khoản u và v, xét chung cả u → v và v → u khi chia tập. Điểm dự đoán vẫn phân biệt hướng.</li>
+<li>Seed 42, 43, 44 lần lượt có 9.621, 9.645, 9.636 cặp test mỗi bộ, trong đó có 4.269, 4.293, 4.284 cạnh dương. Hai bộ của mỗi seed giữ cùng cạnh dương và cùng ngưỡng. Không thấy dyad test trùng với context, train hoặc validation trong các tập đã kiểm tra.</li>
+<li>Tính lại AP, ROC-AUC và F1 từ điểm từng cặp đã lưu cho 24 phương án × 3 seed × 2 bộ test × 3 chỉ số. Cả 432 giá trị khớp tới độ chính xác báo cáo. Đối chiếu 24 dòng bảng phân loại trang 5. AP cao hơn khi âm dễ có thể phản ánh cách lấy mẫu.</li>
+<li>Lệnh <code>python main.py check</code> xác nhận 7 tệp đầu vào, 1.508 thống kê tổng hợp và phép đối chiếu 26 dòng âm khó. Kiểm tra trên gói nội bộ. Bản GitHub chỉ kèm bảng tổng hợp, không kèm dữ liệu người dùng, điểm từng cặp hoặc vector.</li>
+<li>Log cũ ghi 56 kiểm thử. Bộ hiện tại có thêm hai kiểm thử cho việc tách thu thập dữ liệu và tính cosine theo lô. Đã chạy lại bộ hiện tại, cả 58 kiểm thử đều đạt trong 27,707 giây.</li>
+<li>Chênh AP 0,0002 giữa hai bản SVD có và không có văn bản rất nhỏ. Ba seed chưa đủ để khẳng định văn bản cải thiện ổn định. Dữ liệu chỉ hỗ trợ kết luận về khôi phục cạnh trong một lần quan sát. Lần rà soát này dùng điểm đã lưu, không huấn luyện lại toàn bộ mô hình.</li></ul><p><a href="A2_Bluesky/BaoCao.pdf">Báo cáo 15 trang</a> · <a href="A2_Bluesky/README.md">Hướng dẫn chạy</a> · <a href="A2_Bluesky/logs/run_check/tests.log">Log 58 kiểm thử</a> · <a href="A2_Bluesky/logs/unit_tests.log">Log cũ 56 kiểm thử</a></p></section></main><script>const query=document.getElementById("find");query.addEventListener("input",()=>{for(const row of document.querySelectorAll("#mm tbody tr")) row.hidden=!row.textContent.toLowerCase().includes(query.value.toLowerCase().trim());});</script></html>

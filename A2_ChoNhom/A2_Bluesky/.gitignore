@@ -1,0 +1,11 @@
+data/
+text_assets/
+INPUT_MANIFEST.json
+!docs/INPUT_MANIFEST.json
+*.npy
+*.npz
+*.pt
+*.joblib
+*.jsonl
+results_reference/results/seed*/
+results_final/**/seed*/
