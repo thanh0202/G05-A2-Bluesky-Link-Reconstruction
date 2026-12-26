@@ -1,0 +1,82 @@
+{
+  "Random": {
+    "f1_validation": 7.230032987060042e-05,
+    "balanced_accuracy_validation": 0.9744559262346477,
+    "fpr10_validation": 0.9084312981326094
+  },
+  "Directed_TwoHop": {
+    "f1_validation": 0.0,
+    "balanced_accuracy_validation": 10.0,
+    "fpr10_validation": 8.0
+  },
+  "Directed_Jaccard": {
+    "f1_validation": 0.0,
+    "balanced_accuracy_validation": 0.09459459781646729,
+    "fpr10_validation": 0.13131313025951385
+  },
+  "Directed_AdamicAdar": {
+    "f1_validation": 0.0,
+    "balanced_accuracy_validation": 1.9755336046218872,
+    "fpr10_validation": 1.5513094663619995
+  },
+  "PA_OutIn": {
+    "f1_validation": 0.0,
+    "balanced_accuracy_validation": 1220.0,
+    "fpr10_validation": 1175.0
+  },
+  "Directed_RA": {
+    "f1_validation": 0.0,
+    "balanced_accuracy_validation": 0.09991168230772018,
+    "fpr10_validation": 0.10005093365907669
+  },
+  "Text_SBERT": {
+    "f1_validation": -0.08035679161548615,
+    "balanced_accuracy_validation": 0.7757522463798523,
+    "fpr10_validation": 0.8618836402893066
+  },
+  "Reverse_Edge_Control": {
+    "f1_validation": 0.0,
+    "balanced_accuracy_validation": 5e-324,
+    "fpr10_validation": 5e-324
+  },
+  "Structural_LR": {
+    "f1_validation": 0.2780183934253527,
+    "balanced_accuracy_validation": 0.4708020781498241,
+    "fpr10_validation": 0.48673628859689094
+  },
+  "Structural_RF": {
+    "f1_validation": 0.1755145213019656,
+    "balanced_accuracy_validation": 0.4513973891412434,
+    "fpr10_validation": 0.5053297653805267
+  },
+  "DirectedWalk_LR": {
+    "f1_validation": 0.2660684431716436,
+    "balanced_accuracy_validation": 0.45944920032124,
+    "fpr10_validation": 0.5379467833650646
+  },
+  "Structure_DirectedWalk_RF": {
+    "f1_validation": 0.3296143033373874,
+    "balanced_accuracy_validation": 0.45210088881250216,
+    "fpr10_validation": 0.49065061449702674
+  },
+  "Structure_Text_RF": {
+    "f1_validation": 0.27899442086360987,
+    "balanced_accuracy_validation": 0.46542922737381137,
+    "fpr10_validation": 0.49634141279459165
+  },
+  "DirectedWalk_Text_RF": {
+    "f1_validation": 0.3284804091922081,
+    "balanced_accuracy_validation": 0.45752684725214043,
+    "fpr10_validation": 0.5095349471690113
+  },
+  "Fusion_RF": {
+    "f1_validation": 0.3368059750168895,
+    "balanced_accuracy_validation": 0.4631590533821123,
+    "fpr10_validation": 0.4902158075477012
+  },
+  "Directed_GraphSAGE": {
+    "f1_validation": 0.25084197521209717,
+    "balanced_accuracy_validation": 0.4912358820438385,
+    "fpr10_validation": 0.546262264251709
+  }
+}

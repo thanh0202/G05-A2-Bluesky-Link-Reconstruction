@@ -1,0 +1,37 @@
+{
+  "scope": "directed snapshot reconstruction; not temporal forecasting",
+  "H1": {
+    "fusion_minus_structural_rf_joint": {
+      "average_precision": 0.02944260076900218,
+      "roc_auc": 0.03701232079919625,
+      "f1": 0.01123216819531414
+    },
+    "fusion_minus_no_text_joint": {
+      "average_precision": 0.0002905286801893059,
+      "roc_auc": 7.9193618629958e-05,
+      "f1": 0.002094896538075597
+    },
+    "interpretation": "Conditional evidence only; inspect all baseline/profile metrics, no universal superiority or significance claim"
+  },
+  "H2": {
+    "fusion_minus_no_text_matched_plus_reverse": {
+      "structure_no_twohop": {
+        "average_precision": 0.0016913854702382825,
+        "roc_auc": 0.0032435075365093713,
+        "f1": 0.0025563489298052744
+      },
+      "both_weak": {
+        "average_precision": -0.00452651073995014,
+        "roc_auc": -0.006581486457930996,
+        "f1": 0.0057023260160874445
+      }
+    },
+    "interpretation": "Small/inconsistent gains do not establish a robust text advantage"
+  },
+  "RQ3": {
+    "importance": "RF impurity importance is descriptive and dimension/correlation biased; not causal",
+    "errors": "At most20FP and20FN per seed, chosen by extreme score for qualitative inspection"
+  },
+  "standard_deviation": "Sample ddof1 for>=2seeds; std0 for a single seed, not an uncertainty estimate",
+  "temporal_text_provenance_verified": false
+}

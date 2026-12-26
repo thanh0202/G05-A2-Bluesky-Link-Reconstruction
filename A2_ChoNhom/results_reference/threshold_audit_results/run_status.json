@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "source_unchanged": true,
+  "new_models_trained": false,
+  "selection_split": "validation_only",
+  "target_fpr_is_validation_constraint_not_test_guarantee": true,
+  "n_rows": 288,
+  "seconds": 5.699353899995913
+}

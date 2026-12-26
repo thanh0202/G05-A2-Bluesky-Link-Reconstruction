@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "completed_steps": [
+    "01_train",
+    "02_verify_results",
+    "03_positive_audit",
+    "04_verify_positive",
+    "05_threshold_audit",
+    "06_verify_threshold",
+    "07_export_proposal",
+    "08_verify_proposal"
+  ],
+  "version": "proposal-aligned-v4",
+  "task": "directed static link reconstruction",
+  "temporal_text_provenance_verified": false,
+  "current_step": "complete",
+  "seconds": 665.2875067999994,
+  "python": "3.13.7",
+  "independent_checks_passed": true
+}

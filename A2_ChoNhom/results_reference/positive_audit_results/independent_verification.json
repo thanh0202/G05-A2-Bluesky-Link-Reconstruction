@@ -1,0 +1,75 @@
+{
+  "success": true,
+  "seeds": [
+    {
+      "seed": 42,
+      "original_test_positives": 4269,
+      "groups": {
+        "all": 4269,
+        "structure_no_twohop": 1810,
+        "structure_with_twohop": 2459,
+        "semantic_low_q25": 1034,
+        "semantic_mid_q25_q75": 2184,
+        "semantic_high_q75": 1051,
+        "both_weak": 658,
+        "both_strong": 779,
+        "cold_endpoint": 805,
+        "both_weak_warm": 374,
+        "both_weak_cold": 284
+      },
+      "metrics_recomputed": 352,
+      "group_pair_memberships_checked": 66923,
+      "orientation_rows_checked": 176
+    },
+    {
+      "seed": 43,
+      "original_test_positives": 4293,
+      "groups": {
+        "all": 4293,
+        "structure_no_twohop": 1704,
+        "structure_with_twohop": 2589,
+        "semantic_low_q25": 987,
+        "semantic_mid_q25_q75": 2210,
+        "semantic_high_q75": 1096,
+        "both_weak": 603,
+        "both_strong": 814,
+        "cold_endpoint": 720,
+        "both_weak_warm": 375,
+        "both_weak_cold": 228
+      },
+      "metrics_recomputed": 352,
+      "group_pair_memberships_checked": 66447,
+      "orientation_rows_checked": 176
+    },
+    {
+      "seed": 44,
+      "original_test_positives": 4284,
+      "groups": {
+        "all": 4284,
+        "structure_no_twohop": 1833,
+        "structure_with_twohop": 2451,
+        "semantic_low_q25": 1034,
+        "semantic_mid_q25_q75": 2177,
+        "semantic_high_q75": 1073,
+        "both_weak": 644,
+        "both_strong": 774,
+        "cold_endpoint": 796,
+        "both_weak_warm": 395,
+        "both_weak_cold": 249
+      },
+      "metrics_recomputed": 352,
+      "group_pair_memberships_checked": 66858,
+      "orientation_rows_checked": 176
+    }
+  ],
+  "source_hashes_verified": 23,
+  "group_thresholds_use_train_only": true,
+  "model_scores_and_thresholds_frozen": true,
+  "independent_formulas": true,
+  "seconds": 34.153301899990765,
+  "limitations": [
+    "Proxy difficulty is not guaranteed difficulty.",
+    "No additional training; existing held-out predictions are stratified.",
+    "Temporal text provenance remains unresolved."
+  ]
+}

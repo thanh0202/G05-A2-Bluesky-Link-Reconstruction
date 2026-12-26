@@ -1,0 +1,22 @@
+{
+  "input_edge_rows": 4146190,
+  "empty_handle_rows": 0,
+  "outside_scope_rows": 4117674,
+  "self_loop_rows": 7,
+  "duplicate_ordered_rows": 0,
+  "n_users": 4506,
+  "n_edges": 28509,
+  "n_unordered_dyads": 17833,
+  "n_reciprocal_ordered_edges": 21352,
+  "reciprocal_ordered_fraction": 0.7489564698867024,
+  "n_empty_text": 0,
+  "n_texts_truncated": 0,
+  "text_character_cap": 10000,
+  "direction": "handleSeguidor -> handle (follower -> followed account)",
+  "scope": "Only handles in users CSV; induced directed graph",
+  "handle_normalization": "strip().lower() applied to users and both edge columns",
+  "date_min_retained": "2025-01-31 19:21:11.909440",
+  "date_max_retained": "2025-02-03 08:59:51.412219",
+  "time_claim": "Retrospective snapshot missing-link prediction; NOT temporal forecasting",
+  "cleaning_counts_are_mutually_exclusive": true
+}

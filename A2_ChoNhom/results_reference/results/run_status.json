@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "version": "directed-feedback-complete-v3",
+  "sources_unchanged": true,
+  "evaluation_models_fixed_across_profiles": true,
+  "one_selection_round_per_model_seed": true,
+  "shuffle_repeats": 5,
+  "temporal_text_audit_resolved": false,
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2",
+    "scikit-learn": "1.7.2",
+    "torch": "2.15.0+cpu"
+  }
+}
