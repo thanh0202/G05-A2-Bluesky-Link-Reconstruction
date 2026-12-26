@@ -9,3 +9,6 @@ INPUT_MANIFEST.json
 *.jsonl
 results_reference/results/seed*/
 results_final/**/seed*/
+
+# Bảng đối chiếu ID và tài khoản chỉ dùng nội bộ.
+**/nodes.csv

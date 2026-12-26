@@ -1,5 +1,7 @@
 # Đọc code A.2 từ bài toán đến kết quả
 
+[Mở hướng dẫn xem từng seed](../README.md#xem-kết-quả-chạy-theo-seed) · [Kết quả gốc](../results_reference/results/) · [Thí nghiệm bổ sung](../results_final/) · [Nhật ký](../logs/)
+
 [Hướng dẫn chạy](../README.md) · [Mở báo cáo](../BaoCao.pdf) · [Mở code chính](../code/)
 
 ## 1. Bài này thực sự giải quyết việc gì?
@@ -292,7 +294,7 @@ Cây trên chỉ liệt kê các file chính, không phải toàn bộ file tự
 
 ## 12. Bảng và biểu đồ được xuất ở đâu trong code?
 
-[build_report.py](../tools/build_report.py) tạo báo cáo PDF cuối kỳ từ bộ kết quả nội bộ. Phần bên dưới mô tả riêng [export_report_assets.py](../tools/export_report_assets.py) dùng để xuất bảng và biểu đồ của nhóm thí nghiệm nền.
+[build_report.py](../tools/build_report.py) tạo báo cáo PDF cuối kỳ từ các kết quả đã lưu trong kho. Phần bên dưới mô tả riêng [export_report_assets.py](../tools/export_report_assets.py) dùng để xuất bảng và biểu đồ của nhóm thí nghiệm nền.
 
 Các hàm `metric`/`evaluate_ranking` tính số; `train_main` tổng hợp seed; `export_tables` trong công cụ exporter đọc các CSV/JSON đã hoàn tất để chọn đúng hàng và tạo bảng. `export_figure1` vẽ biểu đồ AP từ chính các hàng số liệu đó.
 

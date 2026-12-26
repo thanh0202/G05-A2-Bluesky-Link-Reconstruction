@@ -23,9 +23,12 @@ COMMANDS = {
 
 def run(command, options):
     # Mỗi bước dùng cùng trình thông dịch, cùng thư mục gốc và tiến trình riêng.
-    # Gói đầy đủ tự dùng dữ liệu tại chỗ. Bản chỉ có mã nguồn nhận đường dẫn từ môi trường.
+    # Gói đầy đủ tự dùng dữ liệu tại chỗ. Bản GitHub dùng kết quả đã lưu, có thể trỏ tới gói nội bộ.
     data_root = ROOT if (ROOT / "INPUT_MANIFEST.json").is_file() else Path(os.environ.get("A2_PROJECT_ROOT", ROOT)).resolve()
-    if command in {"check", "demo", "benchmark", "top-k", "prepare", "hard-ranking", "report"} and not (data_root / "INPUT_MANIFEST.json").is_file():
+    # Gói GitHub có kết quả theo seed, còn 7 tệp đầu vào dùng để huấn luyện được giữ riêng.
+    if command == "check" and data_root == ROOT and not (ROOT / "INPUT_MANIFEST.json").is_file():
+        options = ["--results-only", *options]
+    if command in {"benchmark", "top-k", "prepare", "hard-ranking"} and not (data_root / "INPUT_MANIFEST.json").is_file():
         print("Thiếu dữ liệu. Dùng gói A2_Bluesky đầy đủ hoặc đặt A2_PROJECT_ROOT tới thư mục có INPUT_MANIFEST.json.", file=sys.stderr)
         return 2
     env = dict(os.environ, A2_PROJECT_ROOT=str(data_root), PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")

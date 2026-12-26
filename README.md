@@ -21,7 +21,9 @@ Nhóm che một số cạnh follow trong một lần quan sát mạng rồi đá
 
 AP gộp điểm của các cặp trên tập đánh giá. P@10 xem mười gợi ý đầu cho từng tài khoản nguồn. Hai phép thử dùng tập ứng viên khác nhau. Mức chênh AP giữa SVD Fusion RF và biến thể bỏ văn bản chỉ là 0,0002.
 
-Kho kèm các bảng tổng hợp và mã nguồn. Bộ kiểm thử chạy được sau khi cài thư viện. Demo và các thí nghiệm dùng dữ liệu nội bộ cần thêm đầu vào theo [hướng dẫn](A2_ChoNhom/README.md).
+[Kết quả từng seed](A2_ChoNhom/results_reference/results/) · [Thí nghiệm mở rộng](A2_ChoNhom/results_final/) · [Nhật ký](A2_ChoNhom/logs/)
+
+Từ thư mục `A2_ChoNhom`, chạy `python code/main.py` để kiểm tra kết quả và xem demo ngoại tuyến với điểm có sẵn. Đọc [hướng dẫn](A2_ChoNhom/README.md) để mở dự đoán theo cặp và kiểm tra từng seed. Huấn luyện lại cần dữ liệu gốc.
 
 ## Tài liệu lưu trữ
 

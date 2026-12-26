@@ -1,0 +1,4 @@
+# Giữ nguyên byte của các kết quả gốc khi clone trên Windows và Linux.
+results_reference/** -text
+results_final/** -text
+logs/** -text
