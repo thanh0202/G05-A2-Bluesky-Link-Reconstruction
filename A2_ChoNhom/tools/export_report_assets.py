@@ -1,5 +1,15 @@
-"""Xuất bảng CSV và biểu đồ từ kết quả đã có.
-Chạy sau toàn luồng; không huấn luyện lại và không tự tạo báo cáo Word."""
+"""Xuất lại bảng CSV và Hình 1 từ kết quả đã lưu, KHÔNG huấn luyện mô hình.
+
+Ví dụ chạy tại thư mục gốc của gói nộp:
+    python tools/export_report_assets.py --results-dir results_reference --out-dir report_assets
+
+Phân biệt hai công việc:
+1. pipeline/run_training.py tính dự đoán/metric từ dữ liệu và lưu CSV/JSON/log.
+2. File này chỉ đọc những CSV/JSON đó, chọn đúng hàng cho báo cáo và vẽ biểu đồ.
+Không dùng các số đã gõ trong Word để làm nguồn; không fit lại model, chia cạnh,
+chọn ngưỡng hoặc thay đổi các kết quả nghiên cứu. File Word/PDF báo cáo không
+được tự sinh bởi helper này. Các bảng xuất có số gốc; Word có thể làm tròn chúng.
+"""
 
 from __future__ import annotations
 
@@ -9,8 +19,10 @@ import hashlib
 import io
 import json
 import math
+import os
 from pathlib import Path
 import sys
+
 
 MODEL_LABELS = {
     "Random": "Random",
@@ -38,6 +50,7 @@ RANK_MODELS = ("Structural_LR", "Text_SBERT", "Structural_RF", "Structure_Text_R
                "Structure_DirectedWalk_RF", "Fusion_RF", "Directed_GraphSAGE")
 GROUPS = ("all", "structure_no_twohop", "both_weak", "both_strong", "cold_endpoint")
 
+
 class Sources:
     """Đọc chỉ để xem và ghi hash: giúp truy ngược số xuất ra về file nguồn."""
 
@@ -62,12 +75,14 @@ class Sources:
     def json(self, relative: str) -> dict:
         return json.loads(self.read(relative))
 
+
 def number(value, name: str, unit_interval: bool = False) -> float:
     """Không âm thầm biến giá trị thiếu/NaN thành 0: dữ liệu lỗi thì dừng."""
     value = float(value)
     if not math.isfinite(value) or (unit_interval and not 0 <= value <= 1):
         raise ValueError(f"Invalid number for {name}: {value}")
     return value
+
 
 def one(values: list[dict], **conditions) -> dict:
     """Chọn ĐÚNG MỘT hàng, tránh lấy nhầm random thay cho joint_matched."""
@@ -76,8 +91,9 @@ def one(values: list[dict], **conditions) -> dict:
         raise ValueError(f"Expected exactly one row for {conditions}; got {len(matches)}")
     return matches[0]
 
-def write_csv(path: Path, values: list[dict]) -> None:
 
+def write_csv(path: Path, values: list[dict]) -> None:
+    # UTF-8 có BOM giúp Excel trên Windows nhận đúng dấu tiếng Việt.
     if not values:
         raise ValueError(f"Cannot export an empty table: {path.name}")
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
@@ -85,11 +101,7 @@ def write_csv(path: Path, values: list[dict]) -> None:
         writer.writeheader()
         writer.writerows(values)
 
-# Chọn đúng hàng trong CSV/JSON nguồn để xuất các bảng báo cáo.
-# [LOGIC] export_tables
-# Đọc bảng số nguồn, chọn đúng profile/scheme/model và tạo các hàng cho bảng báo cáo.
-# Giữ số gốc; làm tròn để trình bày không được làm thay đổi dữ liệu đánh giá.
-# Đầu ra trong bộ nhớ được main ghi vào tables/; không có bước fit model ở đây.
+
 def export_tables(source: Sources, seeds: list[int]) -> tuple[dict[str, list[dict]], list[dict]]:
     """Chuẩn bị các bảng; chỉ lấy số từ nguồn, giữ nguyên độ chính xác gốc.
 
@@ -126,6 +138,7 @@ def export_tables(source: Sources, seeds: list[int]) -> tuple[dict[str, list[dic
     tables["table_02_main_models.csv"] = [all_models[m] for m in MAIN_MODELS]
     tables["table_A1_all_models.csv"] = list(all_models.values())
 
+    # Bảng2b dùng đúng hai ví dụ được báo cáo. Đây không phải lấy mẫu lỗi đại diện.
     errors = source.csv("proposal_evidence/error_examples_selected.csv")
     tables["table_02b_error_examples.csv"] = [
         one(errors, seed=42, profile="joint_matched", model="Fusion_RF", u=u, v=v)
@@ -155,8 +168,7 @@ def export_tables(source: Sources, seeds: list[int]) -> tuple[dict[str, list[dic
         if number(fusion["n_positive_mean"], "positive count") != number(fusion["n_negative_mean"], "negative count"):
             raise ValueError(f"balanced_matched is not 1:1 for {group}")
         for key in ("average_precision_mean", "average_precision_std"):
-            number(fusion[key], key, True)
-            number(no_text[key], key, True)
+            number(fusion[key], key, True); number(no_text[key], key, True)
         group_rows.append({"group": group, "scheme": "balanced_matched", "n_seeds": len(seeds),
                            "n_positive_mean": fusion["n_positive_mean"], "n_negative_mean": fusion["n_negative_mean"],
                            "ap_fusion_mean": fusion["average_precision_mean"],
@@ -169,11 +181,9 @@ def export_tables(source: Sources, seeds: list[int]) -> tuple[dict[str, list[dic
     rank_rows = []
     for model in RANK_MODELS:
         r = one(ranking, profile="ratio100", model=model)
-        if int(r['n_seeds']) != len(seeds):
-            raise ValueError(f'Ranking seed mismatch: {model}')
+        if int(r["n_seeds"]) != len(seeds):raise ValueError(f"Ranking seed mismatch: {model}")
         keys = ("mrr_mean", "recall_at_10_mean", "precision_at_10_mean", "ndcg_at_10_mean")
-        for key in keys:
-            number(r[key], key, True)
+        for key in keys:number(r[key], key, True)
         rank_rows.append({"profile": "ratio100", "model": model, "n_seeds": len(seeds),
                           **{key: r[key] for key in keys}})
     tables["table_05_ranking_ratio100_k10.csv"] = rank_rows
@@ -182,11 +192,9 @@ def export_tables(source: Sources, seeds: list[int]) -> tuple[dict[str, list[dic
     threshold_rows = []
     for policy in ("f1_validation", "balanced_accuracy_validation", "fpr10_validation"):
         r = one(threshold, profile="joint_matched", model="Fusion_RF", policy=policy)
-        if int(r['n_seeds']) != len(seeds):
-            raise ValueError(f'Threshold seed mismatch: {policy}')
+        if int(r["n_seeds"]) != len(seeds):raise ValueError(f"Threshold seed mismatch: {policy}")
         keys = ("positive_recall_mean", "negative_false_positive_rate_mean", "balanced_accuracy_mean", "precision_mean", "f1_mean")
-        for key in keys:
-            number(r[key], key, True)
+        for key in keys:number(r[key], key, True)
         threshold_rows.append({"profile": "joint_matched", "model": "Fusion_RF", "policy": policy,
                                "n_seeds": len(seeds), **{key: r[key] for key in keys}})
     tables["table_06_thresholds.csv"] = threshold_rows
@@ -199,15 +207,13 @@ def export_tables(source: Sources, seeds: list[int]) -> tuple[dict[str, list[dic
         for split, rel in (("train", "train_pairs.csv"), ("validation", "validation_pairs.csv"),
                            ("test", "joint_matched/test_pairs.csv")):
             pairs = source.csv(prefix+"/"+rel)
-            if any((r['label'] not in ('0', '1') for r in pairs)):
-                raise ValueError('Invalid binary label')
+            if any(r["label"] not in ("0", "1") for r in pairs):raise ValueError("Invalid binary label")
             positives = sum(r["label"] == "1" for r in pairs)
             negatives = len(pairs)-positives
             real_positive_count = len(source.csv(prefix+f"/prepared/{split}_positive.csv"))
             if positives != real_positive_count or positives <= 0 or negatives <= 0:
                 raise ValueError(f"Inconsistent split count: seed{seed}/{split}")
-            counts[split + '_positive'] = positives
-            counts[split + '_negative'] = negatives
+            counts[split+"_positive"] = positives; counts[split+"_negative"] = negatives
         split_rows.append({"seed": seed, "context_directed_edges": context_count, **counts})
     tables["table_07_split_sizes.csv"] = split_rows
 
@@ -217,11 +223,7 @@ def export_tables(source: Sources, seeds: list[int]) -> tuple[dict[str, list[dic
     tables["figure_01_ap_data.csv"] = figure_rows
     return tables, figure_rows
 
-# Vẽ lại biểu đồ AP từ số liệu, không dùng số gõ tay trong Word.
-# [LOGIC] export_figure1
-# Nhận AP của cùng sáu model trên hai profile; hai màu là hai cách lấy âm test.
-# Dùng ReportLab vẽ biểu đồ vector SVG/PDF. Số lấy từ CSV, không gõ theo ảnh Word.
-# Chỉ tạo tài sản hình; không tự chèn hình hoặc viết lại báo cáo Word.
+
 def export_figure1(figure_rows: list[dict], out: Path) -> None:
     """Vẽ lại Hình1 bằng hai dãy AP thật; hình khác kiểu chữ không đổi số liệu.
 
@@ -241,36 +243,20 @@ def export_figure1(figure_rows: list[dict], out: Path) -> None:
     drawing.add(String(380, 352, "Average precision under two test-negative profiles",
                        fontName="Helvetica-Bold", fontSize=13, textAnchor="middle"))
     chart = HorizontalBarChart()
-    chart.x = 230
-    chart.y = 65
-    chart.width = 490
-    chart.height = 240
+    chart.x=230; chart.y=65; chart.width=490; chart.height=240
     chart.data=values
     chart.categoryAxis.categoryNames=[MODEL_LABELS[m] for m in FIGURE_MODELS]
-    chart.categoryAxis.labels.fontName = 'Helvetica'
-    chart.categoryAxis.labels.fontSize = 10
+    chart.categoryAxis.labels.fontName="Helvetica"; chart.categoryAxis.labels.fontSize=10
     chart.categoryAxis.style="parallel"
-    chart.valueAxis.valueMin = 0
-    chart.valueAxis.valueMax = 0.9 if max(map(max, values)) <= 0.9 else 1
-    chart.valueAxis.valueStep = 0.1
-    chart.valueAxis.labelTextFormat = '%.1f'
-    chart.valueAxis.labels.fontName = 'Helvetica'
-    chart.valueAxis.labels.fontSize = 9
-    chart.barSpacing = 2
-    chart.groupSpacing = 10
+    chart.valueAxis.valueMin=0; chart.valueAxis.valueMax=0.9 if max(map(max,values))<=0.9 else 1
+    chart.valueAxis.valueStep=0.1; chart.valueAxis.labelTextFormat="%.1f"
+    chart.valueAxis.labels.fontName="Helvetica"; chart.valueAxis.labels.fontSize=9
+    chart.barSpacing=2; chart.groupSpacing=10
     colors=(HexColor("#AFC1CE"), HexColor("#34556C"))
-    for i, color in enumerate(colors):
-        chart.bars[i].fillColor = color
+    for i,color in enumerate(colors):chart.bars[i].fillColor=color
     drawing.add(chart)
-    legend = Legend()
-    legend.x = 245
-    legend.y = 330
-    legend.fontName = 'Helvetica'
-    legend.fontSize = 10
-    legend.dx = 10
-    legend.dy = 8
-    legend.deltax = 210
-    legend.columnMaximum = 1
+    legend=Legend();legend.x=245;legend.y=330;legend.fontName="Helvetica";legend.fontSize=10
+    legend.dx=10;legend.dy=8;legend.deltax=210;legend.columnMaximum=1
     legend.colorNamePairs=[(colors[0],"Random + reverse"),(colors[1],"Joint matched + reverse")]
     drawing.add(legend)
     drawing.add(String(470, 33, "Average precision (mean across seeds)", fontSize=10,textAnchor="middle"))
@@ -278,46 +264,36 @@ def export_figure1(figure_rows: list[dict], out: Path) -> None:
     renderSVG.drawToFile(drawing,str(out/"figure_01_ap_comparison.svg"))
     renderPDF.drawToFile(drawing,str(out/"figure_01_ap_comparison.pdf"))
 
-# ĐIỂM BẮT ĐẦU: nhận tham số và gọi các bước theo thứ tự.
-# [LOGIC] main
-# Kiểm nguồn đã hoàn tất đủ tám bước, thư viện và output mới/rỗng rồi mới xuất.
-# export_tables tạo bảng; export_figure1 tạo hình; manifest ghi nguồn và hash để đối chiếu.
-# Đây là lệnh chạy riêng sau khi đã có kết quả, không chạy lại GNN/RF.
+
 def main(argv=None) -> int:
-    package_root=Path(__file__).resolve().parents[1]
+    package_root=Path(os.environ.get("A2_PROJECT_ROOT", Path(__file__).resolve().parents[1])).expanduser().resolve()
     parser=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results-dir",type=Path,default=package_root/"results_reference")
-    parser.add_argument("--out-dir",type=Path,default=package_root/"report_assets")
+    parser.add_argument("--out-dir",type=Path,default=Path.cwd()/"report_assets")
     args=parser.parse_args(argv)
-    source_path = args.results_dir.expanduser().resolve()
-    out = args.out_dir.expanduser().resolve()
+    source_path=args.results_dir.expanduser().resolve(); out=args.out_dir.expanduser().resolve()
     try:
-        if not source_path.is_dir():
-            raise ValueError(f'Results directory not found: {source_path}')
+        if not source_path.is_dir():raise ValueError(f"Results directory not found: {source_path}")
         if out.is_relative_to(source_path) or source_path.is_relative_to(out):
             raise ValueError("Output must be separate from the source results directory")
         if out.exists() and (not out.is_dir() or any(out.iterdir())):
             raise ValueError("Use a new or empty output directory; existing files are never overwritten")
-
+        # Kiểm tra thư viện TRƯỚC khi tạo output. Chỉ helper xuất hình cần thư viện này.
         try:import reportlab
         except ImportError as error:
             raise ValueError("Install optional dependency: python -m pip install -r requirements-report.txt") from error
-        source = Sources(source_path)
-        status = source.json('run_status.json')
+        source=Sources(source_path);status=source.json("run_status.json")
         seeds=status.get("seeds")
         if status.get("completed") is not True or len(status.get("completed_steps",[]))!=8:
             raise ValueError("Source run is not marked complete with all eight steps")
         if not isinstance(seeds,list) or not seeds or any(type(s) is not int for s in seeds) or len(set(seeds))!=len(seeds):
             raise ValueError("Invalid declared seeds")
         tables,figure_rows=export_tables(source,seeds)
-
+        # Toàn bộ nguồn đã được kiểm tra; từ đây mới tạo file xuất.
         out.mkdir(parents=True,exist_ok=True)
-        table_dir = out / 'tables'
-        figure_dir = out / 'figures'
-        table_dir.mkdir()
-        figure_dir.mkdir()
-        for filename, values in tables.items():
-            write_csv(table_dir / filename, values)
+        table_dir=out/"tables";figure_dir=out/"figures"
+        table_dir.mkdir();figure_dir.mkdir()
+        for filename,values in tables.items():write_csv(table_dir/filename,values)
         export_figure1(figure_rows,figure_dir)
         manifest={"task":"report asset export only; no model training", "source_results":str(source_path),
                   "seeds":seeds,"reportlab_version":reportlab.Version,"source_files":source.inventory,
@@ -334,6 +310,7 @@ def main(argv=None) -> int:
         return 0
     except (ValueError,KeyError,OSError) as error:
         parser.error(str(error))
+
 
 if __name__=="__main__":
     raise SystemExit(main())

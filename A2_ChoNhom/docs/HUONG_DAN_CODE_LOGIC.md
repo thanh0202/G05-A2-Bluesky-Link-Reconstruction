@@ -1,5 +1,7 @@
 # Đọc code A.2 từ bài toán đến kết quả
 
+[Hướng dẫn chạy](../README.md) · [Mở báo cáo](../BaoCao.pdf) · [Mở các mô hình](../models/)
+
 ## 1. Bài này thực sự giải quyết việc gì?
 
 Ta biết một mạng follow tại một lần quan sát. Ta cố ý che bớt cạnh, chỉ cho mô hình nhìn phần còn lại, rồi kiểm tra xem nó có tìm lại được các cạnh bị che hay không.
@@ -49,20 +51,24 @@ Mũi tên là luồng xử lý. Nhãn test chỉ dùng chấm kết quả, khôn
 
 ## 3. Nên mở file nào trước?
 
+Bắt đầu ở [main.py](../main.py). Mỗi lệnh tương ứng với một công việc. Bảng dưới theo luồng huấn luyện nền. Mục 14–16 giải thích SVD, GAE, XGBoost, xếp hạng âm khó và cách tra bảng báo cáo.
+
+Trong mã nguồn, [CONG-THUC] giải thích cách tính, [THAY-THE] ghi lý do sửa. Những đoạn có dấu # chỉ dùng làm chú thích.
+
 | Thứ tự | File/hàm | Vai trò và câu hỏi cần trả lời |
 |---|---|---|
-| 1 | [run_midterm.py](../code/run_midterm.py), `main` | Người điều phối: gọi các phần theo thứ tự nào? |
-| 2 | [run_pipeline.py](../code/run_pipeline.py), `train_main` | Đọc đầu vào rồi lặp các seed như thế nào? |
+| 1 | [run_training.py](../pipeline/run_training.py), `main` | Người điều phối: gọi các phần theo thứ tự nào? |
+| 2 | [run_pipeline.py](../models/run_pipeline.py), `train_main` | Đọc đầu vào rồi lặp các seed như thế nào? |
 | 3 | Cùng file, `run_seed` | Một lần chia dữ liệu đi qua mười bước gì? |
 | 4 | Cùng file, `Features` | Một cặp tài khoản được biến thành các con số thế nào? |
 | 5 | Cùng file, `train_classifiers`, `metric` | Học, chọn và đánh giá khác nhau ở đâu? |
-| 6 | [embedding_models.py](../code/embedding_models.py) | DirectedWalk/GNN học biểu diễn như thế nào? |
-| 7 | [summarize_results.py](../code/summarize_results.py) | Phân tích độ khó, ngưỡng, importance và giả thuyết |
-| 8 | [verify_results.py](../code/verify_results.py) | Kiểm tra lại dữ liệu/kết quả đã lưu |
-| 9 | [test_pipeline.py](../code/test_pipeline.py) | Các ví dụ nhỏ bắt lỗi logic; chạy riêng |
+| 6 | [embedding_models.py](../models/embedding_models.py) | DirectedWalk/GNN học biểu diễn như thế nào? |
+| 7 | [summarize_results.py](../evaluation/summarize_results.py) | Phân tích độ khó, ngưỡng, importance và giả thuyết |
+| 8 | [verify_results.py](../evaluation/verify_results.py) | Kiểm tra lại dữ liệu/kết quả đã lưu |
+| 9 | [test_pipeline.py](../evaluation/test_pipeline.py) | Các ví dụ nhỏ bắt lỗi logic; chạy riêng |
 | 10 | [export_report_assets.py](../tools/export_report_assets.py) | Số liệu nào đi vào bảng/hình báo cáo? |
 
-Hai file chuẩn bị dữ liệu nằm trong `code/data_preparation/`: [collect_bluesky_posts.py](../code/data_preparation/collect_bluesky_posts.py) và [preprocess_bluesky_posts.py](../code/data_preparation/preprocess_bluesky_posts.py). Chúng phục vụ thu thập/làm sạch trước thí nghiệm; lệnh chạy chính dùng đầu vào đã chuẩn bị và bổ sung riêng.
+Hai bước thu thập và làm sạch được tách thành [collect_bluesky_posts.py](../data_collection/collect_bluesky_posts.py) và [preprocess_bluesky_posts.py](../data_preparation/preprocess_bluesky_posts.py). Chúng phục vụ thu thập/làm sạch trước thí nghiệm; lệnh chạy chính dùng đầu vào đã chuẩn bị và bổ sung riêng.
 
 ## 4. Dữ liệu vào và cách chia
 
@@ -195,7 +201,7 @@ AP chọn model/cấu hình dựa trên thứ tự điểm; ngưỡng quyết đ
 
 `run_seed` là một lần thí nghiệm bên trong bước huấn luyện: chia cạnh → tạo âm → chọn train/validation → DirectedWalk → features → LR/RF → GNN → chọn ngưỡng → chấm test → ranking. Seed 42,43,44 tạo ba lần chia/lấy mẫu/học có kiểm soát; không phải ba phần dữ liệu cố định.
 
-`run_midterm.main` điều phối toàn bộ tám bước lớn:
+`run_training.main` điều phối toàn bộ tám bước lớn:
 
 | Bước/log | Thao tác | Nơi ghi kết quả |
 |---|---|---|
@@ -286,6 +292,8 @@ Cây trên chỉ liệt kê các file chính, không phải toàn bộ file tự
 
 ## 12. Bảng và biểu đồ được xuất ở đâu trong code?
 
+[build_report.py](../tools/build_report.py) tạo báo cáo PDF cuối kỳ từ bộ kết quả nội bộ. Phần bên dưới mô tả riêng [export_report_assets.py](../tools/export_report_assets.py) dùng để xuất bảng và biểu đồ của nhóm thí nghiệm nền.
+
 Các hàm `metric`/`evaluate_ranking` tính số; `train_main` tổng hợp seed; `export_tables` trong công cụ exporter đọc các CSV/JSON đã hoàn tất để chọn đúng hàng và tạo bảng. `export_figure1` vẽ biểu đồ AP từ chính các hàng số liệu đó.
 
 | File sau lệnh xuất, trong `report_assets/` | Nội dung/nguồn chính |
@@ -316,10 +324,53 @@ Vậy exporter tạo **9 CSV bảng + 1 CSV dữ liệu hình**, cùng hình SVG
 6. Ngưỡng F1 có thể cho recall cao nhưng FP nhiều; phải đọc thêm precision/FPR và ranking.
 7. GNN có ngân sách epoch hữu hạn; ranking là ứng viên lấy mẫu, chỉ nguồn có test dương. Không suy rộng trực tiếp sang triển khai toàn mạng.
 
-## 14. Dùng hai bản và bằng chứng thế nào?
+## 14. Các mô hình mở rộng hoạt động ra sao?
 
-Bản nộp và bản nhóm giống cấu trúc lệnh thực thi ở cả 9 file Python; chỉ khác chú thích và tài liệu. Hai bản dùng cùng bảy đầu vào theo manifest; đầu vào không được đăng kèm trong kho mã nguồn này. Lần chuẩn bị mã nguồn này kiểm tra cú pháp/đối chiếu mã, chưa chạy lại huấn luyện hoặc bộ 56 kiểm thử.
+### 14.1. Directed SVD phân biệt hai hướng như thế nào?
 
-Hash code thay đổi khi thêm chú thích. Một bộ kết quả sinh từ bản có hash nào cần đi cùng provenance tương ứng. Giữ gói Rev2 cũ nguyên trạng làm tham chiếu; không sao chép kết quả cũ rồi coi là vừa chạy bằng code chú thích này. Muốn có bằng chứng cho bản này, chạy vào thư mục output mới, chờ đủ tám bước và lưu cả logs.
+Mở [PairEncoder](../models/run_directed_svd.py#L101). Ma trận A có hàng là người theo dõi, cột là người được theo dõi. Nếu An theo dõi Bình thì A[An, Bình] bằng 1. Phần tử A[Bình, An] vẫn có thể bằng 0.
 
-Cách chạy/cài thư viện ở [README.md](../README.md). Có thể đọc trực tiếp README, tài liệu này và mã nguồn trên GitHub. Muốn chạy, bổ sung bảy đầu vào theo INPUT_MANIFEST.json; không cần chạy mô hình chỉ để đọc code.
+1. Tạo A từ các cạnh context. Cạnh cần chấm điểm đã bị che.
+2. Giữ 32 thành phần của phép phân rã A ≈ UΣVᵀ. Mỗi tài khoản có một vector nguồn từ U√Σ và một vector đích từ V√Σ.
+3. Với u → v, lấy vector nguồn của u và vector đích của v. Đổi hướng sẽ lấy hai vector khác. Tổng 32 tích từng chiều cho điểm `DirectedSVD_Dot`.
+4. Để huấn luyện LR hoặc RF, giữ lại cả 32 tích và 32 chênh lệch tuyệt đối. Như vậy mỗi cặp có 64 cột. Thêm 7 cột cấu trúc được 71 cột. Thêm 3 cột văn bản được 74 cột.
+
+[Đọc bảng kết quả SVD](../results_final/svd/classification_summary.csv). So sánh hai dòng SVD dùng RF trên cùng tập âm ghép. Có văn bản, AP đạt 0,6309. Bỏ văn bản, AP còn 0,6307. Chênh lệch 0,0002 qua ba seed chưa đủ để kết luận văn bản cải thiện ổn định.
+
+### 14.2. Directed GAE học từ những cạnh nào?
+
+Trong [DirectedGAE](../models/run_xgb_gae.py#L29), vai trò nguồn nhận thông tin từ các tài khoản mà u theo dõi. Vai trò đích nhận thông tin từ những người theo dõi v. Mô hình chuẩn hóa hai vector rồi chấm điểm bằng 6 lần tích vô hướng của chúng.
+
+[train_gae](../models/run_xgb_gae.py#L99) học cách dựng lại cạnh context. Hàm mất mát dành 50% trọng số cho cạnh có thật, 25% cho chiều đảo vắng mặt và 25% cho các cặp âm lấy mẫu. Mục đích là tăng điểm cạnh có thật và hạ điểm hai loại âm. Các dyad dành riêng cho đánh giá được loại khỏi quá trình lấy âm. Chọn vector ở lần đánh giá có AP validation tốt nhất. Nếu qua 40 epoch mà không cải thiện theo điều kiện trong code, quá trình huấn luyện dừng sớm.
+
+### 14.3. XGBoost thay đổi phần nào?
+
+[feature_sets](../models/run_xgb_gae.py#L139) giữ 7 cột cấu trúc và 3 cột văn bản, thay nhóm 64 cột ở giữa bằng SVD hoặc GAE. [fit_classifiers](../models/run_xgb_gae.py#L153) thử XGBoost với 180 cây, tốc độ học 0,05 và độ sâu tối đa 3 hoặc 6. AP validation quyết định cấu hình được giữ.
+
+Để so sánh bộ phân loại, giữ cùng biểu diễn SVD rồi đổi RF sang XGBoost. Trên bộ âm ghép, AP lần lượt là 0,6309 và 0,6272. Để so sánh biểu diễn, giữ RF rồi đổi từ SVD sang GAE. AP của GAE Fusion RF là 0,6026. [Xem bảng so sánh](../results_final/top_k/classification_summary.csv).
+
+## 15. Đọc kết quả xếp hạng âm khó
+
+Giả sử An có một cạnh thật cần tìm. Tỷ lệ 1:10 đặt mục tiêu có 10 ứng viên âm cho mỗi cạnh thật. Với 1:100, mục tiêu tăng lên 100. Đánh giá riêng từng tài khoản nguồn, sau đó lấy trung bình.
+
+1. [Chuẩn bị mô hình](../ranking/prepare_hard_ranking.py) và dùng lại tập chia của thí nghiệm.
+2. [Ghép ứng viên](../ranking/run_hard_ranking.py#L25) giữ đích thật, các âm đảo chiều và số ứng viên của từng nguồn. Ưu tiên âm có cùng trạng thái có hoặc không có đường đi hai bước với đích thật. Tiếp theo, chọn đích gần nhất theo bậc vào, số đường hai bước và cosine văn bản. Mỗi âm chỉ dùng một lần cho một nguồn.
+3. Khi cần nới điều kiện hai bước, chương trình đánh dấu để [phân tích theo nhóm](../results_final/hard_ranking/matching_groups.csv). Độ khó giữa các nguồn có thể khác nhau.
+4. [Ba biến thể LR](../ranking/run_hard_ranking.py#L117) thử riêng nhóm bậc, nhóm đường đi và cặp Adamic–Adar với bậc vào. Đây là cách kiểm tra cấu trúc nào hữu ích cho xếp hạng.
+
+Trong [comparison.csv](../results_final/hard_ranking/comparison.csv), chọn `profile` là `ratio10` hoặc `ratio100`. Cột `precision_at_10_random` dùng danh sách gốc, `precision_at_10_matched` dùng âm ghép và `precision_at_10_delta` bằng điểm ghép trừ điểm gốc.
+
+| Phương án | P@10 âm ghép 1:10 | P@10 âm ghép 1:100 |
+|---|---:|---:|
+| LR_AA_in | 0,1453 | 0,0826 |
+| Structural_LR | 0,1437 | 0,0835 |
+| SVD_Fusion_RF | 0,1362 | 0,0700 |
+
+Structural LR có P@10 cao nhất ở 1:100. LR_AA_in dẫn ở 1:10. SVD Fusion RF có AP phân loại cao nhất. Ba nhận xét này có thể cùng đúng vì AP gộp các cặp, còn P@10 chỉ quan tâm mười vị trí đầu của từng nguồn. Tập ứng viên của hai bài đánh giá cũng khác nhau.
+
+## 16. Tìm kết quả trên báo cáo
+
+- [Báo cáo PDF](../BaoCao.pdf) trang 5 tổng hợp 24 phương án. Tìm tên trong [mã tạo báo cáo](../tools/build_report.py#L306) để biết bảng được đọc từ đâu.
+- Trang 7, 9 và 11 dùng tên “Fusion RF (DirectedWalk)” cho khóa `Fusion_RF`. [Danh sách hiển thị](../tools/build_report.py#L345) giúp đối chiếu nhãn với CSV.
+- [Bảng tra cứu tương tác](../A2_Tra_cuu_code_va_mo_hinh.html) có ô tìm kiếm theo tên mô hình. Mở bằng trình duyệt sau khi tải kho về máy.
+- [Demo](../tools/demo_offline.py) đọc điểm đã lưu để xếp hạng ứng viên của một nguồn. [58 kiểm thử](../logs/run_check/tests.log) chạy được bằng dữ liệu mẫu. Xem [hướng dẫn chạy](../README.md) để phân biệt lệnh nào cần gói dữ liệu đầy đủ.
