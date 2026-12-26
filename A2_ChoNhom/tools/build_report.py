@@ -490,19 +490,19 @@ boxes("Diễn giải", "Kết quả phụ thuộc vào đặc điểm của ngu�
 page('BÀN GIAO VÀ TÁI LẬP','7. Prototype, cấu trúc và giới hạn','reproduce')
 h2('7.1. Trình diễn')
 add('Chạy công cụ ngoại tuyến để chọn một tài khoản nguồn từ tập test đã lưu. Công cụ sắp xếp ứng viên bằng điểm đã tính và in nhãn, Precision@K, Recall@K của hai mô hình. Mặc định demo so SVD Fusion RF và Structural LR ở seed 42. Có thể chọn hai trong 24 phương án. Danh sách này lấy từ test phân loại, tách biệt với ranking 1:100.')
-boxes("Chạy từ thư mục gốc", "Kiểm tra và demo &nbsp; <b>python main.py</b><br/>Kiểm thử &nbsp; <b>python main.py test</b><br/>CK1–CK3 &nbsp; <b>python main.py benchmark --out ../run_bench</b><br/>CK4 &nbsp; <b>python main.py top-k --out ../run_top_k</b><br/>CK5 &nbsp; <b>python main.py prepare --work ../enc</b><br/>&nbsp; &nbsp; &nbsp; &nbsp; <b>python main.py hard-ranking --work ../enc --out ../run_hard</b>")
+boxes("Chạy từ thư mục gốc", "Kiểm tra và demo &nbsp; <b>python code/main.py</b><br/>Kiểm thử &nbsp; <b>python code/main.py test</b><br/>CK1–CK3 &nbsp; <b>python code/main.py benchmark --out ../run_bench</b><br/>CK4 &nbsp; <b>python code/main.py top-k --out ../run_top_k</b><br/>CK5 &nbsp; <b>python code/main.py prepare --work ../enc</b><br/>&nbsp; &nbsp; &nbsp; &nbsp; <b>python code/main.py hard-ranking --work ../enc --out ../run_hard</b>")
 h2('7.2. Đọc code và kiểm tra lại đúng kết quả')
 table(['Thành phần','Chức năng hoặc bằng chứng'],[
-    ('pipeline/run_training.py','Chạy tám bước huấn luyện và đánh giá. Cần cài requirements.txt, gồm PyTorch.'),
-    ('pipeline/run_benchmarks.py','So khớp hash 7 đầu vào rồi chạy kiểm toán thời gian, Directed SVD và xếp hạng danh sách ngắn.'),
-    ('results_reference/ và logs/','Điểm, nhãn, bảng và 8 log của lần chạy tham chiếu 22/11/2026. Kết quả này làm mốc so sánh.'),
-    ('results_final/','Kết quả mới, các file cấu hình và nhật ký chạy lại từ chính thư mục bàn giao.'),
+    ('code/run_training.py','Chạy tám bước huấn luyện và đánh giá. Cần cài requirements.txt, gồm PyTorch.'),
+    ('code/run_benchmarks.py','So khớp hash 7 đầu vào rồi chạy kiểm toán thời gian, Directed SVD và xếp hạng danh sách ngắn.'),
+    ('results_reference/ và logs/','Bảng tổng hợp tham chiếu và log kiểm thử. Dữ liệu chi tiết được giữ trong gói nội bộ.'),
+    ('results_final/','Các bảng tổng hợp SVD, GAE, XGBoost, Top-K và xếp hạng âm khó.'),
     ('tools/demo_offline.py','So điểm và chỉ số top K trên danh sách ứng viên test đã có điểm.'),
-    ("models/run_xgb_gae.py","Huấn luyện CK4 và gọi ranking_xgb_gae.py để chấm cùng các ứng viên theo nguồn."),
+    ("code/run_xgb_gae.py","Huấn luyện CK4 và gọi ranking_xgb_gae.py để chấm cùng các ứng viên theo nguồn."),
     ('README.md','Cài thư viện, chạy lại, đọc kết quả và các giới hạn của bài.'),
 ],[199,W-199])
 add("Điểm xếp hạng gốc của 10 mô hình chính đã được tái lập trên cả ba seed. So sánh CK5 dùng cùng bộ chấm cho hai danh sách của từng nguồn. Các phép kiểm tra xác nhận số ứng viên, đích đúng, chiều đảo và việc loại dyad train, validation, âm tái tạo GAE.", "small")
-add("Khi chạy lại, nhóm cố định hai luồng BLAS cho SVD ở CK2, CK4 và CK5. Các bảng tổng hợp của CK2–CK4 khớp lần chạy tham chiếu. Nhóm tính lại chỉ số CK5 từ kết quả từng truy vấn. Xem logs/run_check/comparison.csv và logs/run_check/quick.log.", "small")
+add("Khi chạy lại, nhóm cố định hai luồng BLAS cho SVD ở CK2, CK4 và CK5. Các bảng tổng hợp của CK2–CK4 khớp lần chạy tham chiếu. Nhóm tính lại chỉ số CK5 từ kết quả từng truy vấn. Các log đối chiếu chi tiết được lưu ở gói nội bộ.", "small")
 h2('7.3. Giới hạn và hướng tiếp theo')
 add('Snapshot có giới hạn về thời điểm tạo cạnh. Cohort gồm các tài khoản có text và các phép ghép âm dùng nhãn quan sát để dựng benchmark. Danh sách 1:10/1:100 và phép danh sách ngắn đều chỉ lấy mẫu ứng viên. Các split cùng xuất phát từ một đồ thị, vì vậy cần một dataset hoặc mốc độc lập để đánh giá khả năng tổng quát.')
 add('Bước tiếp theo là thu nhiều snapshot theo lịch, dùng ID ổn định của tài khoản, ghi lại chiều cạnh và thời điểm quan sát. Dùng mốc chốt thời gian để tạo đặc trưng và đánh giá các cạnh chỉ xuất hiện sau mốc đó.')

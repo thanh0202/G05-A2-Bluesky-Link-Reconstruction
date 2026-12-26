@@ -34,7 +34,7 @@ def main():
     if any(out.is_relative_to(root / name) or (root / name).is_relative_to(out) for name in protected):
         parser.error("--out must be separate from project sources and existing results")
     if any(out.is_relative_to(Path(__file__).resolve().parents[1] / name) for name in
-           ('data_preparation', 'models', 'ranking', 'evaluation', 'pipeline', 'tools')):
+           ('code', 'data_collection', 'tools')):
         parser.error("Choose an output directory outside source folders")
     if out.exists() and any(out.iterdir()):
         parser.error("--out must be new or empty")
@@ -50,9 +50,9 @@ def main():
 
     checkpoint()
     steps = [
-        ("01_temporal_scope", "data_preparation/audit_temporal_scope.py", ["--out", str(out / "temporal_scope.json")]),
-        ("02_directed_svd", "models/run_directed_svd.py", ["--out", str(out / "svd")]),
-        ("03_paired_ranking", "ranking/paired_candidate_ranking.py",
+        ("01_temporal_scope", "code/audit_temporal_scope.py", ["--out", str(out / "temporal_scope.json")]),
+        ("02_directed_svd", "code/run_directed_svd.py", ["--out", str(out / "svd")]),
+        ("03_paired_ranking", "code/paired_candidate_ranking.py",
          ["--reference-dir", str(root / "results_reference"), "--output-dir", str(out / "paired_ranking")]),
     ]
     try:

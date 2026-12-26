@@ -1,6 +1,6 @@
 # Đọc code A.2 từ bài toán đến kết quả
 
-[Hướng dẫn chạy](../README.md) · [Mở báo cáo](../BaoCao.pdf) · [Mở các mô hình](../models/)
+[Hướng dẫn chạy](../README.md) · [Mở báo cáo](../BaoCao.pdf) · [Mở code chính](../code/)
 
 ## 1. Bài này thực sự giải quyết việc gì?
 
@@ -51,24 +51,24 @@ Mũi tên là luồng xử lý. Nhãn test chỉ dùng chấm kết quả, khôn
 
 ## 3. Nên mở file nào trước?
 
-Bắt đầu ở [main.py](../main.py). Mỗi lệnh tương ứng với một công việc. Bảng dưới theo luồng huấn luyện nền. Mục 14–16 giải thích SVD, GAE, XGBoost, xếp hạng âm khó và cách tra bảng báo cáo.
+Bắt đầu ở [main.py](../code/main.py). Mỗi lệnh tương ứng với một công việc. Bảng dưới theo luồng huấn luyện nền. Mục 14–16 giải thích SVD, GAE, XGBoost, xếp hạng âm khó và cách tra bảng báo cáo.
 
 Trong mã nguồn, [CONG-THUC] giải thích cách tính, [THAY-THE] ghi lý do sửa. Những đoạn có dấu # chỉ dùng làm chú thích.
 
 | Thứ tự | File/hàm | Vai trò và câu hỏi cần trả lời |
 |---|---|---|
-| 1 | [run_training.py](../pipeline/run_training.py), `main` | Người điều phối: gọi các phần theo thứ tự nào? |
-| 2 | [run_pipeline.py](../models/run_pipeline.py), `train_main` | Đọc đầu vào rồi lặp các seed như thế nào? |
+| 1 | [run_training.py](../code/run_training.py), `main` | Người điều phối: gọi các phần theo thứ tự nào? |
+| 2 | [run_pipeline.py](../code/run_pipeline.py), `train_main` | Đọc đầu vào rồi lặp các seed như thế nào? |
 | 3 | Cùng file, `run_seed` | Một lần chia dữ liệu đi qua mười bước gì? |
 | 4 | Cùng file, `Features` | Một cặp tài khoản được biến thành các con số thế nào? |
 | 5 | Cùng file, `train_classifiers`, `metric` | Học, chọn và đánh giá khác nhau ở đâu? |
-| 6 | [embedding_models.py](../models/embedding_models.py) | DirectedWalk/GNN học biểu diễn như thế nào? |
-| 7 | [summarize_results.py](../evaluation/summarize_results.py) | Phân tích độ khó, ngưỡng, importance và giả thuyết |
-| 8 | [verify_results.py](../evaluation/verify_results.py) | Kiểm tra lại dữ liệu/kết quả đã lưu |
-| 9 | [test_pipeline.py](../evaluation/test_pipeline.py) | Các ví dụ nhỏ bắt lỗi logic; chạy riêng |
+| 6 | [embedding_models.py](../code/embedding_models.py) | DirectedWalk/GNN học biểu diễn như thế nào? |
+| 7 | [summarize_results.py](../code/summarize_results.py) | Phân tích độ khó, ngưỡng, importance và giả thuyết |
+| 8 | [verify_results.py](../code/verify_results.py) | Kiểm tra lại dữ liệu/kết quả đã lưu |
+| 9 | [test_pipeline.py](../code/test_pipeline.py) | Các ví dụ nhỏ bắt lỗi logic; chạy riêng |
 | 10 | [export_report_assets.py](../tools/export_report_assets.py) | Số liệu nào đi vào bảng/hình báo cáo? |
 
-Hai bước thu thập và làm sạch được tách thành [collect_bluesky_posts.py](../data_collection/collect_bluesky_posts.py) và [preprocess_bluesky_posts.py](../data_preparation/preprocess_bluesky_posts.py). Chúng phục vụ thu thập/làm sạch trước thí nghiệm; lệnh chạy chính dùng đầu vào đã chuẩn bị và bổ sung riêng.
+Hai bước thu thập và làm sạch được tách thành [collect_bluesky_posts.py](../data_collection/collect_bluesky_posts.py) và [preprocess_bluesky_posts.py](../code/preprocess_bluesky_posts.py). Chúng phục vụ thu thập/làm sạch trước thí nghiệm; lệnh chạy chính dùng đầu vào đã chuẩn bị và bổ sung riêng.
 
 ## 4. Dữ liệu vào và cách chia
 
@@ -328,7 +328,7 @@ Vậy exporter tạo **9 CSV bảng + 1 CSV dữ liệu hình**, cùng hình SVG
 
 ### 14.1. Directed SVD phân biệt hai hướng như thế nào?
 
-Mở [PairEncoder](../models/run_directed_svd.py#L101). Ma trận A có hàng là người theo dõi, cột là người được theo dõi. Nếu An theo dõi Bình thì A[An, Bình] bằng 1. Phần tử A[Bình, An] vẫn có thể bằng 0.
+Mở [PairEncoder](../code/run_directed_svd.py#L101). Ma trận A có hàng là người theo dõi, cột là người được theo dõi. Nếu An theo dõi Bình thì A[An, Bình] bằng 1. Phần tử A[Bình, An] vẫn có thể bằng 0.
 
 1. Tạo A từ các cạnh context. Cạnh cần chấm điểm đã bị che.
 2. Giữ 32 thành phần của phép phân rã A ≈ UΣVᵀ. Mỗi tài khoản có một vector nguồn từ U√Σ và một vector đích từ V√Σ.
@@ -339,13 +339,13 @@ Mở [PairEncoder](../models/run_directed_svd.py#L101). Ma trận A có hàng l�
 
 ### 14.2. Directed GAE học từ những cạnh nào?
 
-Trong [DirectedGAE](../models/run_xgb_gae.py#L29), vai trò nguồn nhận thông tin từ các tài khoản mà u theo dõi. Vai trò đích nhận thông tin từ những người theo dõi v. Mô hình chuẩn hóa hai vector rồi chấm điểm bằng 6 lần tích vô hướng của chúng.
+Trong [DirectedGAE](../code/run_xgb_gae.py#L29), vai trò nguồn nhận thông tin từ các tài khoản mà u theo dõi. Vai trò đích nhận thông tin từ những người theo dõi v. Mô hình chuẩn hóa hai vector rồi chấm điểm bằng 6 lần tích vô hướng của chúng.
 
-[train_gae](../models/run_xgb_gae.py#L99) học cách dựng lại cạnh context. Hàm mất mát dành 50% trọng số cho cạnh có thật, 25% cho chiều đảo vắng mặt và 25% cho các cặp âm lấy mẫu. Mục đích là tăng điểm cạnh có thật và hạ điểm hai loại âm. Các dyad dành riêng cho đánh giá được loại khỏi quá trình lấy âm. Chọn vector ở lần đánh giá có AP validation tốt nhất. Nếu qua 40 epoch mà không cải thiện theo điều kiện trong code, quá trình huấn luyện dừng sớm.
+[train_gae](../code/run_xgb_gae.py#L99) học cách dựng lại cạnh context. Hàm mất mát dành 50% trọng số cho cạnh có thật, 25% cho chiều đảo vắng mặt và 25% cho các cặp âm lấy mẫu. Mục đích là tăng điểm cạnh có thật và hạ điểm hai loại âm. Các dyad dành riêng cho đánh giá được loại khỏi quá trình lấy âm. Chọn vector ở lần đánh giá có AP validation tốt nhất. Nếu qua 40 epoch mà không cải thiện theo điều kiện trong code, quá trình huấn luyện dừng sớm.
 
 ### 14.3. XGBoost thay đổi phần nào?
 
-[feature_sets](../models/run_xgb_gae.py#L139) giữ 7 cột cấu trúc và 3 cột văn bản, thay nhóm 64 cột ở giữa bằng SVD hoặc GAE. [fit_classifiers](../models/run_xgb_gae.py#L153) thử XGBoost với 180 cây, tốc độ học 0,05 và độ sâu tối đa 3 hoặc 6. AP validation quyết định cấu hình được giữ.
+[feature_sets](../code/run_xgb_gae.py#L139) giữ 7 cột cấu trúc và 3 cột văn bản, thay nhóm 64 cột ở giữa bằng SVD hoặc GAE. [fit_classifiers](../code/run_xgb_gae.py#L153) thử XGBoost với 180 cây, tốc độ học 0,05 và độ sâu tối đa 3 hoặc 6. AP validation quyết định cấu hình được giữ.
 
 Để so sánh bộ phân loại, giữ cùng biểu diễn SVD rồi đổi RF sang XGBoost. Trên bộ âm ghép, AP lần lượt là 0,6309 và 0,6272. Để so sánh biểu diễn, giữ RF rồi đổi từ SVD sang GAE. AP của GAE Fusion RF là 0,6026. [Xem bảng so sánh](../results_final/top_k/classification_summary.csv).
 
@@ -353,10 +353,10 @@ Trong [DirectedGAE](../models/run_xgb_gae.py#L29), vai trò nguồn nhận thôn
 
 Giả sử An có một cạnh thật cần tìm. Tỷ lệ 1:10 đặt mục tiêu có 10 ứng viên âm cho mỗi cạnh thật. Với 1:100, mục tiêu tăng lên 100. Đánh giá riêng từng tài khoản nguồn, sau đó lấy trung bình.
 
-1. [Chuẩn bị mô hình](../ranking/prepare_hard_ranking.py) và dùng lại tập chia của thí nghiệm.
-2. [Ghép ứng viên](../ranking/run_hard_ranking.py#L25) giữ đích thật, các âm đảo chiều và số ứng viên của từng nguồn. Ưu tiên âm có cùng trạng thái có hoặc không có đường đi hai bước với đích thật. Tiếp theo, chọn đích gần nhất theo bậc vào, số đường hai bước và cosine văn bản. Mỗi âm chỉ dùng một lần cho một nguồn.
+1. [Chuẩn bị mô hình](../code/prepare_hard_ranking.py) và dùng lại tập chia của thí nghiệm.
+2. [Ghép ứng viên](../code/run_hard_ranking.py#L25) giữ đích thật, các âm đảo chiều và số ứng viên của từng nguồn. Ưu tiên âm có cùng trạng thái có hoặc không có đường đi hai bước với đích thật. Tiếp theo, chọn đích gần nhất theo bậc vào, số đường hai bước và cosine văn bản. Mỗi âm chỉ dùng một lần cho một nguồn.
 3. Khi cần nới điều kiện hai bước, chương trình đánh dấu để [phân tích theo nhóm](../results_final/hard_ranking/matching_groups.csv). Độ khó giữa các nguồn có thể khác nhau.
-4. [Ba biến thể LR](../ranking/run_hard_ranking.py#L117) thử riêng nhóm bậc, nhóm đường đi và cặp Adamic–Adar với bậc vào. Đây là cách kiểm tra cấu trúc nào hữu ích cho xếp hạng.
+4. [Ba biến thể LR](../code/run_hard_ranking.py#L117) thử riêng nhóm bậc, nhóm đường đi và cặp Adamic–Adar với bậc vào. Đây là cách kiểm tra cấu trúc nào hữu ích cho xếp hạng.
 
 Trong [comparison.csv](../results_final/hard_ranking/comparison.csv), chọn `profile` là `ratio10` hoặc `ratio100`. Cột `precision_at_10_random` dùng danh sách gốc, `precision_at_10_matched` dùng âm ghép và `precision_at_10_delta` bằng điểm ghép trừ điểm gốc.
 

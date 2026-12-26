@@ -255,7 +255,7 @@ def main():
     import run_directed_svd as ref
     ranking_rows = []
     if args.ranking:
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ranking"))
+        # Các hàm ranking nằm cùng thư mục với mô hình.
         import run_pipeline as pipeline
         from ranking_xgb_gae import prepare_ranking, rank_seed, save_ranking
 

@@ -1,4 +1,4 @@
-"""Chạy thử bằng python main.py. Xem các lệnh khác bằng python main.py --help."""
+"""Chạy thử bằng python code/main.py. Xem các lệnh khác bằng python code/main.py --help."""
 from __future__ import annotations
 
 import argparse
@@ -7,16 +7,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 COMMANDS = {
-    "check": ("evaluation/check_results.py",),
+    "check": ("code/check_results.py",),
     "demo": ("tools/demo_offline.py",),
-    "test": ("-m", "unittest", "discover", "-s", "evaluation", "-p", "test_pipeline.py", "-v"),
-    "train": ("pipeline/run_training.py",),
-    "benchmark": ("pipeline/run_benchmarks.py",),
-    "top-k": ("models/run_xgb_gae.py", "--ranking"),
-    "prepare": ("ranking/prepare_hard_ranking.py",),
-    "hard-ranking": ("ranking/run_hard_ranking.py",),
+    "test": ("-m", "unittest", "discover", "-s", "code", "-p", "test_pipeline.py", "-v"),
+    "train": ("code/run_training.py",),
+    "benchmark": ("code/run_benchmarks.py",),
+    "top-k": ("code/run_xgb_gae.py", "--ranking"),
+    "prepare": ("code/prepare_hard_ranking.py",),
+    "hard-ranking": ("code/run_hard_ranking.py",),
     "report": ("tools/build_report.py",),
 }
 
@@ -37,18 +37,18 @@ def run(command, options):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
         "Mặc định kiểm tra dữ liệu và trình diễn trên điểm đã lưu. "
-        "Các đường dẫn tương đối được tính từ thư mục chứa main.py. "
+        "Các đường dẫn tương đối được tính từ thư mục gốc A2_ChoNhom. "
         "Xem ví dụ trong README.md."))
     parser.add_argument("command", nargs="?", choices=("quick", *COMMANDS), default="quick")
     parser.add_argument("options", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.command == "quick":
         if args.options:
-            parser.error("Dùng python main.py demo để truyền tuỳ chọn demo.")
+            parser.error("Dùng python code/main.py demo để truyền tuỳ chọn demo.")
         return run("check", []) or run("demo", [])
     if args.command == "report":
         if args.options in (["--help"], ["-h"]):
-            print("python main.py report [ten_tep_moi.pdf]")
+            print("python code/main.py report [ten_tep_moi.pdf]")
             return 0
         if len(args.options) > 1 or (args.options and Path(args.options[0]).suffix.lower() != ".pdf"):
             parser.error("Hãy nhập một tên tệp PDF mới.")

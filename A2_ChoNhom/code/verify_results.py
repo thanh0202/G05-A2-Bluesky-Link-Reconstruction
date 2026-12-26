@@ -3,7 +3,7 @@
 
 Bốn bước kiểm được gom theo chức năng; công thức độc lập và inference replay
 được giữ nguyên. Các cạnh và nhãn vẫn có hướng; dyad chỉ dùng chặn rò rỉ.
-Ví dụ: python evaluation/verify_results.py --stage core --results run_output/results
+Ví dụ: python code/verify_results.py --stage core --results run_output/results
 Không chạy Python -O vì các assert là điều kiện bắt buộc của kiểm toán."""
 from __future__ import annotations
 
@@ -22,8 +22,8 @@ from sklearn.metrics import average_precision_score,roc_auc_score,roc_curve
 import ast
 import io
 import sys
-MODELS_DIR = Path(__file__).resolve().parents[1] / "models"
-sys.path.insert(0, str(MODELS_DIR))
+CODE_DIR = Path(__file__).resolve().parent
+# Các mô-đun đánh giá và huấn luyện nằm cùng thư mục code/.
 from run_pipeline import validate_seeds
 from summarize_results import (threshold_read, threshold_save_json, threshold_fingerprint, proposal_source_inventory, proposal_sha256, proposal_derive, proposal_json_bytes, PROPOSAL_VERSION)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kiểm thử chia dữ liệu, huấn luyện và đánh giá.
 
-Chạy: python -m unittest discover -s evaluation -p test_pipeline.py -v
+Chạy: python -m unittest discover -s code -p test_pipeline.py -v
 Đồ thị giả nhỏ có đáp án biết trước kiểm quy tắc và bắt lỗi rò rỉ.
 Các kiểm thử này không thay thế lần chạy ba seed trên dữ liệu thật.
 """
@@ -20,7 +20,7 @@ import subprocess
 import sys
 # Các tiến trình kiểm thử con cũng phải dùng cùng thư mục đánh giá.
 EVALUATION_DIR = Path(__file__).resolve().parent
-sys.path[:0] = [str(EVALUATION_DIR), str(EVALUATION_DIR.parent / "models")]
+# unittest discover đã thêm code/ vào đường dẫn import.
 
 from run_pipeline import build_profiles, assert_robust_protocol, build_ranking_candidates, evaluate_ranking, validate_seeds, ensure_separate_output, validate_training_args
 from summarize_results import run_positive_audit as positive_run, run_threshold_audit as threshold_run, compute_positive_features, define_difficulty, build_group_blocks, proposal_csv_bytes, proposal_derive_errors, export_proposal, select_thresholds, measure
@@ -76,7 +76,7 @@ class PostprocessChecks(unittest.TestCase):
 
 # ==================== 2. DƯƠNG KHÓ, ÂM ĐẢO CHIỀU VÀ PHÂN NHÓM ====================
 # KIỂM THỬ NHỎ CHO PHÂN TÍCH DƯƠNG-ÂM; KHÔNG CHẠY LẠI THỰC NGHIỆM.
-# Lệnh: python -m unittest discover -s evaluation -p "test_positive_stress.py" -v
+# Lệnh: python -m unittest discover -s code -p "test_positive_stress.py" -v
 # Các đồ thị/văn bản giả nhỏ giúp biết quy tắc nhóm và nhãn có đúng hay không.
 # Các kiểm thử tập trung vào ngưỡng TRAIN, chiều cạnh, partition, âm đảo chiều
 # và việc từ chối đặc trưng điểm dự đoán làm tiêu chí chọn nhóm.
@@ -261,7 +261,7 @@ class ProposalExportsChecks(unittest.TestCase):
 
 # ==================== 4. RANKING: CÔNG THỨC VÀ TẬP ỨNG VIÊN ====================
 # KIỂM THỬ CÔNG THỨC RANKING VÀ TẬP ỨNG VIÊN.
-# Lệnh: python -m unittest discover -s evaluation -p "test_robust_ranking.py" -v
+# Lệnh: python -m unittest discover -s code -p "test_robust_ranking.py" -v
 # Dùng các query nhỏ có kết quả tính tay để kiểm MRR/P@K/Recall@K/nDCG.
 # Kiểm tập ứng viên lồng nhau, hòa điểm, thiếu đích hợp lệ và cấm dùng lại
 # mẫu âm đã học ở train/validation làm ứng viên test.
@@ -388,7 +388,7 @@ class RankingChecks(unittest.TestCase):
 
 # ==================== 5. DYAD SPLIT VÀ MATCHED/REVERSE NEGATIVES ====================
 # KIỂM THỬ MẪU ÂM VÀ CHIA CẠNH, DÙNG ĐỒ THỊ GIẢ NHỎ.
-# Lệnh: python -m unittest discover -s evaluation -p "test_robust_sampling.py" -v
+# Lệnh: python -m unittest discover -s code -p "test_robust_sampling.py" -v
 # Kiểm các ranh giới dễ gây rò rỉ: cạnh đích/đảo chiều trong context,
 # thiếu âm đảo chiều, dùng lại dyad giữa split/profile và ảnh hưởng ngược
 # của test đến cách lấy mẫu train/validation. Không đánh giá AP thực tế ở đây.
@@ -767,7 +767,7 @@ class IntegratedProjectTests(unittest.TestCase):
             raw = directory / "posts_raw.jsonl"
             posts = [json.loads(row) for row in raw.read_text(encoding="utf-8").splitlines()]
             self.assertEqual([r["created_at"] for r in posts], ["2024-06-02T00:00:00Z"])
-            clean = root / "data_preparation" / "preprocess_bluesky_posts.py"
+            clean = root / "code" / "preprocess_bluesky_posts.py"
             subprocess.run([sys.executable, "-B", "-X", "utf8", str(clean), "--input", str(raw),
                             "--out-dir", tmp], check=True, capture_output=True)
             with (directory / "users_text.csv").open(encoding="utf-8-sig", newline="") as stream:

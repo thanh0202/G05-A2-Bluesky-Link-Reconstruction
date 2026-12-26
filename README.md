@@ -4,9 +4,9 @@ Nhóm che một số cạnh follow trong một lần quan sát mạng rồi đá
 
 ## Bản cuối kỳ trong [A2_ChoNhom](A2_ChoNhom/)
 
-[Hướng dẫn chi tiết từng bước và công thức](A2_ChoNhom/docs/HUONG_DAN_CODE_LOGIC.md) · [Bắt đầu từ main.py](A2_ChoNhom/main.py)
+[Hướng dẫn chi tiết từng bước và công thức](A2_ChoNhom/docs/HUONG_DAN_CODE_LOGIC.md) · [Bắt đầu từ main.py](A2_ChoNhom/code/main.py)
 
-- [Mã nguồn và hướng dẫn chạy](A2_ChoNhom/README.md) gồm 21 tệp Python, tách riêng thu thập, tiền xử lý, mô hình, xếp hạng, đánh giá và công cụ.
+- [Mã nguồn và hướng dẫn chạy](A2_ChoNhom/README.md) gồm [17 tệp chính](A2_ChoNhom/code/), [1 tệp thu thập](A2_ChoNhom/data_collection/) và [3 công cụ](A2_ChoNhom/tools/).
 - [Báo cáo PDF 15 trang](A2_ChoNhom/BaoCao.pdf) trình bày phương pháp, đối chứng, ablation, phân tích âm khó và giới hạn.
 - [Tra cứu 24 phương án và các đoạn code](A2_ChoNhom/A2_Tra_cuu_code_va_mo_hinh.html) có ô tìm kiếm khi mở bằng trình duyệt trên máy. Sau khi clone kho, mở tệp HTML trong thư mục `A2_ChoNhom` để dùng các liên kết tương đối.
 - [Kết quả xếp hạng âm khó](A2_ChoNhom/results_final/hard_ranking/comparison.csv) gồm 13 phương án với hai tỷ lệ ứng viên.

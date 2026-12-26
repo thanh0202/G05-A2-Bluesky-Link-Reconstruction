@@ -23,8 +23,8 @@ import io
 import joblib
 import argparse,csv,json,os,platform,subprocess,sys,time
 import sys
-MODELS_DIR = Path(__file__).resolve().parents[1] / "models"
-sys.path.insert(0, str(MODELS_DIR))
+CODE_DIR = Path(__file__).resolve().parent
+# Các mô-đun đánh giá và huấn luyện nằm cùng thư mục code/.
 from run_pipeline import ensure_separate_output, validate_seeds, require_files
 
 # Không nhập module phân tích cũ; các hàm bên dưới là mã Python trực tiếp.
@@ -720,7 +720,7 @@ def proposal_feature_names():
     đối; ý nghĩa mỗi chiều là toạ độ ẩn, không tự gán thành khái niệm ngôn ngữ.
     """
     definitions = {}
-    code = MODELS_DIR / "run_pipeline.py"
+    code = CODE_DIR / "run_pipeline.py"
     for node in ast.parse(code.read_text(encoding="utf-8")).body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1:
             target = node.targets[0]
@@ -759,7 +759,7 @@ def proposal_source_inventory(results, positive):
              "positive/run_status.json": positive / "run_status.json",
              "results/metrics_summary.csv": results / "metrics_summary.csv",
              "positive/metrics_summary.csv": positive / "metrics_summary.csv",
-             "models/run_pipeline.py": MODELS_DIR / "run_pipeline.py"}
+             "code/run_pipeline.py": CODE_DIR / "run_pipeline.py"}
     for seed in seeds:
         for name in ("classifiers.joblib", "joint_matched/test_predictions.csv",
                      "joint_matched/metrics.csv"):

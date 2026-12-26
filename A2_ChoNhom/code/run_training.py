@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Điều phối huấn luyện và kiểm tra kết quả trên đồ thị có hướng. Chạy: python pipeline/run_training.py --out-dir run_output"""
+"""Điều phối huấn luyện và kiểm tra kết quả trên đồ thị có hướng. Chạy: python code/run_training.py --out-dir run_output"""
 from __future__ import annotations
 
 from pathlib import Path
 import argparse,csv,json,os,platform,subprocess,sys,time
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(SOURCE_ROOT / "models"), str(SOURCE_ROOT / "evaluation")]
+# Các bước được gọi bằng đường dẫn tính từ thư mục gốc dự án.
 from run_pipeline import validate_training_args
 from summarize_results import build_report
 
@@ -112,14 +112,14 @@ def main(argv=None):
     proposal=a.out/'proposal_evidence'
     training=['--edges',a.edges,'--users-text',a.users_text,'--text-assets',a.midterm_dir,
         '--out',results,'--seeds',*a.seeds,'--jobs',a.jobs,'--gnn-epochs',a.gnn_epochs,'--shuffle-repeats',a.shuffle_repeats]
-    steps=[('01_train','models/run_pipeline.py',training),
-        ('02_verify_results','evaluation/verify_results.py',['--stage','core','--results',results,'--jobs',a.jobs]),
-        ('03_positive_audit','evaluation/summarize_results.py',['--stage','positive','--results',results,'--out',positive]),
-        ('04_verify_positive','evaluation/verify_results.py',['--stage','positive','--results',results,'--out',positive]),
-        ('05_threshold_audit','evaluation/summarize_results.py',['--stage','threshold','--results',results,'--out',threshold]),
-        ('06_verify_threshold','evaluation/verify_results.py',['--stage','threshold','--results',results,'--out',threshold]),
-        ('07_export_proposal','evaluation/summarize_results.py',['--stage','export','--results',results,'--positive-results',positive,'--out',proposal]),
-        ('08_verify_proposal','evaluation/verify_results.py',['--stage','export','--results',results,'--positive-results',positive,'--out',proposal])]
+    steps=[('01_train','code/run_pipeline.py',training),
+        ('02_verify_results','code/verify_results.py',['--stage','core','--results',results,'--jobs',a.jobs]),
+        ('03_positive_audit','code/summarize_results.py',['--stage','positive','--results',results,'--out',positive]),
+        ('04_verify_positive','code/verify_results.py',['--stage','positive','--results',results,'--out',positive]),
+        ('05_threshold_audit','code/summarize_results.py',['--stage','threshold','--results',results,'--out',threshold]),
+        ('06_verify_threshold','code/verify_results.py',['--stage','threshold','--results',results,'--out',threshold]),
+        ('07_export_proposal','code/summarize_results.py',['--stage','export','--results',results,'--positive-results',positive,'--out',proposal]),
+        ('08_verify_proposal','code/verify_results.py',['--stage','export','--results',results,'--positive-results',positive,'--out',proposal])]
     try:
         for name,script,arguments in steps:
             status['current_step']=name;save_json(a.out/'run_status.json',status)

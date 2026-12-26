@@ -11,7 +11,7 @@ import torch
 
 
 ROOT = Path(os.environ.get("A2_PROJECT_ROOT", Path(__file__).resolve().parents[1])).expanduser().resolve()
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "models"))
+# Dùng trực tiếp các mô-đun trong code/.
 import run_pipeline as pipe
 import run_directed_svd as ref
 import run_xgb_gae as gae

@@ -1,6 +1,6 @@
 """Summarize timestamp coverage in the Bluesky relation CSV and analysis cohort.
 
-Run from the packaged project: python data_preparation/audit_temporal_scope.py
+Run from the packaged project: python code/audit_temporal_scope.py
 The optional project root supplies data/BlueSky_dataset.csv and
 data/users_text_4506.csv. Output contains aggregate counts and input hashes.
 """

@@ -1,12 +1,20 @@
 # G05 · A.2 | Bản cuối kỳ Bluesky
 
-**[Đọc giải thích code và công thức](docs/HUONG_DAN_CODE_LOGIC.md)** · [Mở main.py](main.py) · [Đọc báo cáo](BaoCao.pdf) · [Tra cứu code và mô hình](A2_Tra_cuu_code_va_mo_hinh.html) · [Kiểm thử](logs/run_check/tests.log)
+**[Đọc giải thích code và công thức](docs/HUONG_DAN_CODE_LOGIC.md)** · [Mở main.py](code/main.py) · [Đọc báo cáo](BaoCao.pdf) · [Tra cứu code và mô hình](A2_Tra_cuu_code_va_mo_hinh.html) · [Kiểm thử](logs/run_check/tests.log)
 
 ## Bắt đầu từ đâu?
 
-Mở [main.py](main.py) để xem lệnh gọi từng bước. [run_training.py](pipeline/run_training.py) điều phối huấn luyện. [run_pipeline.py](models/run_pipeline.py) chia dữ liệu và tạo đặc trưng. [Directed SVD](models/run_directed_svd.py), [GAE và XGBoost](models/run_xgb_gae.py) cùng [xếp hạng âm khó](ranking/run_hard_ranking.py) nằm trong cùng dự án.
+Mở PowerShell ở thư mục A2_ChoNhom. Chạy **python code/main.py --help** để xem các lệnh. Đường dẫn tương đối của các lệnh qua main.py được tính từ A2_ChoNhom.
 
-Trên GitHub, đọc [hướng dẫn chi tiết](docs/HUONG_DAN_CODE_LOGIC.md) trực tiếp. Muốn tìm một mô hình trong bảng tương tác, mở A2_Tra_cuu_code_va_mo_hinh.html bằng trình duyệt trên máy, giữ tệp cạnh main.py.
+| Nơi lưu | Số tệp Python | Nhiệm vụ |
+|---|---:|---|
+| [code/](code/) | 17 | Điều phối, làm sạch, kiểm tra thời gian, mô hình, xếp hạng và kiểm thử |
+| [data_collection/](data_collection/) | 1 | Lấy bài đăng qua Bluesky API khi cần |
+| [tools/](tools/) | 3 | Demo, xuất bảng và tạo báo cáo PDF |
+
+Mở [main.py](code/main.py) để xem lệnh gọi từng bước. [run_training.py](code/run_training.py) điều phối huấn luyện. [run_pipeline.py](code/run_pipeline.py) chia dữ liệu và tạo đặc trưng. [Directed SVD](code/run_directed_svd.py), [GAE và XGBoost](code/run_xgb_gae.py) cùng [xếp hạng âm khó](code/run_hard_ranking.py) nằm trong cùng dự án.
+
+Trên GitHub, đọc [hướng dẫn chi tiết](docs/HUONG_DAN_CODE_LOGIC.md) trực tiếp. Muốn tìm một mô hình trong bảng tương tác, mở A2_Tra_cuu_code_va_mo_hinh.html bằng trình duyệt trên máy, giữ tệp cạnh README.md.
 
 ## Đọc kết quả
 
@@ -26,7 +34,7 @@ Mở PowerShell tại thư mục `A2_ChoNhom`, dùng Python 3.13. Bộ kiểm th
 ~~~powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py test
+.\.venv\Scripts\python.exe code/main.py test
 ~~~
 
 ## Chạy với dữ liệu nội bộ
@@ -37,19 +45,19 @@ Kho chỉ chứa các bảng tổng hợp. Các tệp CSV gốc, văn bản ngư
 
 ~~~powershell
 $env:A2_PROJECT_ROOT = 'D:\DuLieuNoiBo\A2_Bluesky'
-python main.py check
-python main.py demo --source 6 --seed 42 --top-k 10
+python code/main.py check
+python code/main.py demo --source 6 --seed 42 --top-k 10
 ~~~
 
 Riêng lệnh `train` có thể dùng bộ bảy đầu vào trong `data` và `text_assets` theo danh mục. Chọn các đường dẫn đầu ra mới cho từng lần chạy.
 
 ~~~powershell
-.\.venv\Scripts\python.exe main.py train --out ../a2_train --seeds 42 43 44 --jobs 4
-.\.venv\Scripts\python.exe main.py benchmark --out ../a2_bench
-.\.venv\Scripts\python.exe main.py top-k --out ../a2_topk
-.\.venv\Scripts\python.exe main.py prepare --work ../a2_enc
-.\.venv\Scripts\python.exe main.py hard-ranking --work ../a2_enc --out ../a2_hard
-.\.venv\Scripts\python.exe main.py report ../BaoCao_moi.pdf
+.\.venv\Scripts\python.exe code/main.py train --out ../a2_train --seeds 42 43 44 --jobs 4
+.\.venv\Scripts\python.exe code/main.py benchmark --out ../a2_bench
+.\.venv\Scripts\python.exe code/main.py top-k --out ../a2_topk
+.\.venv\Scripts\python.exe code/main.py prepare --work ../a2_enc
+.\.venv\Scripts\python.exe code/main.py hard-ranking --work ../a2_enc --out ../a2_hard
+.\.venv\Scripts\python.exe code/main.py report ../BaoCao_moi.pdf
 ~~~
 
 | Lệnh | Tác vụ |
@@ -63,20 +71,15 @@ Riêng lệnh `train` có thể dùng bộ bảy đầu vào trong `data` và `t
 
 Các lệnh benchmark, top-k và prepare sử dụng bộ chia, vector và kết quả tham chiếu đóng gói. Chúng không tự lấy đầu ra mới của lệnh train. Lệnh report và demo cũng đọc kết quả lưu kèm. Nếu thay dữ liệu hoặc seed, cần tạo và kiểm chứng lại các đầu vào liên quan trước khi diễn giải số mới.
 
-## Chức năng các thư mục
+## Tìm từng phần trong code/
 
-| Thư mục | Vai trò |
+| Công việc | Tệp |
 |---|---|
-| data_collection | Thu thập bài đăng bằng Bluesky API. Chạy riêng khi cần cập nhật, không tự gọi từ main.py. |
-| data_preparation | Làm sạch văn bản và kiểm tra cột FechaHora. |
-| models | Cấu trúc, DirectedWalk, GraphSAGE, SVD, GAE, RF và XGBoost. |
-| ranking | Xây dựng danh sách ứng viên, đánh giá Top-K và âm khó. |
-| evaluation | Tổng hợp, kiểm chứng kết quả và kiểm thử. |
-| pipeline | Điều phối huấn luyện và các thí nghiệm. |
-| tools | Demo, xuất báo cáo PDF và bảng tham chiếu. |
-| data, text_assets | Nằm trong gói riêng, gồm hai CSV và năm tệp phục vụ sử dụng lại SBERT. |
-| results_reference, results_final | Bản GitHub gồm các bảng tổng hợp. Tập chia và dự đoán chi tiết nằm trong gói riêng. |
-| logs | Nhật ký 58 kiểm thử trong run_check. |
+| Chọn lệnh và điều phối | [main.py](code/main.py), [run_training.py](code/run_training.py), [run_benchmarks.py](code/run_benchmarks.py) |
+| Dữ liệu | [preprocess_bluesky_posts.py](code/preprocess_bluesky_posts.py), [audit_temporal_scope.py](code/audit_temporal_scope.py) |
+| Đặc trưng và mô hình | [run_pipeline.py](code/run_pipeline.py), [embedding_models.py](code/embedding_models.py), [run_directed_svd.py](code/run_directed_svd.py), [run_xgb_gae.py](code/run_xgb_gae.py) |
+| Xếp hạng | [paired_candidate_ranking.py](code/paired_candidate_ranking.py), [ranking_xgb_gae.py](code/ranking_xgb_gae.py), [prepare_hard_ranking.py](code/prepare_hard_ranking.py), [run_hard_ranking.py](code/run_hard_ranking.py) |
+| Đánh giá | [summarize_results.py](code/summarize_results.py), [verify_results.py](code/verify_results.py), [check_results.py](code/check_results.py), [test_pipeline.py](code/test_pipeline.py) |
 
 ## Thu thập dữ liệu riêng khi cần
 
@@ -84,7 +87,7 @@ Không cần chạy hai lệnh này để xem demo hay tái lập thí nghiệm 
 
 ~~~powershell
 python data_collection/collect_bluesky_posts.py --input data/BlueSky_dataset.csv --out-dir ../a2_raw
-python data_preparation/preprocess_bluesky_posts.py --input ../a2_raw/posts_raw.jsonl --out-dir ../a2_clean
+python code/preprocess_bluesky_posts.py --input ../a2_raw/posts_raw.jsonl --out-dir ../a2_clean
 ~~~
 
 Tệp users_text.csv mới có thể khác cohort 4.506 tài khoản và không được tự động thay cho users_text_4506.csv. Không ghép vector cũ với dữ liệu mới nếu chưa kiểm tra ID và nội dung.

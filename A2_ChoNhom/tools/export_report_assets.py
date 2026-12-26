@@ -4,7 +4,7 @@ Ví dụ chạy tại thư mục gốc của gói nộp:
     python tools/export_report_assets.py --results-dir results_reference --out-dir report_assets
 
 Phân biệt hai công việc:
-1. pipeline/run_training.py tính dự đoán/metric từ dữ liệu và lưu CSV/JSON/log.
+1. code/run_training.py tính dự đoán/metric từ dữ liệu và lưu CSV/JSON/log.
 2. File này chỉ đọc những CSV/JSON đó, chọn đúng hàng cho báo cáo và vẽ biểu đồ.
 Không dùng các số đã gõ trong Word để làm nguồn; không fit lại model, chia cạnh,
 chọn ngưỡng hoặc thay đổi các kết quả nghiên cứu. File Word/PDF báo cáo không
