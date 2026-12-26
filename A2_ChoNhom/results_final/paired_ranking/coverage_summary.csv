@@ -1,0 +1,4 @@
+seed,all_positive_sources,eligible_sources,eligible_source_fraction,all_positives,retained_positives,shared_reverse_negatives,absent_negatives_per_profile,mean_candidates_per_profile,median_candidates_per_profile,max_abs_score_gap_for_common_pairs
+42,1639,1004,0.612568639414277,4269,2545,470,1190,4.188247011952191,2.0,2.220446049250313e-16
+43,1573,984,0.6255562619198983,4293,2690,402,1143,4.303861788617886,2.0,2.220446049250313e-16
+44,1642,1011,0.6157125456760049,4284,2720,423,1196,4.291790306627102,2.0,5.960464477539063e-08

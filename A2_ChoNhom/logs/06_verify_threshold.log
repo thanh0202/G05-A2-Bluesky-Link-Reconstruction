@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "metric_rows_recomputed": 288,
+  "selection_verified_with_independent_ROC_implementation": true,
+  "source_hashes_verified": true
+}

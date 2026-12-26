@@ -1,0 +1,27 @@
+[19:01:04] Reading original CSVs, preserving directed edges and cohort
+[19:01:11] Preflight passed: original sources and frozen text verified
+[19:01:11] Seed 42: 15979 context; sampling jointly matched + reverse negatives
+[19:01:13] Seed 42: learning directed walk from context only
+[19:01:18] Seed 42: fit classifiers ONCE on joint_matched + reverse
+[19:01:52] Seed 42: select directed GNN on validation only
+[19:02:17] Seed 42: frozen evaluation / random
+[19:02:19] Seed 42: frozen evaluation / joint_matched
+[19:02:48] Seed 42: frozen ranking / ratio10: 46,970 pairs
+[19:02:53] Seed 42: frozen ranking / ratio100: 429,692 pairs
+[19:03:20] Seed 43: 15953 context; sampling jointly matched + reverse negatives
+[19:03:25] Seed 43: learning directed walk from context only
+[19:03:32] Seed 43: fit classifiers ONCE on joint_matched + reverse
+[19:04:06] Seed 43: select directed GNN on validation only
+[19:04:30] Seed 43: frozen evaluation / random
+[19:04:31] Seed 43: frozen evaluation / joint_matched
+[19:05:04] Seed 43: frozen ranking / ratio10: 47,223 pairs
+[19:05:10] Seed 43: frozen ranking / ratio100: 430,852 pairs
+[19:05:37] Seed 44: 15966 context; sampling jointly matched + reverse negatives
+[19:05:43] Seed 44: learning directed walk from context only
+[19:05:49] Seed 44: fit classifiers ONCE on joint_matched + reverse
+[19:06:22] Seed 44: select directed GNN on validation only
+[19:06:45] Seed 44: frozen evaluation / random
+[19:06:46] Seed 44: frozen evaluation / joint_matched
+[19:07:17] Seed 44: frozen ranking / ratio10: 47,129 pairs
+[19:07:23] Seed 44: frozen ranking / ratio100: 430,666 pairs
+[19:07:51] Completed: results_reference/results

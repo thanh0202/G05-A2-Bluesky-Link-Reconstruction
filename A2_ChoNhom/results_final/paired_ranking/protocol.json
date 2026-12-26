@@ -1,0 +1,29 @@
+{
+  "task": "Paired short candidate ranking using frozen held-out classification-profile scores",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "subsampling_rounds": 32,
+  "paired_bootstrap_draws": 1000,
+  "sampling": "For each positive source present in both absent pools, keep all test positives and shared reverse negatives. Draw an equal number from both absent pools, capped by the smaller pool, without replacement per round.",
+  "ties": "Randomized independent of labels, common priorities for identical pairs in each round",
+  "common_scores": "Use random-profile frozen scores for the identical positives and reverse negatives in both candidate lists; require per-pair score agreement across profiles within 1e-6.",
+  "metrics": [
+    "average_precision",
+    "mrr",
+    "precision_at_1",
+    "recall_at_3",
+    "ndcg_at_3"
+  ],
+  "estimand": "Macro over eligible sources within a seed; simple mean across three seed means",
+  "intervals": "Per-seed 95% percentile paired bootstrap over query-level mean differences after subsampling; exploratory, no correction, conditions on candidate pools and split. Sources may overlap across seeds.",
+  "limitations": [
+    "Uses already-scored held-out pairs. No fitting or model tuning, and hard candidates are label-conditioned.",
+    "Restricted to positive sources with at least one absent candidate in both saved pools. Excluded sources are reported.",
+    "Candidate lists are much shorter than ratio10/ratio100; metrics are not directly comparable.",
+    "Cross-source dependencies can remain in one graph. Query bootstrap is descriptive.",
+    "Snapshot reconstruction; no temporal forecasting claim."
+  ]
+}
