@@ -1,0 +1,116 @@
+Independent verification: seed42
+seed42: labels, matching, selection, predictions and ranking verified
+Independent verification: seed43
+seed43: labels, matching, selection, predictions and ranking verified
+Independent verification: seed44
+seed44: labels, matching, selection, predictions and ranking verified
+{
+  "success": true,
+  "seeds": [
+    {
+      "seed": "seed42",
+      "protocols_checked": [
+        "random",
+        "joint_matched"
+      ],
+      "metric_rows": 48,
+      "replayed_probabilities": 263768,
+      "ranking": [
+        {
+          "profile": "ratio10",
+          "n_pairs": 46970,
+          "n_queries": 1639,
+          "models": 16
+        },
+        {
+          "profile": "ratio100",
+          "n_pairs": 429692,
+          "n_queries": 1639,
+          "models": 16
+        }
+      ],
+      "sampling": {
+        "matched_pairs_verified": 12530,
+        "crossprofile_absent_dyads": 25060
+      },
+      "shuffle_metric_rows": 6
+    },
+    {
+      "seed": "seed43",
+      "protocols_checked": [
+        "random",
+        "joint_matched"
+      ],
+      "metric_rows": 48,
+      "replayed_probabilities": 264104,
+      "ranking": [
+        {
+          "profile": "ratio10",
+          "n_pairs": 47223,
+          "n_queries": 1573,
+          "models": 16
+        },
+        {
+          "profile": "ratio100",
+          "n_pairs": 430852,
+          "n_queries": 1573,
+          "models": 16
+        }
+      ],
+      "sampling": {
+        "matched_pairs_verified": 12556,
+        "crossprofile_absent_dyads": 25112
+      },
+      "shuffle_metric_rows": 6
+    },
+    {
+      "seed": "seed44",
+      "protocols_checked": [
+        "random",
+        "joint_matched"
+      ],
+      "metric_rows": 48,
+      "replayed_probabilities": 263744,
+      "ranking": [
+        {
+          "profile": "ratio10",
+          "n_pairs": 47129,
+          "n_queries": 1642,
+          "models": 16
+        },
+        {
+          "profile": "ratio100",
+          "n_pairs": 430666,
+          "n_queries": 1642,
+          "models": 16
+        }
+      ],
+      "sampling": {
+        "matched_pairs_verified": 12543,
+        "crossprofile_absent_dyads": 25086
+      },
+      "shuffle_metric_rows": 6
+    }
+  ],
+  "declared_seeds_checked": [
+    42,
+    43,
+    44
+  ],
+  "aggregate_tables": {
+    "metrics": {
+      "all_seed_rows_checked": 96,
+      "summary_rows_checked": 32
+    },
+    "ranking": {
+      "all_seed_rows_checked": 96,
+      "summary_rows_checked": 32
+    },
+    "orientation": {
+      "all_seed_rows_checked": 96,
+      "summary_rows_checked": 32
+    }
+  },
+  "independence": "Own labels/metrics/features/operators; trained decoder class reused only for replay",
+  "seconds": 104.90186269998958
+}

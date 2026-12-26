@@ -1,0 +1,4 @@
+seed,best_epoch,stopped_epoch,validation_ap,reconstruction_positives,context_reverse_negatives,context_sampled_negatives
+42,180,180,0.5088991227953636,15979,3993,15979
+43,50,90,0.5088076769984462,15953,4019,15953
+44,40,80,0.5011956273515621,15966,4006,15966

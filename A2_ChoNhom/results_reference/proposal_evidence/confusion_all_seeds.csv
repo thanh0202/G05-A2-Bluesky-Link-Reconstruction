@@ -1,0 +1,4 @@
+﻿seed,profile,model,n_pairs,threshold_from_validation,true_positive,false_positive,true_negative,false_negative
+42,joint_matched,Fusion_RF,9621,0.3640607706050726,3980,4489,863,289
+43,joint_matched,Fusion_RF,9645,0.3539130822484249,4035,4581,771,258
+44,joint_matched,Fusion_RF,9636,0.3368059750168895,4174,4869,483,110

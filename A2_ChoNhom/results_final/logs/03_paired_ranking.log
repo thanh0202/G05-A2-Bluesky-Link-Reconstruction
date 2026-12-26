@@ -1,0 +1,4 @@
+seed 42: 1004 paired source queries
+seed 43: 984 paired source queries
+seed 44: 1011 paired source queries
+Saved 95,968 per-query score rows to results_final/paired_ranking

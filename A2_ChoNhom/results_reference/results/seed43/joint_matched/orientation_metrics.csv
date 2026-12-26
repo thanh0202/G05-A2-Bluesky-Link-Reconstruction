@@ -1,0 +1,17 @@
+﻿seed,profile,model,n_dyads,paired_direction_win_rate_ties_half
+43,joint_matched,Random,1059,0.48819641170915956
+43,joint_matched,Directed_TwoHop,1059,0.6619452313503305
+43,joint_matched,Directed_Jaccard,1059,0.5949008498583569
+43,joint_matched,Directed_AdamicAdar,1059,0.6666666666666666
+43,joint_matched,PA_OutIn,1059,0.7946175637393768
+43,joint_matched,Directed_RA,1059,0.6666666666666666
+43,joint_matched,Text_SBERT,1059,0.5
+43,joint_matched,Reverse_Edge_Control,1059,0.5
+43,joint_matched,Structural_LR,1059,0.6586402266288952
+43,joint_matched,Structural_RF,1059,0.6765816808309726
+43,joint_matched,DirectedWalk_LR,1059,0.591123701605288
+43,joint_matched,Structure_DirectedWalk_RF,1059,0.6855524079320113
+43,joint_matched,Structure_Text_RF,1059,0.7039660056657224
+43,joint_matched,DirectedWalk_Text_RF,1059,0.6317280453257791
+43,joint_matched,Fusion_RF,1059,0.6647780925401322
+43,joint_matched,Directed_GraphSAGE,1059,0.7384324834749764

@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "derived_files_recomputed": 10,
+  "source_files_hashed": 14,
+  "source_unchanged": true,
+  "no_training_or_prediction": true,
+  "version": "proposal-aligned-exports-v1"
+}

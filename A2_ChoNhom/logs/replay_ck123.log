@@ -1,0 +1,13 @@
+01_temporal_scope
+02_directed_svd
+03_paired_ranking
+{
+  "completed": true,
+  "verified_input_files": 7,
+  "completed_steps": [
+    "01_temporal_scope",
+    "02_directed_svd",
+    "03_paired_ranking"
+  ],
+  "seconds": 118.05
+}

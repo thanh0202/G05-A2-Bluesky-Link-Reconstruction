@@ -1,0 +1,52 @@
+Seed 42: verify saved splits
+Seed 42: learn Directed SVD and choose classifier from validation
+Seed 42: random AP Fusion(SVD) = 0.7466
+Seed 42: joint_matched AP Fusion(SVD) = 0.6350
+Seed 43: verify saved splits
+Seed 43: learn Directed SVD and choose classifier from validation
+Seed 43: random AP Fusion(SVD) = 0.7137
+Seed 43: joint_matched AP Fusion(SVD) = 0.6245
+Seed 44: verify saved splits
+Seed 44: learn Directed SVD and choose classifier from validation
+Seed 44: random AP Fusion(SVD) = 0.7570
+Seed 44: joint_matched AP Fusion(SVD) = 0.6333
+{
+  "completed": true,
+  "scope": "Directed static snapshot link reconstruction",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "methods_added": [
+    "DirectedSVD_Dot",
+    "DirectedSVD_LR",
+    "Structure_DirectedSVD_RF",
+    "SVD_Fusion_RF"
+  ],
+  "profiles": [
+    "random",
+    "joint_matched"
+  ],
+  "svd": {
+    "blas_threads": 2,
+    "components": 32,
+    "iterations": 12,
+    "source": "context_edges.csv"
+  },
+  "training": "Saved train_pairs.csv",
+  "selection": "Max AP and then max F1 threshold on saved validation_pairs.csv",
+  "test": "Both saved profiles scored with the same model and threshold",
+  "checks": [
+    "split and label integrity",
+    "SBERT file hashes and row order",
+    "test pair alignment and reference AP/AUC/F1 replay"
+  ],
+  "runtime": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2",
+    "scikit_learn": "1.7.2"
+  },
+  "elapsed_seconds": 63.61
+}

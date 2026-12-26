@@ -16,7 +16,36 @@ Mở [main.py](code/main.py) để xem lệnh gọi từng bước. [run_trainin
 
 Trên GitHub, đọc [hướng dẫn chi tiết](docs/HUONG_DAN_CODE_LOGIC.md) trực tiếp. Muốn tìm một mô hình trong bảng tương tác, mở A2_Tra_cuu_code_va_mo_hinh.html bằng trình duyệt trên máy, giữ tệp cạnh README.md.
 
-## Đọc kết quả
+## Xem kết quả chạy theo seed
+
+Từ thư mục `A2_ChoNhom`, dùng Python 3.13 để kiểm tra và xem demo từ điểm đã lưu. Hai lệnh này chỉ cần thư viện chuẩn.
+
+~~~powershell
+python code/main.py check
+python code/main.py demo --source 6 --seed 42 --top-k 10
+~~~
+
+`python code/main.py` chạy lần lượt cả hai bước. Dùng `python code/main.py demo --list-models` để xem tên 24 phương án. Có thể đổi seed thành 43 hoặc 44. Để kết xuất lại PDF, cài các thư viện ở mục kiểm thử, dùng Windows có phông Segoe UI và chạy `python code/main.py report ../BaoCao_moi.pdf` với tên tệp mới.
+
+| Kết quả | Tệp cần mở |
+|---|---|
+| Tập chia và điểm gốc | [Seed 42](results_reference/results/seed42/) · [Seed 43](results_reference/results/seed43/) · [Seed 44](results_reference/results/seed44/) |
+| Ví dụ một cặp u → v | [Nhãn và điểm 16 phương án gốc](results_reference/results/seed42/joint_matched/test_predictions.csv) · [4 phương án SVD](results_final/svd/seed42_joint_matched_scores.csv) · [4 phương án GAE và XGBoost](results_final/top_k/seed42_joint_matched_scores.csv) |
+| Kiểm tra rò rỉ | [Cạnh đảo và đường hai bước](results_reference/results/seed42/leakage_audit.json) · [Xáo nhãn](results_reference/results/label_shuffle_all_seeds.csv) |
+| Phân tích bổ sung | [Độ khó mẫu dương](results_reference/positive_audit_results/) · [Chọn ngưỡng](results_reference/threshold_audit_results/) · [Importance và ví dụ sai](results_reference/proposal_evidence/) |
+| So sánh theo seed | [Phân loại gốc](results_reference/results/metrics_all_seeds.csv) · [SVD](results_final/svd/per_seed_metrics.csv) · [GAE và XGBoost](results_final/top_k/per_seed_metrics.csv) |
+| Xếp hạng | [Danh sách ngắn](results_final/paired_ranking/) · [Top-K](results_final/top_k/ranking_per_seed.csv) · [Âm khó](results_final/hard_ranking/) |
+| Nhật ký | [Các bước chạy](logs/) · [Đối chiếu kết quả](logs/run_check/comparison.csv) · [Log benchmark](results_final/logs/) |
+
+Để so sánh điểm cho cùng một cặp, ghép theo đúng seed, bộ test, nguồn u và đích v. Đổi u và v là một dự đoán khác. Cột nhãn 0 biểu thị chiều chưa quan sát trong snapshot. Các bảng `test_predictions.csv` dùng cho phân loại. Điểm từng truy vấn xếp hạng có trong `query_metrics.csv` hoặc các tệp `*_queries.csv`.
+
+Kho có 282 tệp kết quả và nhật ký, gồm 191 tệp trong [results_reference](results_reference/), 68 trong [results_final](results_final/) và 23 trong [logs](logs/). Ba tệp NPZ lưu cặp ID số và nhãn của danh sách âm ghép. Dùng `numpy.load(..., allow_pickle=False)` để đọc chúng. Các tệp lớn có thể cần tải về để mở đầy đủ.
+
+ID số chỉ dùng để đối chiếu trong nghiên cứu. Ba bảng `prepared/nodes.csv` chứa tên tài khoản, văn bản gốc và vector được giữ riêng. Đường dẫn trên máy cá nhân đã được thay bằng đường dẫn tương đối trong ba nhật ký và hai tệp JSON về nguồn dữ liệu. Các log lịch sử phản ánh cấu trúc thư mục tại thời điểm chạy.
+
+Lệnh `check` trên bản GitHub tính lại thống kê từ kết quả từng seed và kiểm tra nhãn, chia dyad, xếp hạng âm khó. Kiểm tra SHA-256 của bảy đầu vào và huấn luyện lại cần gói nội bộ.
+
+## Đọc bảng tổng hợp
 
 | Nội dung | Vị trí |
 |---|---|
@@ -39,9 +68,7 @@ python -m venv .venv
 
 ## Chạy với dữ liệu nội bộ
 
-Kho chỉ chứa các bảng tổng hợp. Các tệp CSV gốc, văn bản người dùng, vector, điểm từng cặp và tập chia chi tiết được giữ riêng. [Danh mục bảy tệp đầu vào](docs/INPUT_MANIFEST.json) ghi đường dẫn tương đối, kích thước và SHA-256.
-
-Để chạy demo, kiểm tra kết quả hoặc tái tạo PDF, đặt `A2_PROJECT_ROOT` trỏ đến **thư mục gói đầy đủ** có `INPUT_MANIFEST.json`, `data`, `text_assets`, `results_reference` và `results_final`. Thay đường dẫn ví dụ bên dưới bằng thư mục trên máy.
+[Danh mục bảy tệp đầu vào](docs/INPUT_MANIFEST.json) ghi đường dẫn tương đối, kích thước và SHA-256 của các tệp gốc. Để kiểm tra cả bảy tệp hoặc chạy lại các thí nghiệm, đặt `A2_PROJECT_ROOT` trỏ đến **thư mục gói đầy đủ** có `INPUT_MANIFEST.json`, `data`, `text_assets`, `results_reference` và `results_final`. Thay đường dẫn ví dụ bên dưới bằng thư mục trên máy.
 
 ~~~powershell
 $env:A2_PROJECT_ROOT = 'D:\DuLieuNoiBo\A2_Bluesky'

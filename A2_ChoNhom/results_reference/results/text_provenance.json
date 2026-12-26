@@ -1,0 +1,23 @@
+{
+  "source": {
+    "path": "text_assets/results/seed42/models/text_embeddings.npy",
+    "sha256": "03d82e2214143fe602f94e82cb2202b530d39b462dc964218660831f95a57bf2",
+    "bytes": 6921344,
+    "modified_ns": 1795048999212491600
+  },
+  "metadata": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "chunk_tokens": 240,
+    "chunks": 25180,
+    "users": 4506,
+    "maximum_document_wordpieces": 13269,
+    "dimensions": 384,
+    "pooling": "token-count-weighted mean of normalized chunk embeddings then L2 normalize",
+    "encoding_seconds": 1081.0190337000022,
+    "cache_hit": false,
+    "uses_edge_labels": false
+  },
+  "mapping_and_documents_verified": true,
+  "temporal_window_verified": false
+}

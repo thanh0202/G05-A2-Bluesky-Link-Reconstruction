@@ -1,0 +1,19 @@
+{
+  "semantic_q25_from_train_positive": 0.3409235179424286,
+  "semantic_q75_from_train_positive": 0.7541605234146118,
+  "threshold_fit_split": "train_positive_only",
+  "group_selection_uses_model_scores": false,
+  "definitions": {
+    "all": "Every original held-out positive, unchanged",
+    "structure_no_twohop": "No u->w->v path in context",
+    "structure_with_twohop": "At least one u->w->v context path",
+    "semantic_low_q25": "cosine <= training-positive q25",
+    "semantic_mid_q25_q75": "training q25 < cosine < training q75",
+    "semantic_high_q75": "cosine >= training q75 and > training q25",
+    "both_weak": "No two-hop path AND low semantic similarity",
+    "both_strong": "Has two-hop path AND high semantic similarity",
+    "cold_endpoint": "source context-outdegree=0 OR target context-indegree=0",
+    "both_weak_warm": "Both weak signals, source-outdegree and target-indegree both positive",
+    "both_weak_cold": "Both weak signals, at least one endpoint role has zero degree"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "completed": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "ranking": [
+    10,
+    20
+  ],
+  "ratios": [
+    10,
+    100
+  ],
+  "scales": {
+    "log1p_target_in_degree": 1.0,
+    "log1p_two_hop_paths": 1.0,
+    "text_cosine": 0.15
+  },
+  "matching": "round-robin nearest observed-positive features per source",
+  "preserve": [
+    "source",
+    "positive targets",
+    "mandatory reverses",
+    "candidate count",
+    "tie priority"
+  ],
+  "excludes": [
+    "observed dyads for absent negatives",
+    "train/validation dyads",
+    "GAE training negatives"
+  ],
+  "selection": "training and validation only; label-conditioned test sampling for sensitivity analysis"
+}

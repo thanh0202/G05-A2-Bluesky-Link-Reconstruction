@@ -1,0 +1,16 @@
+{
+  "original_proposal_experiments": {
+    "TN1": "Compare baselines/Fusion/three ablations on identical pairs and context per seed",
+    "TN2": "Sparse directed two-hop=0 analysis with matched negatives; compare Fusion versus no-text",
+    "TN3": "Repeat each experiment across declared seeds; mean and sample standard deviation",
+    "TN4": "RF impurity importance and at most20FP/20FN examples per seed"
+  },
+  "teacher_feedback_extensions": {
+    "BT1": "Directed dyad-blocked split/context leakage audit and label-shuffle control",
+    "BT2": "Random versus joint-matched absent negatives plus reverse negatives; positive/negative difficulty",
+    "BT3": "Directed GraphSAGE-style baseline on the same splits and evaluation pairs",
+    "BT4": "Sampled ranking1:10/1:100 and validation-only balanced-accuracy/FPR10 threshold audit"
+  },
+  "class_ratio_warning": "Main test adds reverse negatives to absent-dyad1:1; balanced_matched audit alone is1:1",
+  "task": "directed static snapshot link reconstruction"
+}

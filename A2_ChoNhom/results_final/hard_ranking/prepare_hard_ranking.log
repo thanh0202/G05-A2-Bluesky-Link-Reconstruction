@@ -1,0 +1,12 @@
+Seed 42: reconstruct DirectedWalk
+Seed 42: reconstruct GraphSAGE
+Seed 42: reconstruct Directed GAE
+Seed 42: checkpoint GAE 180, GraphSAGE 91
+Seed 43: reconstruct DirectedWalk
+Seed 43: reconstruct GraphSAGE
+Seed 43: reconstruct Directed GAE
+Seed 43: checkpoint GAE 50, GraphSAGE 100
+Seed 44: reconstruct DirectedWalk
+Seed 44: reconstruct GraphSAGE
+Seed 44: reconstruct Directed GAE
+Seed 44: checkpoint GAE 40, GraphSAGE 99

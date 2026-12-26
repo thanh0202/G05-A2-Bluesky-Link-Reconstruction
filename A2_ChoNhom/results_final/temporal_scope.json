@@ -1,0 +1,60 @@
+{
+  "inputs": [
+    {
+      "file": "data/BlueSky_dataset.csv",
+      "bytes": 304403384,
+      "sha256": "67aaac609f6da69b38568e56007b29701fbc7e5f06ab3b67353ca24fd3076a13"
+    },
+    {
+      "file": "data/users_text_4506.csv",
+      "bytes": 18809624,
+      "sha256": "67e0a969deda92431fccd1c988b1e1f7cd28307f9377b36828b4d524e2977896"
+    }
+  ],
+  "relationship_csv_columns": [
+    "FechaHora",
+    "handle",
+    "handleSeguidor"
+  ],
+  "direction": "handleSeguidor -> handle",
+  "timestamp_column": "FechaHora",
+  "candidate_relation_creation_time_columns": [],
+  "raw": {
+    "relation_rows": 4146190,
+    "rows_with_blank_endpoint": 0,
+    "targets_with_relation_rows": 6972,
+    "targets_with_two_or_more_relation_rows": 6866,
+    "targets_with_one_distinct_nonempty_timestamp": 6972,
+    "targets_with_multiple_distinct_nonempty_timestamps": 0,
+    "rows_with_blank_timestamp": 0,
+    "distinct_nonempty_timestamps": 6972,
+    "distinct_unparseable_timestamps": 0,
+    "timestamp_min": "2025-01-31 19:21:11.909440",
+    "timestamp_max": "2025-02-03 08:59:51.412219",
+    "timestamps_include_timezone_offset": false,
+    "timestamps_mix_offset_aware_and_naive": false
+  },
+  "cohort": {
+    "accounts": 4506,
+    "nonself_relation_rows": 28509,
+    "self_loop_rows_excluded": 7,
+    "distinct_directed_edges": 28509,
+    "distinct_dyads": 17833,
+    "targets_with_relation_rows": 3946,
+    "targets_with_two_or_more_relation_rows": 2616,
+    "targets_with_one_distinct_nonempty_timestamp": 3946,
+    "targets_with_multiple_distinct_nonempty_timestamps": 0,
+    "rows_with_blank_timestamp": 0,
+    "distinct_nonempty_timestamps": 3946,
+    "distinct_unparseable_timestamps": 0,
+    "timestamp_min": "2025-01-31 19:21:11.909440",
+    "timestamp_max": "2025-02-03 08:59:51.412219",
+    "timestamps_include_timezone_offset": false,
+    "timestamps_mix_offset_aware_and_naive": false
+  },
+  "interpretation": [
+    "One shared FechaHora per target with many distinct followers is consistent with target-level collection timing. Audit data alone do not verify the field definition.",
+    "The observed input does not provide verified edge-creation timestamps or repeated snapshots for this cohort. These data support directed snapshot reconstruction.",
+    "Temporal evaluation requires independently verified edge creation times or comparable longitudinal snapshots, together with feature values available by the cutoff."
+  ]
+}

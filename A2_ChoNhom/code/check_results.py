@@ -143,13 +143,18 @@ def hard_ranking():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--export", type=Path, help="Xuất CSV phân nhóm vào file mới.")
+    parser.add_argument("--results-only", action="store_true",
+                        help="Kiểm tra bảng kết quả và từng seed, bỏ qua 7 đầu vào nội bộ.")
     args = parser.parse_args()
-    manifest = json.loads((ROOT / "INPUT_MANIFEST.json").read_text(encoding="utf-8-sig"))["files"]
-    check(len(manifest) == 7, "manifest")
-    for item in manifest:
-        with (ROOT / item["path"]).open("rb") as stream:
-            check(hashlib.file_digest(stream, "sha256").hexdigest() == item["sha256"], item["path"])
-    print("OK  7 tệp đầu vào khớp SHA-256.")
+    if args.results_only:
+        print("Chỉ kiểm tra kết quả đã lưu. Chưa kiểm tra 7 tệp đầu vào nội bộ.")
+    else:
+        manifest = json.loads((ROOT / "INPUT_MANIFEST.json").read_text(encoding="utf-8-sig"))["files"]
+        check(len(manifest) == 7, "manifest")
+        for item in manifest:
+            with (ROOT / item["path"]).open("rb") as stream:
+                check(hashlib.file_digest(stream, "sha256").hexdigest() == item["sha256"], item["path"])
+        print("OK  7 tệp đầu vào khớp SHA-256.")
     for folder in [ROOT/"results_reference", FINAL, FINAL/"svd", FINAL/"top_k", HARD]:
         check(json.loads((folder/"run_status.json").read_text(encoding="utf-8-sig"))["completed"], folder)
     count = summary(REF, "metrics_summary.csv", "metrics_all_seeds.csv", "model", "_std", CLASS)

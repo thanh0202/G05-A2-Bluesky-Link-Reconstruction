@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "version": "positive-negative-matched-block-stress-v1",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seconds": 24.078604900001665,
+  "source_results_unchanged": true,
+  "source_files_hashed": 23,
+  "trained_new_models": false,
+  "original_full_positive_set_preserved": true,
+  "model_scores_and_validation_thresholds_unchanged": true,
+  "semantic_threshold_fit": "train positive only",
+  "groups_selected_using_model_test_scores": false,
+  "n_metric_rows": 1056,
+  "limitations": [
+    "Difficulty groups are context/text proxies, not guaranteed hard examples.",
+    "Subsets are stress tests; do not replace the full original benchmark.",
+    "Groups overlap except documented semantic/structural partitions.",
+    "Balanced matched case has AP baseline 0.5; reverse-enriched prevalence varies by group.",
+    "Cold endpoints and low cosine can make absent matched negatives less informative too.",
+    "Snapshot reconstruction, not future prediction; temporal text provenance unresolved."
+  ]
+}

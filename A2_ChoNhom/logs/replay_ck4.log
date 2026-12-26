@@ -1,0 +1,49 @@
+Seed 42: split verified; training directed GAE
+Seed 42: GAE epoch 180/180; validation AP 0.5089. Training fusion classifiers.
+Seed 42: random test AP DirectedGAE_Dot=0.7585, GAE_Fusion_RF=0.6919, SVD_Fusion_XGB=0.7365, GAE_Fusion_XGB=0.6696
+Seed 42: joint_matched test AP DirectedGAE_Dot=0.5165, GAE_Fusion_RF=0.6001, SVD_Fusion_XGB=0.6284, GAE_Fusion_XGB=0.5896
+42 ratio10 DirectedGAE_Dot: MRR 0.51162
+42 ratio10 SVD_Fusion_RF: MRR 0.62966
+42 ratio10 DirectedSVD_Dot: MRR 0.56734
+42 ratio10 GAE_Fusion_RF: MRR 0.46673
+42 ratio10 SVD_Fusion_XGB: MRR 0.60694
+42 ratio10 GAE_Fusion_XGB: MRR 0.46171
+42 ratio100 DirectedGAE_Dot: MRR 0.20227
+42 ratio100 SVD_Fusion_RF: MRR 0.37657
+42 ratio100 DirectedSVD_Dot: MRR 0.35313
+42 ratio100 GAE_Fusion_RF: MRR 0.21193
+42 ratio100 SVD_Fusion_XGB: MRR 0.35337
+42 ratio100 GAE_Fusion_XGB: MRR 0.20516
+Seed 43: split verified; training directed GAE
+Seed 43: GAE epoch 50/90; validation AP 0.5088. Training fusion classifiers.
+Seed 43: random test AP DirectedGAE_Dot=0.7823, GAE_Fusion_RF=0.6916, SVD_Fusion_XGB=0.7204, GAE_Fusion_XGB=0.6511
+Seed 43: joint_matched test AP DirectedGAE_Dot=0.5151, GAE_Fusion_RF=0.6087, SVD_Fusion_XGB=0.6265, GAE_Fusion_XGB=0.6003
+43 ratio10 DirectedGAE_Dot: MRR 0.53696
+43 ratio10 SVD_Fusion_RF: MRR 0.61321
+43 ratio10 DirectedSVD_Dot: MRR 0.57588
+43 ratio10 GAE_Fusion_RF: MRR 0.49626
+43 ratio10 SVD_Fusion_XGB: MRR 0.58846
+43 ratio10 GAE_Fusion_XGB: MRR 0.46850
+43 ratio100 DirectedGAE_Dot: MRR 0.21421
+43 ratio100 SVD_Fusion_RF: MRR 0.36963
+43 ratio100 DirectedSVD_Dot: MRR 0.35093
+43 ratio100 GAE_Fusion_RF: MRR 0.25564
+43 ratio100 SVD_Fusion_XGB: MRR 0.35755
+43 ratio100 GAE_Fusion_XGB: MRR 0.22365
+Seed 44: split verified; training directed GAE
+Seed 44: GAE epoch 40/80; validation AP 0.5012. Training fusion classifiers.
+Seed 44: random test AP DirectedGAE_Dot=0.7799, GAE_Fusion_RF=0.6756, SVD_Fusion_XGB=0.7620, GAE_Fusion_XGB=0.6486
+Seed 44: joint_matched test AP DirectedGAE_Dot=0.5120, GAE_Fusion_RF=0.5990, SVD_Fusion_XGB=0.6266, GAE_Fusion_XGB=0.5952
+44 ratio10 DirectedGAE_Dot: MRR 0.54098
+44 ratio10 SVD_Fusion_RF: MRR 0.63510
+44 ratio10 DirectedSVD_Dot: MRR 0.52485
+44 ratio10 GAE_Fusion_RF: MRR 0.47873
+44 ratio10 SVD_Fusion_XGB: MRR 0.63774
+44 ratio10 GAE_Fusion_XGB: MRR 0.46686
+44 ratio100 DirectedGAE_Dot: MRR 0.22362
+44 ratio100 SVD_Fusion_RF: MRR 0.38675
+44 ratio100 DirectedSVD_Dot: MRR 0.31912
+44 ratio100 GAE_Fusion_RF: MRR 0.21651
+44 ratio100 SVD_Fusion_XGB: MRR 0.37094
+44 ratio100 GAE_Fusion_XGB: MRR 0.21223
+Completed in 155.01 seconds

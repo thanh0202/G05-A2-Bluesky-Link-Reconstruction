@@ -1,0 +1,125 @@
+{
+  "completed": true,
+  "scope": "directed classification and ranking",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "profiles": [
+    "random",
+    "joint_matched"
+  ],
+  "new_methods": [
+    "DirectedGAE_Dot",
+    "GAE_Fusion_RF",
+    "SVD_Fusion_XGB",
+    "GAE_Fusion_XGB"
+  ],
+  "verified_splits": [
+    {
+      "seed": 42,
+      "sha256": {
+        "context": "d3530c22fa2404771f2490ba2737879ef459509a8c900cbd6175bc94fab29c58",
+        "train_pairs": "7070cc3fe67edec5f4a4563e926561bd3070f8b29b8fd9ce1ebcdfde0e96ce3e",
+        "validation_pairs": "23039597f838c9ec27d32900c790c54464fcbfbe177df9333c99d6780bcde6fb",
+        "test_random": "350932eca91ab0382c5da6d4ab248a6ad78851fd51f053df44ab9aef7ab972e8",
+        "test_joint_matched": "99837df00aae494f1490b72c0970cf9b240ed09601e1fe0fd3fa8ceba22109de"
+      },
+      "context_edges": 15979,
+      "train": 8970,
+      "validation": 9633,
+      "test": {
+        "random": {
+          "pairs": 9621,
+          "positive": 4269,
+          "refit_svd_rf_max_abs_error": 3.3306690738754696e-16
+        },
+        "joint_matched": {
+          "pairs": 9621,
+          "positive": 4269,
+          "refit_svd_rf_max_abs_error": 2.220446049250313e-16
+        }
+      },
+      "ranking_candidates_sha256": {
+        "ratio10": "eba90a272f637704407598eb8954bbf24c4f95d8efc6b52b07a000e6561ebf97",
+        "ratio100": "d9f612ecd937c149f647835e8764040a86c7a3303bdfffa46dad8746aade9630"
+      }
+    },
+    {
+      "seed": 43,
+      "sha256": {
+        "context": "1108b8b64e4542a5dc4410607cc21a7e957c8924cc7038714ee00b6611d6af3c",
+        "train_pairs": "3416b377dcdf0ce87292a7bba8731b3587730cc1fe31b05d285fc9e58539c67d",
+        "validation_pairs": "4b9e85bdfa2028c0779f4aab254ae9d7b80186609fa82e3150becd33192453ac",
+        "test_random": "56b91ee2df81ed292645d59e77259271d6c6e6af845023a1c8254b58cb1bbf23",
+        "test_joint_matched": "a7860af0414ed233e15597d36d4765d1ee1a939af7fd5c293684392cd35fd5a0"
+      },
+      "context_edges": 15953,
+      "train": 8978,
+      "validation": 9627,
+      "test": {
+        "random": {
+          "pairs": 9645,
+          "positive": 4293,
+          "refit_svd_rf_max_abs_error": 2.220446049250313e-16
+        },
+        "joint_matched": {
+          "pairs": 9645,
+          "positive": 4293,
+          "refit_svd_rf_max_abs_error": 2.220446049250313e-16
+        }
+      },
+      "ranking_candidates_sha256": {
+        "ratio10": "7c909fed186aa597258f8c7930f99d2f4cf95f84a76901b26b33244dd55fdae8",
+        "ratio100": "4c7f8e063d5920e8c87526e206349c78958c443c3ad26d3da3d6a310329b2a76"
+      }
+    },
+    {
+      "seed": 44,
+      "sha256": {
+        "context": "f1600f7bb8f0be1d9d2d222f879ab270505f2e7db9d8791fc78cf4e220e528bb",
+        "train_pairs": "3732afc5337c6684890b81aa9309de0e37e31e299ca9259d2738092c412d1a3f",
+        "validation_pairs": "5d7c0bf6ee17cb51b66d79ca3dc9f059bdba28a1cbc85377e358dbb8cdc31d59",
+        "test_random": "c0e023184238e3f99b412a46bc7cc2d6d42c1d5ca5d40ac6bda1f4db815663d1",
+        "test_joint_matched": "4268bd81253e8d2ee91f78fb59a25eb8b7f62bacc9cd972d32d44e0e021c5e00"
+      },
+      "context_edges": 15966,
+      "train": 9001,
+      "validation": 9600,
+      "test": {
+        "random": {
+          "pairs": 9636,
+          "positive": 4284,
+          "refit_svd_rf_max_abs_error": 3.3306690738754696e-16
+        },
+        "joint_matched": {
+          "pairs": 9636,
+          "positive": 4284,
+          "refit_svd_rf_max_abs_error": 2.220446049250313e-16
+        }
+      },
+      "ranking_candidates_sha256": {
+        "ratio10": "7e8666cfe8c0c9d674738a877c380e3c95e4488e5becc1e4416321f799228123",
+        "ratio100": "b21877b2d8ac4f0c56c745ebd709240d9a3939451f1d64246f46f9a64c8e20d7"
+      }
+    }
+  ],
+  "selection": "Validation AP selects GAE checkpoint and classifiers; F1 threshold from validation.",
+  "svd_blas_threads": 2,
+  "gae_max_epochs": 180,
+  "torch": "2.15.0+cpu",
+  "xgboost": "3.1.2",
+  "python": "3.13.7",
+  "elapsed_seconds": 110.55,
+  "k": [
+    10,
+    20
+  ],
+  "ratios": [
+    10,
+    100
+  ],
+  "ranking_dyads_excluded_from_gae": true,
+  "twohop_replay_verified": true
+}

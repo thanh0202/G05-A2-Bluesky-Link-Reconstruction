@@ -1,0 +1,66 @@
+{
+  "version": "directed-feedback-complete-v3",
+  "seed": 44,
+  "task": "directed static missing-link reconstruction",
+  "directed_walk": {
+    "method": "directed_biased_walk_sgns_adaptation",
+    "implementation": "NumPy outgoing-only walks; CPU PyTorch two-table SGNS",
+    "config": {
+      "n": 4506,
+      "seed": 44,
+      "dimensions": 32,
+      "jobs": 4,
+      "epochs": 5,
+      "walks_per_node": 10,
+      "walk_length": 20,
+      "window": 5,
+      "p": 1.0,
+      "q": 0.5,
+      "batch_size": 32768,
+      "learning_rate": 0.025
+    },
+    "context_edges_input": 15966,
+    "context_edges_unique": 15966,
+    "duplicate_edges_removed": 0,
+    "walks": 45060,
+    "walk_valid_positions": 559685,
+    "positive_context_pairs": 2249824,
+    "negative_samples_per_positive": 1,
+    "negative_distribution": "uniform over all n target IDs; collisions allowed",
+    "negative_resampling": "fresh independent negatives each batch and epoch",
+    "window_direction": "future positions only; no automatic reciprocal pairs",
+    "walk_direction": "existing outgoing edges only; reverse edges never added",
+    "second_order_bias": "1/p if candidate == previous; else 1 if previous -> candidate; else 1/q",
+    "walk_sampler": "vectorized rejection sampling with exact categorical fallback",
+    "embedding_roles": {
+      "source": "walk center",
+      "target": "future context / negative target"
+    },
+    "outputs_l2_normalized": true,
+    "isolated_nodes": 888,
+    "roles_without_positive_source_evidence": 1176,
+    "roles_without_positive_target_evidence": 1355,
+    "unobserved_role_policy": "deterministic normalized random initialization; no learned evidence",
+    "optimizer": "Adam",
+    "epoch_mean_sgns_loss": [
+      0.5562071109067046,
+      0.1991817820685032,
+      0.18456488922909153,
+      0.17841321982463784,
+      0.17417505418695448
+    ],
+    "checkpoint_purpose": "normalized inference role tables; not an optimizer/resume checkpoint",
+    "comparison_caveat": "Directed biased-walk adaptation with a changed objective/sampling; not an unchanged legacy undirected node2vec run or directly comparable old midterm result.",
+    "leakage_boundary": "Only supplied context edges are read. Caller must exclude all supervised/held-out dyads including their reverse direction before calling.",
+    "elapsed_seconds": 6.143525499996031
+  },
+  "seconds": 133.9005368999933,
+  "profiles": [
+    "random",
+    "joint_matched",
+    "ratio10",
+    "ratio100"
+  ],
+  "text_time_unresolved": true,
+  "ranking_only_sources_with_test_positive": true
+}

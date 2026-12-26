@@ -1,0 +1,197 @@
+{
+  "n_nodes": 4506,
+  "context_edges": 15953,
+  "observed_edges": 28509,
+  "splits": {
+    "train": {
+      "n_positive_targets": 3984,
+      "reverse_visible_count": 0,
+      "reverse_visible_fraction": 0.0,
+      "length2_path": {
+        "count": 3984,
+        "mean": 3.265562248995984,
+        "median": 1.0,
+        "min": 0.0,
+        "max": 43.0,
+        "q25": 0.0,
+        "q75": 4.0,
+        "zero_count": 1752,
+        "zero_fraction": 0.4397590361445783,
+        "positive_count": 2232,
+        "positive_fraction": 0.5602409638554217
+      },
+      "positive_cn_statistics": {
+        "directed_out_in": {
+          "count": 3984,
+          "mean": 3.265562248995984,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 43.0,
+          "q25": 0.0,
+          "q75": 4.0,
+          "zero_count": 1752,
+          "zero_fraction": 0.4397590361445783,
+          "positive_count": 2232,
+          "positive_fraction": 0.5602409638554217
+        },
+        "common_out_neighbors": {
+          "count": 3984,
+          "mean": 3.280371485943775,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 34.0,
+          "q25": 0.0,
+          "q75": 5.0,
+          "zero_count": 1807,
+          "zero_fraction": 0.4535642570281124,
+          "positive_count": 2177,
+          "positive_fraction": 0.5464357429718876
+        },
+        "common_in_neighbors": {
+          "count": 3984,
+          "mean": 3.2241465863453813,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 40.0,
+          "q25": 0.0,
+          "q75": 4.0,
+          "zero_count": 1744,
+          "zero_fraction": 0.43775100401606426,
+          "positive_count": 2240,
+          "positive_fraction": 0.5622489959839357
+        }
+      }
+    },
+    "validation": {
+      "n_positive_targets": 4279,
+      "reverse_visible_count": 0,
+      "reverse_visible_fraction": 0.0,
+      "length2_path": {
+        "count": 4279,
+        "mean": 3.3970553867726103,
+        "median": 1.0,
+        "min": 0.0,
+        "max": 44.0,
+        "q25": 0.0,
+        "q75": 4.0,
+        "zero_count": 1807,
+        "zero_fraction": 0.42229492872166396,
+        "positive_count": 2472,
+        "positive_fraction": 0.577705071278336
+      },
+      "positive_cn_statistics": {
+        "directed_out_in": {
+          "count": 4279,
+          "mean": 3.3970553867726103,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 44.0,
+          "q25": 0.0,
+          "q75": 4.0,
+          "zero_count": 1807,
+          "zero_fraction": 0.42229492872166396,
+          "positive_count": 2472,
+          "positive_fraction": 0.577705071278336
+        },
+        "common_out_neighbors": {
+          "count": 4279,
+          "mean": 3.4087403598971724,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 46.0,
+          "q25": 0.0,
+          "q75": 4.0,
+          "zero_count": 1867,
+          "zero_fraction": 0.43631689647113814,
+          "positive_count": 2412,
+          "positive_fraction": 0.5636831035288619
+        },
+        "common_in_neighbors": {
+          "count": 4279,
+          "mean": 3.357092778686609,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 44.0,
+          "q25": 0.0,
+          "q75": 4.0,
+          "zero_count": 1780,
+          "zero_fraction": 0.41598504323440055,
+          "positive_count": 2499,
+          "positive_fraction": 0.5840149567655994
+        }
+      }
+    },
+    "test": {
+      "n_positive_targets": 4293,
+      "reverse_visible_count": 0,
+      "reverse_visible_fraction": 0.0,
+      "length2_path": {
+        "count": 4293,
+        "mean": 3.4488702539017004,
+        "median": 1.0,
+        "min": 0.0,
+        "max": 41.0,
+        "q25": 0.0,
+        "q75": 5.0,
+        "zero_count": 1704,
+        "zero_fraction": 0.3969252271139064,
+        "positive_count": 2589,
+        "positive_fraction": 0.6030747728860937
+      },
+      "positive_cn_statistics": {
+        "directed_out_in": {
+          "count": 4293,
+          "mean": 3.4488702539017004,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 41.0,
+          "q25": 0.0,
+          "q75": 5.0,
+          "zero_count": 1704,
+          "zero_fraction": 0.3969252271139064,
+          "positive_count": 2589,
+          "positive_fraction": 0.6030747728860937
+        },
+        "common_out_neighbors": {
+          "count": 4293,
+          "mean": 3.459585371535057,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 39.0,
+          "q25": 0.0,
+          "q75": 5.0,
+          "zero_count": 1764,
+          "zero_fraction": 0.4109014675052411,
+          "positive_count": 2529,
+          "positive_fraction": 0.589098532494759
+        },
+        "common_in_neighbors": {
+          "count": 4293,
+          "mean": 3.47682273468437,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 44.0,
+          "q25": 0.0,
+          "q75": 5.0,
+          "zero_count": 1692,
+          "zero_fraction": 0.3941299790356394,
+          "positive_count": 2601,
+          "positive_fraction": 0.6058700209643606
+        }
+      }
+    }
+  },
+  "controls": {
+    "ordered_direction": "follower -> account; reverse edges are distinct observations",
+    "dyad_blocking": "Both directions of an unordered dyad are assigned to one block",
+    "context": "80% of 70% outer-training dyads; frozen for every split and profile",
+    "target_splits": "20% of outer-training dyads, then outer validation/test 15%/15%",
+    "target_edges_removed": "All training/validation/test positive targets absent from context",
+    "reverse_clue": "Every target reverse edge is also absent from context",
+    "directed_cn_definition": "CN(u,v) = |out_context(u) intersect in_context(v)|",
+    "negative_truth": "Exclude ALL observed ordered edges AND their reverse dyads",
+    "hard_selection": "Context topology/text only; full observed edges used only as exclusion mask",
+    "temporal_limitation": "Random snapshot holdout does not establish future-link prediction",
+    "transductive_text_limitation": "User text covers full scope; no temporal text cutoff is claimed"
+  }
+}
